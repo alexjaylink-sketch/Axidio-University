@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2.4 — Network Design &amp; Strategic Sourcing | Axidio University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #ffffff;
+  --cream-soft: #f5f9fa;
+  --paper: #ffffff;
+  --ink: #0f1419;
+  --ink-soft: #3a4651;
+  --accent: #1abdc4;
+  --accent-soft: #5dd3d8;
+  --accent-dark: #14959b;
+  --gold: #ffd43b;
+  --coral: #ff6b9d;
+  --muted: #6b7480;
+  --line: #e5ebed;
+  --line-soft: #f0f4f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; font-weight: 400; font-size: 17px; -webkit-font-smoothing: antialiased; }
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 100; transition: width 0.15s linear; }
+
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 1280px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.7rem; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 34px; height: 24px; position: relative; flex-shrink: 0; display: inline-block; }
+.brand-mark::before { content: ''; position: absolute; bottom: 2px; left: 0; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); box-shadow: 10px -8px 0 0 var(--accent), 20px -16px 0 0 var(--accent); }
+.brand-mark::after { content: ''; position: absolute; top: 0; right: 2px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; box-shadow: -22px 16px 0 0 var(--coral); }
+.brand-uni { font-style: italic; font-weight: 400; color: var(--accent); }
+.crumb { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.crumb a:hover { color: var(--accent); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+section { position: relative; z-index: 2; }
+
+.hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -10%; top: 30%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.06) 0%, transparent 70%); pointer-events: none; }
+.module-tag { display: inline-flex; align-items: center; gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2.5rem; }
+.module-tag::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink); margin-bottom: 2.5rem; max-width: 18ch; }
+.hero h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.hero-deck { font-size: 1.3rem; color: var(--ink-soft); max-width: 58ch; line-height: 1.5; font-weight: 300; }
+.hero-deck strong { font-weight: 600; color: var(--ink); }
+.hero-meta { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--line); max-width: 800px; }
+.meta-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.meta-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.meta-value { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: var(--ink); font-weight: 600; }
+
+.section-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.95rem; color: var(--accent); margin-bottom: 1.2rem; letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.section-num::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.section-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 26ch; margin-bottom: 2rem; }
+.section-title em { font-style: italic; color: var(--accent); font-weight: 600; }
+
+.stats-band { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.stats-band::before { content: ''; position: absolute; left: -10%; bottom: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 60%); pointer-events: none; }
+.stats-band .section-title { color: var(--cream); }
+.stats-band .section-num { color: var(--accent-soft); }
+.stats-band .section-num::before { background: var(--accent-soft); }
+.stats-lead { max-width: 60ch; color: rgba(255, 255, 255, 0.78); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+.stat { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 1.75rem; }
+.stat-number { font-family: 'Poppins', sans-serif; font-size: clamp(3.5rem, 7vw, 5rem); font-weight: 600; line-height: 1; color: var(--accent-soft); margin-bottom: 1.25rem; display: block; letter-spacing: -0.03em; }
+.stat-text { font-size: 1rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
+.stat-source { margin-top: 1.25rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.08em; text-transform: uppercase; }
+.source-link { color: var(--accent-soft); text-decoration: none; border-bottom: 1px solid var(--accent-soft); padding-bottom: 1px; transition: color 0.2s, border-color 0.2s; }
+.source-link:hover { color: var(--cream); border-bottom-color: var(--cream); }
+
+.modes { padding: 7rem 0; }
+.modes-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.mode-card { background: var(--paper); border: 1px solid var(--line); padding: 2.5rem 2rem 2rem; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.mode-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.mode-card::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; }
+.mode-card.legacy::before { background: var(--muted); }
+.mode-card.current::before { background: var(--accent); }
+.mode-card.emerging::before { background: var(--gold); }
+.mode-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1rem; }
+.mode-card.legacy .mode-label { color: var(--muted); }
+.mode-card.current .mode-label { color: var(--accent); }
+.mode-card.emerging .mode-label { color: var(--gold); }
+.mode-name { font-family: 'Poppins', sans-serif; font-size: 1.3rem; line-height: 1.2; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 1.25rem; }
+.mode-name em { font-style: italic; color: var(--accent); }
+.mode-desc { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; margin-bottom: 1.5rem; }
+.mode-desc strong { font-weight: 600; color: var(--ink); }
+.mode-marker { padding-top: 1.25rem; border-top: 1px dashed var(--line); font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.mode-marker strong { font-style: normal; font-weight: 600; color: var(--ink); }
+
+.modes-summary { margin-top: 3rem; padding: 1.75rem 2rem; background: var(--cream-soft); border-left: 3px solid var(--accent); font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.5; }
+.modes-summary strong { font-style: normal; font-weight: 600; color: var(--accent); }
+
+.changes { padding: 7rem 0; background: var(--cream-soft); }
+.changes-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.change-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.change-block { display: grid; grid-template-columns: 100px 1fr; gap: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--paper); border: 1px solid var(--line); transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+.change-block::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--accent); }
+.change-block:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.change-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 2.5rem; color: var(--accent); font-weight: 500; line-height: 1; padding-top: 0.25rem; }
+.change-body { flex: 1; }
+.change-name { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.015em; }
+.change-name em { font-style: italic; color: var(--accent); }
+.change-desc { font-size: 1rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.25rem; }
+.change-desc strong { font-weight: 600; color: var(--ink); }
+.change-pattern { display: inline-block; padding: 0.4rem 0.85rem; background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.04em; font-weight: 600; border-left: 2px solid var(--accent); }
+
+.breaks { padding: 7rem 0; }
+.breaks-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.breaks-list { background: var(--paper); border: 1px solid var(--line); }
+.breaks-row { display: grid; grid-template-columns: 60px 1fr 1.2fr; gap: 2.5rem; padding: 2.25rem 2.5rem; border-bottom: 1px solid var(--line-soft); align-items: start; }
+.breaks-row:last-child { border-bottom: none; }
+.breaks-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1.4rem; color: var(--coral); font-weight: 500; line-height: 1; padding-top: 0.25rem; }
+.breaks-name { font-family: 'Poppins', sans-serif; font-size: 1.15rem; line-height: 1.3; color: var(--ink); font-weight: 600; letter-spacing: -0.015em; }
+.breaks-desc { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+.breaks-desc strong { font-weight: 600; color: var(--ink); }
+
+.exercise { padding: 7rem 0; background: var(--cream-soft); }
+.exercise-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 3.5rem; font-weight: 300; }
+.exercise-card { background: var(--paper); border: 1px solid var(--line); padding: 4rem; max-width: 920px; margin: 0 auto; position: relative; box-shadow: 0 1px 0 rgba(15, 20, 25, 0.04), 0 30px 60px -30px rgba(15, 20, 25, 0.1); }
+.exercise-card::before { content: ''; position: absolute; top: -1px; left: 3rem; width: 80px; height: 3px; background: var(--accent); }
+.exercise-step { margin-bottom: 2.75rem; padding-bottom: 2.5rem; border-bottom: 1px dashed var(--line); }
+.exercise-step:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
+.exercise-step-header { display: flex; align-items: baseline; gap: 1.25rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+.exercise-step-num { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+.exercise-step-q { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.exercise-step-help { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.5; }
+.exercise-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.exercise-option { background: var(--cream-soft); border: 1px solid var(--line); padding: 1rem 1.25rem; font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: var(--ink); cursor: pointer; text-align: left; transition: all 0.2s; font-weight: 500; }
+.exercise-option:hover { border-color: var(--accent); background: var(--paper); color: var(--accent); }
+.exercise-option.selected { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.exercise-input { width: 100%; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.98rem; color: var(--ink); transition: border-color 0.2s, background 0.2s; resize: vertical; min-height: 100px; line-height: 1.5; font-weight: 400; }
+.exercise-input:focus { outline: none; border-color: var(--accent); background: var(--paper); }
+.exercise-input::placeholder { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+
+.exercise-generate { margin-top: 1rem; padding: 1rem 2.25rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; }
+.exercise-generate:hover:not(:disabled) { background: var(--accent); }
+.exercise-generate:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.exercise-output { display: none; margin-top: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--ink); color: var(--cream); position: relative; }
+.exercise-output.active { display: block; animation: fadeUp 0.5s ease; }
+.exercise-output::before { content: ''; position: absolute; top: 0; left: 0; width: 80px; height: 3px; background: var(--accent-soft); }
+.exercise-output-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.75rem; font-weight: 600; }
+.exercise-output-title { font-family: 'Poppins', sans-serif; font-size: 1.5rem; line-height: 1.2; color: var(--cream); margin-bottom: 1.75rem; font-weight: 600; letter-spacing: -0.015em; }
+.exercise-output-title em { font-style: italic; color: var(--accent-soft); }
+.exercise-output-block { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.exercise-output-block:last-of-type { border-bottom: none; }
+.exercise-output-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); font-weight: 600; margin-bottom: 0.45rem; }
+.exercise-output-value { font-family: 'Poppins', sans-serif; font-size: 1rem; color: rgba(255, 255, 255, 0.95); line-height: 1.5; }
+.exercise-output-value.italic { font-style: italic; }
+.exercise-closing { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.18); }
+.exercise-closing-text { font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: rgba(255, 255, 255, 0.78); line-height: 1.55; font-style: italic; }
+.exercise-closing-text strong { font-style: normal; color: var(--cream); font-weight: 600; }
+.exercise-retake { margin-top: 1.5rem; background: none; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); padding: 0.65rem 1.5rem; font-family: 'Poppins', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+.exercise-retake:hover { border-color: var(--accent-soft); color: var(--accent-soft); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.reflection { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.reflection::before { content: ''; position: absolute; right: -15%; top: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 65%); pointer-events: none; }
+.reflection .section-title { color: var(--cream); }
+.reflection .section-num { color: var(--accent-soft); }
+.reflection .section-num::before { background: var(--accent-soft); }
+.reflection-prompt { font-family: 'Poppins', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.35; font-style: italic; color: var(--cream); max-width: 52ch; margin-bottom: 2.5rem; font-weight: 500; letter-spacing: -0.015em; }
+.reflection-input { width: 100%; max-width: 720px; min-height: 160px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18); color: var(--cream); padding: 1.5rem 1.75rem; font-family: 'Poppins', sans-serif; font-size: 1rem; resize: vertical; line-height: 1.6; transition: border-color 0.2s; }
+.reflection-input::placeholder { color: rgba(255, 255, 255, 0.4); font-style: italic; }
+.reflection-input:focus { outline: none; border-color: var(--accent-soft); }
+.reflection-note { margin-top: 1.25rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+.reflection-saved { display: inline-block; margin-left: 1rem; color: var(--accent-soft); font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+.reflection-saved.visible { opacity: 1; }
+
+.takeaways { padding: 7rem 0; }
+.takeaway-list { list-style: none; counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.takeaway-list li { counter-increment: t; padding: 2.5rem 2rem 2rem; background: var(--paper); border: 1px solid var(--line); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.takeaway-list li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.takeaway-list li::before { content: counter(t, decimal-leading-zero); position: absolute; top: -0.75rem; left: 2rem; background: var(--cream); padding: 0 0.6rem; font-family: 'Poppins', sans-serif; font-style: italic; color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+.takeaway-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.takeaway-body { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+
+.reading { background: var(--cream-soft); padding: 7rem 0; }
+.reading-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 3rem; }
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+.reading-item { background: var(--paper); padding: 2.25rem 2rem 2rem; border-top: 3px solid var(--accent); transition: transform 0.3s, box-shadow 0.3s; }
+.reading-item:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.reading-source { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem; font-weight: 600; }
+.reading-title { font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.75rem; font-weight: 600; color: var(--ink); }
+.reading-link { color: inherit; text-decoration: none; transition: color 0.2s; }
+.reading-link::after { content: ' ↗'; font-size: 0.82em; color: var(--accent); display: inline-block; margin-left: 0.1em; transition: transform 0.2s; }
+.reading-link:hover { color: var(--accent); }
+.reading-link:hover::after { transform: translate(2px, -2px); }
+.reading-meta { font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+
+.complete-section { padding: 7rem 0 8rem; text-align: center; }
+.complete-section .section-num { justify-content: center; }
+.complete-section .section-title { margin: 0 auto 1rem; }
+.complete-lead { max-width: 52ch; margin: 0 auto 2.5rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+.complete-btn { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.3rem 2.75rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
+.complete-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 20px 40px -15px rgba(26, 189, 196, 0.4); }
+.complete-btn.done { background: var(--accent); pointer-events: none; }
+.complete-check { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.complete-btn.done .complete-check { opacity: 1; }
+.complete-btn.done .complete-text::after { content: ' complete'; }
+
+.next-module { background: var(--ink); color: var(--cream); padding: 5rem 0; position: relative; overflow: hidden; }
+.next-module::before { content: ''; position: absolute; left: -10%; top: -30%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.12) 0%, transparent 65%); pointer-events: none; }
+.next-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2.5rem; position: relative; z-index: 2; }
+.next-label { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.65rem; font-weight: 600; }
+.next-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 0.65rem; font-weight: 600; letter-spacing: -0.02em; }
+.next-title em { font-style: italic; color: var(--accent-soft); }
+.next-desc { color: rgba(255, 255, 255, 0.72); max-width: 50ch; font-size: 1rem; line-height: 1.55; }
+.next-cta { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.1rem 2.2rem; border: 1px solid var(--cream); color: var(--cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; font-weight: 500; transition: all 0.25s; white-space: nowrap; opacity: 0.5; cursor: not-allowed; }
+.next-cta.active-next { opacity: 1; cursor: pointer; }
+.next-cta.active-next:hover { background: var(--cream); color: var(--ink); }
+.next-prev { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+.next-prev:hover { color: var(--accent-soft); }
+
+footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+.footer-content a { color: var(--accent-soft); text-decoration: none; }
+.footer-content a:hover { color: var(--cream); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .modes-grid { grid-template-columns: 1fr; }
+  .breaks-row { grid-template-columns: 50px 1fr; gap: 1rem; padding: 1.75rem 1.5rem; }
+  .breaks-desc { grid-column: 2; }
+  .change-block { grid-template-columns: 60px 1fr; gap: 1.5rem; padding: 2rem 2rem 1.75rem; }
+  .change-num { font-size: 1.8rem; }
+  .exercise-card { padding: 2.5rem 2rem; }
+  .exercise-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 3.5rem; }
+  section.stats-band, section.modes, section.changes, section.breaks, section.exercise, section.reflection, section.takeaways, section.reading, section.complete-section { padding: 4.5rem 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .crumb { font-size: 0.7rem; }
+  .exercise-card { padding: 2rem 1.5rem; }
+  .change-block { padding: 1.75rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand">
+      <span class="brand-mark"></span>
+      <span>Axidio <span class="brand-uni">University</span></span>
+    </a>
+    <div class="crumb"><a href="axidio-university.html">Track 2</a> · Module 2.4</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="module-tag">Module 2.4 · AI for Supply Chain Practitioners</div>
+    <h1>Strategic work, made <em>continuous</em>.</h1>
+    <p class="hero-deck">
+      Network design and strategic sourcing are the two functions where AI most changes the <strong>cadence and scope</strong> of work. Network scenarios that took a quarter to run can now run monthly. Spend analysis that ran annually can run constantly. Should-cost models that used to live in a binder rebuild themselves with the market. The strategic decisions don't disappear — they compound. This module treats both functions together because the structural change is the same.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Built for</span><span class="meta-value">Strategic supply chain practitioners</span></div>
+      <div class="meta-item"><span class="meta-label">Track</span><span class="meta-value">SCM Practitioner</span></div>
+      <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">4 of 8</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="section-num reveal">01 — What the research says</div>
+    <h2 class="section-title reveal">The strategic functions have <em>quiet</em>, measurable wins.</h2>
+    <p class="stats-lead reveal">
+      Procurement and network work don't make as many AI headlines as demand planning, but the McKinsey research is consistent: real savings, real efficiency gains, and a step change in how much spend a single team can credibly manage. The numbers below are what mature AI-enabled programs are reporting today — not projections.
+    </p>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="13">0</span>%</span>
+        <p class="stat-text">savings on raw materials at a specialty chemicals company that built should-cost modeling into its sourcing COE.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/transforming-procurement-functions-for-an-ai-driven-world" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">25–<span class="counter-num" data-target="40">0</span>%</span>
+        <p class="stat-text">reduction in time spent on procurement activities projected with agentic AI, freeing capacity for strategic category work.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/transforming-procurement-functions-for-an-ai-driven-world" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="20">0</span>%</span>
+        <p class="stat-text">cost reduction in MRO at one company that adopted e-sourcing tools — yet only 30% of executives report their companies use them.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/transforming-procurement-functions-for-an-ai-driven-world" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="50">0</span>%</span>
+        <p class="stat-text">more spend managed per procurement team than five years ago. The work scaled; the headcount didn't. AI is the only way through.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/transforming-procurement-functions-for-an-ai-driven-world" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="modes">
+  <div class="container">
+    <div class="section-num reveal">02 — How the rhythm has changed</div>
+    <h2 class="section-title reveal">Three rhythms — and where most strategic teams sit today.</h2>
+    <p class="modes-lead reveal">
+      Network design used to be an annual study. Strategic sourcing used to be a biannual wave. Both are becoming something else: <strong>continuous</strong>. The center column is where mature AI-enabled strategic teams operate today. The shift to the right looks like a different job description, not a productivity tweak.
+    </p>
+
+    <div class="modes-grid">
+      <div class="mode-card legacy reveal">
+        <div class="mode-label">Where many teams still sit</div>
+        <h3 class="mode-name">Periodic studies &amp; waves.</h3>
+        <p class="mode-desc">Network review runs <strong>once a year</strong> — sometimes once every three years. Sourcing runs in waves by category. Should-cost models are built for big negotiations and then go stale. Supplier risk is reviewed when it's already news. The strategic work is <em>scheduled</em>.</p>
+        <div class="mode-marker"><strong>The cost:</strong> by the time the next study runs, the assumptions inside it are already obsolete. Action lags insight by quarters or years.</div>
+      </div>
+
+      <div class="mode-card current reveal">
+        <div class="mode-label">Where mature teams operate today</div>
+        <h3 class="mode-name">Continuous scenarios &amp; market scan.</h3>
+        <p class="mode-desc">Network scenarios run <strong>monthly</strong> as conditions change. Spend analysis surfaces opportunities continuously. Should-cost models update themselves from market data. Supplier risk is monitored in real time. The supply chain practitioner's job moves from <em>running the analysis</em> to <em>choosing which question to ask this month</em>.</p>
+        <div class="mode-marker"><strong>The shift:</strong> the analytical work compounds because it never stops. Capacity goes to interpretation and stakeholder navigation.</div>
+      </div>
+
+      <div class="mode-card emerging reveal">
+        <div class="mode-label">The emerging mode</div>
+        <h3 class="mode-name">Agentic indirect category management.</h3>
+        <p class="mode-desc">For stable indirect categories — office supplies, low-stakes MRO, tail-spend — agentic AI <strong>negotiates and places orders autonomously</strong> within bounds the practitioner sets. The practitioner reviews the agent's deals weekly and intervenes when the rules need adjusting or a category outgrows the bounds.</p>
+        <div class="mode-marker"><strong>The reality:</strong> Gartner projects agentic AI in SCM software from 5% adoption today to 60% by 2030. Early, but moving.</div>
+      </div>
+    </div>
+
+    <div class="modes-summary reveal">
+      <strong>Cadence is the strategic asset.</strong> A network team that re-optimizes monthly beats one that re-optimizes annually — even if the annual team uses better math. The frequency of the question outranks the sophistication of the answer.
+    </div>
+  </div>
+</section>
+
+<section class="changes">
+  <div class="container">
+    <div class="section-num reveal">03 — Three specific changes</div>
+    <h2 class="section-title reveal">The three things AI <em>actually</em> changes in strategic work.</h2>
+    <p class="changes-lead reveal">
+      Each maps to a pattern from Module 2.1. In strategic work, all three patterns show up — but they show up differently across network and sourcing. The first change is dominant in network design. The second is dominant in spend analysis. The third runs through both.
+    </p>
+
+    <div class="change-list">
+      <div class="change-block reveal">
+        <div class="change-num">01</div>
+        <div class="change-body">
+          <h3 class="change-name">Network <em>scenarios</em> become cheap enough to run continuously.</h3>
+          <p class="change-desc">A network optimization that used to take six weeks of analyst time can now run overnight. <strong>The question shifts from "can we run the scenario?" to "which scenario do we ask?"</strong> A tariff shift, a supplier capacity change, a service-level redesign — each used to require a project. Now each is a Monday meeting and a Friday answer. The skill that scales is scenario design and stakeholder framing, not modeling.</p>
+          <span class="change-pattern">Pattern 01 · Better prediction</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">02</div>
+        <div class="change-body">
+          <h3 class="change-name">Spend analysis runs <em>continuously</em>, not in cycles.</h3>
+          <p class="change-desc">The old spend cube was rebuilt quarterly and reviewed once. Modern AI-driven spend analysis <strong>scans transactions continuously</strong> — flagging maverick spend, anomalous price movements, supplier concentration risks, and category-level savings opportunities as they emerge. The category manager moves from generating the report to acting on what the report surfaces. McKinsey reports up to 20% savings in MRO categories with mature e-sourcing — but most companies still don't use it.</p>
+          <span class="change-pattern">Pattern 02 · Exception management at scale</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">03</div>
+        <div class="change-body">
+          <h3 class="change-name">Should-cost models and contract analytics <em>at speed</em>.</h3>
+          <p class="change-desc">LLMs can read contracts at scale, extract obligations, and flag deviations from your template language. AI-powered should-cost models pull live commodity, labor, and freight data to give the negotiator a baseline that updates with the market. <strong>Prep that used to take days takes minutes.</strong> Negotiation framing, supplier briefs, and category strategy decks all become drafts to edit instead of documents to write. The reframe is real; the savings (a specialty chemicals firm McKinsey cites: <em>13% on raw materials</em>) follow.</p>
+          <span class="change-pattern">Pattern 03 · Decision support &amp; narrative</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="breaks">
+  <div class="container">
+    <div class="section-num reveal">04 — Where it breaks</div>
+    <h2 class="section-title reveal">Five places where strategic AI is <em>worse</em> than your judgment.</h2>
+    <p class="breaks-lead reveal">
+      Strategic work has its own version of the "where AI is weaker" question. The corners listed below are where the supply chain practitioner's domain expertise, relationships, and political read still beat any tool. These aren't gaps to be closed by the next model release — they're where the human work is.
+    </p>
+
+    <div class="breaks-list">
+      <div class="breaks-row reveal">
+        <div class="breaks-num">01</div>
+        <div class="breaks-name">Top strategic supplier relationships.</div>
+        <div class="breaks-desc">The five suppliers that account for most of your strategic spend aren't a spend-analysis problem. <strong>The deal is human</strong> — multi-year, multi-quarter trust, shared roadmaps, leadership relationships, mutual concessions. AI can prep you brilliantly for the conversation. It cannot have the conversation. Don't let an efficiency-focused tool flatten what is fundamentally a relationship.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">02</div>
+        <div class="breaks-name">New geography or new category sourcing.</div>
+        <div class="breaks-desc">Entering a market the company has never sourced from. Standing up a new category that didn't exist last year. <strong>The historical data the model needs simply isn't there.</strong> Confident outputs from sparse data are how teams get a year into a sourcing strategy before discovering the model was projecting from analog categories that turned out not to be analogous. Human pilot, then layer in the AI.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">03</div>
+        <div class="breaks-name">Geopolitical and structural risk modeling.</div>
+        <div class="breaks-desc">The next tariff regime, the next export control, the next sanctions package. <strong>Historical data trained the model on a world that no longer exists.</strong> AI is useful for surfacing exposure once the rules are known — it is not useful for predicting which rules are coming. The political read still belongs to humans who follow the policy news, talk to industry associations, and use judgment.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">04</div>
+        <div class="breaks-name">The actual negotiation.</div>
+        <div class="breaks-desc">AI can prep the should-cost model, draft the brief, flag the contract risks, anticipate the counter-arguments. <strong>The negotiation itself is human</strong> — reading the room, choosing what to concede, knowing which silence is a stall and which is a tell. A category manager who lets AI run the prep but owns the room outperforms either pure-AI or pure-manual. Both extremes lose.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">05</div>
+        <div class="breaks-name">Greenfield network decisions.</div>
+        <div class="breaks-desc">Optimization assumes a set of options. <strong>When you're inventing the option set rather than choosing among it</strong> — a new manufacturing footprint, a new fulfillment model, a structural service-level reset — the AI's optimization has nothing to optimize against. The first move in greenfield work is human framing of the question. AI gets pulled in to evaluate, not to invent.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="container">
+    <div class="section-num reveal">05 — Bring your own strategic question</div>
+    <h2 class="section-title reveal">Pick a scenario. Find the pattern. Run an experiment.</h2>
+    <p class="exercise-lead reveal">
+      Same shape as the prior exercises: bring a strategic question you're actively wrestling with — a network scenario you'd like to run, a category you should be reviewing, a contract you need to renegotiate. Map a slice of it to one of the three patterns, and commit to one small experiment before next Friday.
+    </p>
+
+    <div class="exercise-card reveal">
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">01</span>
+          <span class="exercise-step-q">Which strategic area are you in this week?</span>
+        </div>
+        <p class="exercise-step-help">Pick the closest. The two functions are combined in this module because the structural change is the same — but your weekly work is probably mostly one or the other.</p>
+        <div class="exercise-options" id="areaOptions">
+          <button class="exercise-option" data-value="Network design — footprint, capacity, service-level scenarios">Network design — footprint &amp; capacity</button>
+          <button class="exercise-option" data-value="Strategic sourcing — category strategy, supplier selection">Strategic sourcing — category strategy</button>
+          <button class="exercise-option" data-value="Spend analysis and savings identification">Spend analysis &amp; savings</button>
+          <button class="exercise-option" data-value="Contract management and supplier governance">Contract &amp; supplier governance</button>
+          <button class="exercise-option" data-value="Should-cost modeling and negotiation prep">Should-cost &amp; negotiation prep</button>
+          <button class="exercise-option" data-value="Supplier risk and resilience">Supplier risk &amp; resilience</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">02</span>
+          <span class="exercise-step-q">Describe a question or scenario worth your real attention.</span>
+        </div>
+        <p class="exercise-step-help">A network scenario you've been meaning to run. A category that hasn't been reviewed in too long. A renegotiation coming up. Include why it matters and roughly what answering it would unlock.</p>
+        <textarea class="exercise-input" id="workflowInput" placeholder='e.g. "We&apos;ve never re-examined whether our two-DC eastern footprint still makes sense post-acquisition. If we could run the scenario with current cost and demand, we&apos;d know whether to consolidate, expand, or split differently. Worth meaningful working-capital and service-level upside if the answer surprises us."'></textarea>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">03</span>
+          <span class="exercise-step-q">Which pattern would change this question most?</span>
+        </div>
+        <p class="exercise-step-help">Network scenarios usually lean on pattern 01. Spend and category work usually lean on pattern 02. Contract and negotiation work usually lean on pattern 03. Pick the one that fits your specific question.</p>
+        <div class="exercise-options" id="patternOptions" style="grid-template-columns: 1fr;">
+          <button class="exercise-option" data-value="Pattern 01 — Better prediction. AI could run the optimization or risk scoring at a cadence that wasn't possible before.">Pattern 01 — Better prediction. AI could run the optimization or risk scoring at a cadence that wasn't possible before.</button>
+          <button class="exercise-option" data-value="Pattern 02 — Exception management. AI could surface savings, anomalies, or risk signals continuously instead of in periodic reviews.">Pattern 02 — Exception management. AI could surface savings, anomalies, or risk signals continuously instead of in periodic reviews.</button>
+          <button class="exercise-option" data-value="Pattern 03 — Decision support &amp; narrative. An LLM could compress contract review, prep, or analyst-heavy writing into edits instead of drafts.">Pattern 03 — Decision support &amp; narrative. An LLM could compress contract review, prep, or analyst-heavy writing into edits instead of drafts.</button>
+          <button class="exercise-option" data-value="Mostly agentic — let AI handle a low-stakes category within bounded rules.">Mostly agentic — let AI handle a low-stakes category within bounded rules.</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">04</span>
+          <span class="exercise-step-q">One experiment you can run this week.</span>
+        </div>
+        <p class="exercise-step-help">Smaller is better. The point isn't to redesign your network in five days — it's to learn whether AI can plausibly do a piece of the work, on your real question, faster than you assumed.</p>
+        <textarea class="exercise-input" id="experimentInput" placeholder='e.g. "This week I&apos;ll feed our master supplier contract template into an LLM with three target supplier contracts and ask it to surface the five most material deviations in obligations, payment terms, and termination clauses. I&apos;ll compare its list to what I&apos;d catch in a careful manual read. Note where we agree and disagree."'></textarea>
+      </div>
+
+      <button class="exercise-generate" id="exerciseGenerate" disabled>Generate my experiment card →</button>
+
+      <div class="exercise-output" id="exerciseOutput">
+        <div class="exercise-output-tag">Your strategic experiment</div>
+        <h3 class="exercise-output-title">Where AI fits in <em><span id="outArea"></span></em>.</h3>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">The question</div>
+          <p class="exercise-output-value italic" id="outWorkflow"></p>
+        </div>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">Pattern fit</div>
+          <p class="exercise-output-value" id="outPattern"></p>
+        </div>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">This week's experiment</div>
+          <p class="exercise-output-value italic" id="outExperiment"></p>
+        </div>
+
+        <div class="exercise-closing">
+          <p class="exercise-closing-text">
+            <strong>Strategic work compounds.</strong> The first AI-aided scenario you run is the slowest one — the second runs faster because you've built the prompt, the data flow, and the trust. Five small experiments are better than one big project. The cadence becomes the moat.
+          </p>
+        </div>
+
+        <button class="exercise-retake" id="exerciseRetake">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflection">
+  <div class="container">
+    <div class="section-num reveal">06 — Reflection</div>
+    <h2 class="section-title reveal">Before you move on.</h2>
+    <p class="reflection-prompt reveal">
+      If your network or sourcing work could run on a monthly cadence instead of an annual one, what would you actually <em>do</em> differently? Which decisions would change first — and which ones would still need the long, slow human read?
+    </p>
+    <textarea class="reflection-input" id="reflectionInput" placeholder="Write your reflection here..."></textarea>
+    <p class="reflection-note">Your reflection stays in this browser. Nothing is sent anywhere — this is for you.<span class="reflection-saved" id="reflectionSaved">✓ saved locally</span></p>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="section-num reveal">07 — Takeaways</div>
+    <h2 class="section-title reveal">Three things to carry into Module 2.5.</h2>
+    <ol class="takeaway-list">
+      <li class="reveal">
+        <h3 class="takeaway-title">Cadence is the change.</h3>
+        <p class="takeaway-body">The math behind network optimization and spend analysis isn't new. What's new is running it cheaply and continuously. A monthly answer to a strategic question beats an annual answer — even at lower sophistication. The frequency of the question is the strategic asset.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">The role shifts from running models to curating them.</h3>
+        <p class="takeaway-body">A supply chain practitioner working in mature strategic AI doesn't spend the week building the network model. They spend it choosing which scenario the model should run, framing the question for stakeholders, and judging the output against what the model can't see. The center of gravity moves to the human work.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Relationship and negotiation stay human.</h3>
+        <p class="takeaway-body">AI compresses prep, surfaces opportunities, and runs the math. The five strategic supplier relationships that account for most of the value still belong to humans with multi-year trust. Don't let the efficiency case for AI flatten what is fundamentally relational work.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="reading">
+  <div class="container">
+    <div class="section-num reveal">08 — Going deeper</div>
+    <h2 class="section-title reveal">Recommended reading.</h2>
+    <p class="reading-lead reveal">Three pieces grounding this module's claims — primary sources for the stats and useful framing on the strategic-work shift.</p>
+    <div class="reading-grid">
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/transforming-procurement-functions-for-an-ai-driven-world" target="_blank" rel="noopener" class="reading-link">Transforming Procurement Functions for an AI-Driven World</a></h3>
+        <p class="reading-meta">primary source for the 13%, 25–40%, and 20% figures; the operating-model and COE arguments for an AI-driven procurement function</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/revolutionizing-procurement-leveraging-data-and-ai-for-strategic-advantage" target="_blank" rel="noopener" class="reading-link">Revolutionizing Procurement — Leveraging Data and AI for Strategic Advantage</a></h3>
+        <p class="reading-meta">how data and AI together change the strategic sourcing playbook; useful framing on the role shift from analyst to curator</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/the-race-to-rewire-operations-how-the-story-unfolded-in-2025" target="_blank" rel="noopener" class="reading-link">The Race to Rewire Operations — How the Story Unfolded in 2025</a></h3>
+        <p class="reading-meta">year-end overview of how AI, agentic AI, and operations work co-evolved through 2025 — useful for the broader strategic context</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="complete-section">
+  <div class="container">
+    <div class="section-num reveal">09 — Complete</div>
+    <h2 class="section-title reveal">Ready to move on?</h2>
+    <p class="complete-lead reveal">
+      Mark this module complete and your progress will be saved. Module 2.5 turns to manufacturing and production planning — where predictive maintenance is the oldest AI win and adaptive scheduling is the newest one.
+    </p>
+    <button class="complete-btn" id="completeBtn">
+      <span class="complete-text">Mark module</span>
+      <span class="complete-check">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="next-module">
+  <div class="container">
+    <div class="next-card">
+      <div>
+        <a href="module-2-3-inventory.html" class="next-prev">← Module 2.3 · Inventory &amp; Replenishment</a>
+        <div class="next-label" style="margin-top: 1.5rem;">Next up</div>
+        <div class="next-title">Module 2.5 — Manufacturing &amp; <em>Production Planning</em></div>
+        <p class="next-desc">
+          Predictive maintenance is mature; computer vision QC is mainstream; adaptive scheduling is the frontier. Where AI has been on the factory floor for years — and where the next wave changes how the production plan gets built.
+        </p>
+      </div>
+      <a href="module-2-5-manufacturing.html" class="next-cta active-next">Continue →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>Axidio University · A complimentary program for Axidio clients</div>
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+}, { passive: true });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1200;
+      const startTime = performance.now();
+      const animate = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased);
+        if (progress < 1) requestAnimationFrame(animate);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+const state = { area: null, workflow: '', pattern: null, experiment: '' };
+
+document.querySelectorAll('#areaOptions .exercise-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#areaOptions .exercise-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.area = btn.dataset.value;
+    checkExerciseReady();
+  });
+});
+document.querySelectorAll('#patternOptions .exercise-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#patternOptions .exercise-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.pattern = btn.dataset.value;
+    checkExerciseReady();
+  });
+});
+document.getElementById('workflowInput').addEventListener('input', (e) => { state.workflow = e.target.value.trim(); checkExerciseReady(); });
+document.getElementById('experimentInput').addEventListener('input', (e) => { state.experiment = e.target.value.trim(); checkExerciseReady(); });
+
+function checkExerciseReady() {
+  const ready = state.area && state.workflow.length > 3 && state.pattern && state.experiment.length > 3;
+  document.getElementById('exerciseGenerate').disabled = !ready;
+}
+
+document.getElementById('exerciseGenerate').addEventListener('click', () => {
+  document.getElementById('outArea').textContent = state.area;
+  document.getElementById('outWorkflow').textContent = state.workflow;
+  document.getElementById('outPattern').textContent = state.pattern;
+  document.getElementById('outExperiment').textContent = state.experiment;
+  document.getElementById('exerciseOutput').classList.add('active');
+  setTimeout(() => { document.getElementById('exerciseOutput').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+});
+
+document.getElementById('exerciseRetake').addEventListener('click', () => {
+  state.area = null; state.workflow = ''; state.pattern = null; state.experiment = '';
+  document.querySelectorAll('.exercise-option').forEach(b => b.classList.remove('selected'));
+  document.getElementById('workflowInput').value = '';
+  document.getElementById('experimentInput').value = '';
+  document.getElementById('exerciseOutput').classList.remove('active');
+  document.getElementById('exerciseGenerate').disabled = true;
+  document.querySelector('.exercise-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+const reflectionInput = document.getElementById('reflectionInput');
+const reflectionSaved = document.getElementById('reflectionSaved');
+let savedTimer;
+reflectionInput.addEventListener('input', () => {
+  clearTimeout(savedTimer);
+  reflectionSaved.classList.remove('visible');
+  savedTimer = setTimeout(() => { reflectionSaved.classList.add('visible'); setTimeout(() => reflectionSaved.classList.remove('visible'), 2000); }, 600);
+});
+
+document.getElementById('completeBtn').addEventListener('click', function() { this.classList.add('done'); });
+</script>
+
+</body>
+</html>

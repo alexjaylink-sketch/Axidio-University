@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1.3 — Workflow First | Axidio University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Axidio brand palette */
+  --cream: #ffffff;
+  --cream-soft: #f5f9fa;
+  --paper: #ffffff;
+  --ink: #0f1419;
+  --ink-soft: #3a4651;
+  --accent: #1abdc4;
+  --accent-soft: #5dd3d8;
+  --accent-dark: #14959b;
+  --gold: #ffd43b;
+  --coral: #ff6b9d;
+  --muted: #6b7480;
+  --line: #e5ebed;
+  --line-soft: #f0f4f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clean Axidio aesthetic — no paper texture */
+
+.progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--accent);
+  width: 0%;
+  z-index: 100;
+  transition: width 0.15s linear;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  width: 34px;
+  height: 24px;
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+}
+/* Three teal diamonds rising diagonally — evokes the Axidio arrow burst */
+.brand-mark::before {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  box-shadow:
+    10px -8px 0 0 var(--accent),
+    20px -16px 0 0 var(--accent);
+}
+/* Yellow + coral accent dots */
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: -22px 16px 0 0 var(--coral);
+}
+.brand-uni {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.crumb {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.crumb a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.crumb a:hover { color: var(--accent); }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+section { position: relative; z-index: 2; }
+
+/* Hero */
+.hero {
+  padding: 7rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -10%;
+  bottom: 0;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.module-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+}
+.module-tag::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--ink);
+  margin-bottom: 2.5rem;
+  max-width: 18ch;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero-deck {
+  font-size: 1.3rem;
+  color: var(--ink-soft);
+  max-width: 58ch;
+  line-height: 1.5;
+  font-weight: 300;
+}
+.hero-deck strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+.hero-meta {
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 2rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  max-width: 800px;
+}
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.meta-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.meta-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.section-num {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-num::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  max-width: 22ch;
+  margin-bottom: 2rem;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Stats band */
+.stats-band {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 7rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.stats-band::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  bottom: -20%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.stats-band .section-title { color: var(--cream); }
+.stats-band .section-num { color: var(--accent-soft); }
+.stats-band .section-num::before { background: var(--accent-soft); }
+.stats-lead {
+  max-width: 60ch;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.15rem;
+  margin-bottom: 4rem;
+  font-weight: 300;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2.5rem;
+}
+.stat {
+  border-top: 1px solid rgba(255,255,255,0.18);
+  padding-top: 1.75rem;
+}
+.stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(3.5rem, 7vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent-soft);
+  margin-bottom: 1.25rem;
+  display: block;
+  letter-spacing: -0.03em;
+}
+.stat-text {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+}
+.stat-source {
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Retrofit trap */
+.retrofit {
+  padding: 7rem 0;
+  background: var(--cream-soft);
+}
+.retrofit-lead {
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+  margin-bottom: 4rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.retrofit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.retrofit-col {
+  padding: 3rem 2.5rem;
+  position: relative;
+}
+.retrofit-col.left {
+  border-right: 1px solid var(--line);
+}
+.retrofit-col.left::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 2.5rem;
+  width: 60px;
+  height: 3px;
+  background: var(--muted);
+}
+.retrofit-col.right::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 2.5rem;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+}
+.retrofit-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.retrofit-col.left .retrofit-tag { color: var(--muted); }
+.retrofit-col.right .retrofit-tag { color: var(--accent); }
+.retrofit-headline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.retrofit-scenario {
+  font-style: italic;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+.retrofit-list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+.retrofit-list li {
+  padding-left: 1.5rem;
+  position: relative;
+  margin-bottom: 0.75rem;
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.retrofit-col.left .retrofit-list li::before {
+  content: '×';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.retrofit-col.right .retrofit-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.retrofit-outcome {
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--line);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+.retrofit-col.left .retrofit-outcome {
+  color: var(--muted);
+}
+.retrofit-col.right .retrofit-outcome {
+  color: var(--ink);
+  font-weight: 500;
+}
+.retrofit-outcome-label {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* Four moves */
+.moves {
+  padding: 7rem 0;
+}
+.moves-lead {
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: 1.15rem;
+  margin-bottom: 4rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+.moves-lead em {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+}
+.move-row {
+  display: grid;
+  grid-template-columns: 120px 1.3fr 1fr;
+  gap: 3rem;
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.move-row:last-child { border-bottom: 1px solid var(--line); }
+.move-marker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.move-num-big {
+  font-family: 'Poppins', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+.move-priority {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+.move-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.move-name-big {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.move-name-big em {
+  font-style: italic;
+  color: var(--accent);
+}
+.move-philosophy {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.move-when {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+.move-when strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.move-example {
+  padding: 1.5rem 1.75rem;
+  background: var(--cream-soft);
+  border-left: 2px solid var(--accent);
+}
+.move-example-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+.move-example-text {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+/* Diagnostic */
+.diagnostic {
+  padding: 7rem 0;
+  background: var(--cream-soft);
+}
+.diagnostic-lead {
+  max-width: 60ch;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  margin-bottom: 3.5rem;
+  font-weight: 300;
+}
+.diagnostic-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 4rem;
+  max-width: 920px;
+  margin: 0 auto;
+  position: relative;
+  box-shadow: 0 1px 0 rgba(15, 20, 25, 0.04), 0 30px 60px -30px rgba(15, 20, 25, 0.1);
+}
+.diagnostic-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 3rem;
+  width: 80px;
+  height: 3px;
+  background: var(--accent);
+}
+.diag-step {
+  margin-bottom: 2.5rem;
+}
+.diag-step-label {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.diag-step-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+.diag-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  transition: border-color 0.2s, background 0.2s;
+}
+.diag-input::placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+.diag-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--paper);
+}
+
+.diag-questions {
+  display: none;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+.diag-questions.active {
+  display: block;
+  animation: fadeUp 0.5s ease;
+}
+.diag-q {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.diag-q:last-of-type { border-bottom: none; }
+.diag-q-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.diag-q-text strong {
+  color: var(--accent);
+  font-weight: 500;
+}
+.diag-yn {
+  display: flex;
+  gap: 0.75rem;
+}
+.diag-btn {
+  padding: 0.7rem 1.75rem;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.diag-btn:hover {
+  border-color: var(--accent);
+  background: var(--cream-soft);
+}
+.diag-btn.selected {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+.diag-submit {
+  margin-top: 2rem;
+  padding: 1rem 2.25rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.diag-submit:hover:not(:disabled) { background: var(--accent); }
+.diag-submit:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.diag-result {
+  display: none;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+.diag-result.active {
+  display: block;
+  animation: fadeUp 0.5s ease;
+}
+.diag-result-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.diag-result-headline {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.diag-result-headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+.diag-result-body {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+.diag-result-secondary {
+  padding: 1.5rem 1.75rem;
+  background: var(--cream);
+  border-left: 2px solid var(--accent);
+  margin-top: 1.75rem;
+}
+.diag-result-secondary-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+.diag-result-secondary-text {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.diag-retake {
+  margin-top: 2rem;
+  background: none;
+  border: 1px solid var(--line);
+  padding: 0.7rem 1.5rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: all 0.2s;
+}
+.diag-retake:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reflection */
+.reflection {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 7rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.reflection::before {
+  content: '';
+  position: absolute;
+  right: -15%;
+  top: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+.reflection .section-title { color: var(--cream); }
+.reflection .section-num { color: var(--accent-soft); }
+.reflection .section-num::before { background: var(--accent-soft); }
+.reflection-prompt {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  line-height: 1.35;
+  font-style: italic;
+  color: var(--cream);
+  max-width: 50ch;
+  margin-bottom: 2.5rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.reflection-input {
+  width: 100%;
+  max-width: 720px;
+  min-height: 160px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: var(--cream);
+  padding: 1.5rem 1.75rem;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+  line-height: 1.6;
+  transition: border-color 0.2s;
+}
+.reflection-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+}
+.reflection-input:focus {
+  outline: none;
+  border-color: var(--accent-soft);
+}
+.reflection-note {
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+.reflection-saved {
+  display: inline-block;
+  margin-left: 1rem;
+  color: var(--accent-soft);
+  font-size: 0.8rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.reflection-saved.visible { opacity: 1; }
+
+/* Takeaways */
+.takeaways {
+  padding: 7rem 0;
+}
+.takeaway-list {
+  list-style: none;
+  counter-reset: t;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+.takeaway-list li {
+  counter-increment: t;
+  padding: 2.5rem 2rem 2rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.takeaway-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12);
+}
+.takeaway-list li::before {
+  content: counter(t, decimal-leading-zero);
+  position: absolute;
+  top: -0.75rem;
+  left: 2rem;
+  background: var(--cream);
+  padding: 0 0.6rem;
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+.takeaway-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.35rem;
+  margin-bottom: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.takeaway-body {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Reading */
+.reading {
+  background: var(--cream-soft);
+  padding: 7rem 0;
+}
+.reading-lead {
+  max-width: 60ch;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  margin-bottom: 3rem;
+}
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.5rem;
+}
+.reading-item {
+  background: var(--paper);
+  padding: 2.25rem 2rem 2rem;
+  border-top: 3px solid var(--accent);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.reading-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12);
+}
+.reading-source {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.85rem;
+  font-weight: 600;
+}
+.reading-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.reading-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Complete */
+.complete-section {
+  padding: 7rem 0 8rem;
+  text-align: center;
+}
+.complete-section .section-num { justify-content: center; }
+.complete-section .section-title { margin: 0 auto 1rem; }
+.complete-lead {
+  max-width: 52ch;
+  margin: 0 auto 2.5rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.3rem 2.75rem;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.complete-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -15px rgba(26, 189, 196, 0.4);
+}
+.complete-btn.done {
+  background: var(--accent);
+  pointer-events: none;
+}
+.complete-check {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.complete-btn.done .complete-check { opacity: 1; }
+.complete-btn.done .complete-text::after {
+  content: ' complete';
+}
+
+/* Next module */
+.next-module {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.next-module::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  top: -30%;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+.next-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+.next-label {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  margin-bottom: 0.65rem;
+  font-weight: 600;
+}
+.next-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.15;
+  margin-bottom: 0.65rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.next-title em {
+  font-style: italic;
+  color: var(--accent-soft);
+}
+.next-desc {
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 50ch;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.next-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.1rem 2.2rem;
+  border: 1px solid var(--cream);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.next-prev {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+.next-prev:hover { color: var(--accent-soft); }
+
+/* Footer */
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 3rem 0 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+.footer-content a { color: var(--accent-soft); text-decoration: none; }
+.footer-content a:hover { color: var(--cream); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .retrofit-grid { grid-template-columns: 1fr; }
+  .retrofit-col.left { border-right: none; border-bottom: 1px solid var(--line); }
+  .move-row { grid-template-columns: 1fr; gap: 1.5rem; padding: 2.5rem 0; }
+  .move-num-big { font-size: 3rem; }
+  .diagnostic-card { padding: 2.5rem 2rem; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 3.5rem; }
+  section.stats-band, section.retrofit, section.moves, section.diagnostic, section.reflection, section.takeaways, section.reading, section.complete-section { padding: 4.5rem 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .crumb { font-size: 0.7rem; }
+  .retrofit-col { padding: 2rem 1.5rem; }
+  .diagnostic-card { padding: 2rem 1.5rem; }
+  .diag-yn { flex-direction: column; }
+  .diag-btn { width: 100%; }
+}
+
+.source-link {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.source-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+.reading-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.reading-link::after {
+  content: ' ↗';
+  font-size: 0.82em;
+  color: var(--accent);
+  display: inline-block;
+  margin-left: 0.1em;
+  transition: transform 0.2s;
+}
+.reading-link:hover {
+  color: var(--accent);
+}
+.reading-link:hover::after {
+  transform: translate(2px, -2px);
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand">
+      <span class="brand-mark"></span>
+      <span>Axidio <span class="brand-uni">University</span></span>
+    </a>
+    <div class="crumb"><a href="axidio-university.html">Track 1</a> · Module 1.3</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="module-tag">Module 1.3 · Leading in the AI Era</div>
+    <h1>Stop bolting AI onto <em>broken</em> processes.</h1>
+    <p class="hero-deck">
+      Most AI pilots fail because leaders layer AI onto existing workflows that shouldn't exist as they do. <strong>The biggest wins come from redesigning the work itself.</strong> This module is about how to spot the difference — and what to do about it.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Built for</span>
+        <span class="meta-value">Anyone who leads</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Track</span>
+        <span class="meta-value">Leading in AI</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Module</span>
+        <span class="meta-value">3 of 6</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="section-num reveal">01 — Why workflow matters</div>
+    <h2 class="section-title reveal">The single biggest <em>predictor</em> of AI ROI isn't the model.</h2>
+    <p class="stats-lead reveal">
+      McKinsey, MIT, Bain, Microsoft — every major study published in the last two years lands on the same point. The constraint on AI value isn't the technology. It's whether leaders are willing to redesign the work itself.
+    </p>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <span class="stat-number">#1</span>
+        <p class="stat-text">Workflow redesign ranks as the single biggest driver of whether organizations see financial return from AI.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener" class="source-link">McKinsey QuantumBlack</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="5">0</span>%</span>
+        <p class="stat-text">of organizations have integrated AI into their workflows at scale. The other 95% are still piloting.</p>
+        <p class="stat-source"><a href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf" target="_blank" rel="noopener" class="source-link">MIT, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">3×</span>
+        <p class="stat-text">boost in employee efficiency at Nestlé after redesigning their expense workflow end-to-end with AI — not bolting it on.</p>
+        <p class="stat-source"><a href="https://www.bain.com/insights/want-more-out-of-your-ai-investments-think-people-first/" target="_blank" rel="noopener" class="source-link">Bain &amp; Company</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="40">0</span>%</span>
+        <p class="stat-text">reduction in AI implementation timeline at organizations that invest in thorough process mapping before deployment.</p>
+        <p class="stat-source"><a href="https://www.bain.com/insights/want-more-out-of-your-ai-investments-think-people-first/" target="_blank" rel="noopener" class="source-link">Bain &amp; Company</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="retrofit">
+  <div class="container">
+    <div class="section-num reveal">02 — The retrofit trap</div>
+    <h2 class="section-title reveal">Same workflow. <em>Two</em> approaches.</h2>
+    <p class="retrofit-lead reveal">
+      Most teams take a workflow they already do and ask: "where can AI fit in here?" The smarter question is: "if we redesigned this from scratch with current tools, would it still look like this?" Here's the difference in practice — using a workflow every supply chain team has run.
+    </p>
+
+    <div class="retrofit-grid reveal">
+      <div class="retrofit-col left">
+        <div class="retrofit-tag">The Retrofit Approach</div>
+        <h3 class="retrofit-headline">Use AI to do the existing work faster.</h3>
+        <p class="retrofit-scenario">
+          Weekly S&amp;OP meeting prep, ~5 hours of analyst time, ~12 dashboards reviewed, ~30 slides assembled.
+        </p>
+        <ul class="retrofit-list">
+          <li>AI summarizes each of the 12 dashboards into bullet points</li>
+          <li>AI drafts speaker notes for the 30 slides</li>
+          <li>Meeting still runs 60 minutes, agenda unchanged</li>
+          <li>Same dashboards. Same slides. Same decisions get postponed.</li>
+        </ul>
+        <div class="retrofit-outcome">
+          <span class="retrofit-outcome-label">Net result</span>
+          Analyst saves 90 minutes. The team's actual decisions don't change. ROI lives in a slide somewhere; nobody can find it next quarter.
+        </div>
+      </div>
+      <div class="retrofit-col right">
+        <div class="retrofit-tag">The Redesign Approach</div>
+        <h3 class="retrofit-headline">Use AI as a reason to ask why this work exists.</h3>
+        <p class="retrofit-scenario">
+          Weekly S&amp;OP meeting prep — but the team starts by asking what the meeting is actually for.
+        </p>
+        <ul class="retrofit-list">
+          <li>AI surfaces only the exceptions — the 3-5 things off-plan</li>
+          <li>The other 9 dashboards are eliminated from the meeting entirely</li>
+          <li>Slide deck is replaced with a one-page exception brief</li>
+          <li>Meeting runs 20 minutes. Decisions get made.</li>
+        </ul>
+        <div class="retrofit-outcome">
+          <span class="retrofit-outcome-label">Net result</span>
+          Analyst saves 4 hours weekly. Meeting goes from review to decision. ROI is visible at the next quarterly review.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="moves">
+  <div class="container">
+    <div class="section-num reveal">03 — The four moves</div>
+    <h2 class="section-title reveal">Four moves, in <em>order of priority</em>.</h2>
+    <p class="moves-lead reveal">
+      When you look at a workflow, there are four things you can do with it. <em>The order matters.</em> Most teams start at the bottom — automate what's there — and never ask the higher-value questions.
+    </p>
+
+    <div class="move-row reveal">
+      <div class="move-marker">
+        <div class="move-num-big">01</div>
+        <div class="move-priority">Highest priority</div>
+      </div>
+      <div class="move-info">
+        <h3 class="move-name-big"><em>Eliminate</em></h3>
+        <p class="move-philosophy">
+          The cheapest, most valuable move. Workflows that only exist because of how you used to track, report, or coordinate — and don't drive any real decision — shouldn't be automated. They should be killed.
+        </p>
+        <p class="move-when">
+          <strong>When to use it:</strong> The workflow runs because "we've always done it," or to satisfy a report no one acts on, or to track something whose tracking doesn't change behavior.
+        </p>
+      </div>
+      <div class="move-example">
+        <div class="move-example-label">Example</div>
+        <p class="move-example-text">Monthly status report distributed to 40 people, opened by 4, acted on by none. Eliminating it saves more time than any AI tool could ever recover.</p>
+      </div>
+    </div>
+
+    <div class="move-row reveal">
+      <div class="move-marker">
+        <div class="move-num-big">02</div>
+        <div class="move-priority">High priority</div>
+      </div>
+      <div class="move-info">
+        <h3 class="move-name-big"><em>Redesign</em></h3>
+        <p class="move-philosophy">
+          The structural move. The workflow should exist, but not like this — there are handoffs, duplicate entries, and bridge steps that only exist because of constraints that no longer apply. Don't automate them. Restructure first, then bring AI in.
+        </p>
+        <p class="move-when">
+          <strong>When to use it:</strong> Information gets re-entered or reformatted between steps; multiple people review the same thing; there are seams that exist only because two systems don't talk.
+        </p>
+      </div>
+      <div class="move-example">
+        <div class="move-example-label">Example</div>
+        <p class="move-example-text">The S&amp;OP redesign on the left. Same purpose. Different structure. The AI is doing different work because the workflow is different.</p>
+      </div>
+    </div>
+
+    <div class="move-row reveal">
+      <div class="move-marker">
+        <div class="move-num-big">03</div>
+        <div class="move-priority">Selective use</div>
+      </div>
+      <div class="move-info">
+        <h3 class="move-name-big"><em>Augment</em></h3>
+        <p class="move-philosophy">
+          The hybrid move. The workflow requires real human judgment, and AI can make that judgment sharper — surfacing patterns, generating options, drafting first versions. The person still decides. The judgment is the value; the AI is the leverage.
+        </p>
+        <p class="move-when">
+          <strong>When to use it:</strong> The output requires interpretation, prioritization, or accountability that AI shouldn't own. Most strategic work lives here.
+        </p>
+      </div>
+      <div class="move-example">
+        <div class="move-example-label">Example</div>
+        <p class="move-example-text">A supplier negotiation strategy where AI generates three approaches with tradeoffs, you decide which fits the relationship, and you take it into the room.</p>
+      </div>
+    </div>
+
+    <div class="move-row reveal">
+      <div class="move-marker">
+        <div class="move-num-big">04</div>
+        <div class="move-priority">Last resort</div>
+      </div>
+      <div class="move-info">
+        <h3 class="move-name-big"><em>Automate</em></h3>
+        <p class="move-philosophy">
+          The tactical move — and the one most leaders start with by default. Automating low-judgment, high-volume work is genuinely useful. But it's the smallest of the four moves, and starting here is what produces the 95% of pilots with no measurable impact.
+        </p>
+        <p class="move-when">
+          <strong>When to use it:</strong> After you've eliminated, redesigned, and decided where to augment. Now the remaining repetitive, low-judgment steps are candidates for full automation.
+        </p>
+      </div>
+      <div class="move-example">
+        <div class="move-example-label">Example</div>
+        <p class="move-example-text">Auto-categorizing incoming supplier emails by topic and urgency, so they route to the right person. Useful. But it doesn't transform anything — and that's fine.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diagnostic">
+  <div class="container">
+    <div class="section-num reveal">04 — The exercise</div>
+    <h2 class="section-title reveal">Diagnose a workflow you <em>own</em>.</h2>
+    <p class="diagnostic-lead reveal">
+      Pick one workflow your team runs regularly. Four questions about it. We'll tell you which of the four moves to consider first — and which you can safely save for later.
+    </p>
+
+    <div class="diagnostic-card reveal">
+      <div class="diag-step">
+        <div class="diag-step-label">Step 01</div>
+        <h3 class="diag-step-title">Name a workflow your team owns.</h3>
+        <p style="color: var(--ink-soft); margin-bottom: 1.5rem; font-size: 0.98rem;">
+          Examples: weekly demand planning prep · monthly inventory variance review · onboarding new SKUs · the quarterly business review · supplier scorecard refresh
+        </p>
+        <input type="text" class="diag-input" id="workflowInput" placeholder="The workflow I want to diagnose is...">
+      </div>
+
+      <div class="diag-questions" id="diagQuestions">
+        <h3 class="diag-step-title" style="margin-bottom: 1.5rem;">Four questions about <span id="wfNameInline" style="color: var(--accent); font-style: italic;">it</span>.</h3>
+
+        <div class="diag-q" data-move="eliminate">
+          <p class="diag-q-text">If you stopped doing <strong id="wfName1">it</strong> next month, would anything important <em>actually</em> break?</p>
+          <div class="diag-yn">
+            <button class="diag-btn" data-answer="yes">Yes — things would break</button>
+            <button class="diag-btn" data-answer="no">No — honestly, not much</button>
+          </div>
+        </div>
+
+        <div class="diag-q" data-move="redesign">
+          <p class="diag-q-text">In <strong id="wfName2">it</strong>, does information get re-entered, reformatted, or handed off between people or systems unnecessarily?</p>
+          <div class="diag-yn">
+            <button class="diag-btn" data-answer="yes">Yes — there are seams</button>
+            <button class="diag-btn" data-answer="no">No — it flows cleanly</button>
+          </div>
+        </div>
+
+        <div class="diag-q" data-move="augment">
+          <p class="diag-q-text">Does <strong id="wfName3">it</strong> require human judgment that an AI tool could meaningfully assist — drafting, options generation, surfacing patterns?</p>
+          <div class="diag-yn">
+            <button class="diag-btn" data-answer="yes">Yes — judgment is central</button>
+            <button class="diag-btn" data-answer="no">No — it's mostly mechanical</button>
+          </div>
+        </div>
+
+        <div class="diag-q" data-move="automate">
+          <p class="diag-q-text">Does <strong id="wfName4">it</strong> include high-volume, low-judgment steps — like data gathering, formatting, or summarization?</p>
+          <div class="diag-yn">
+            <button class="diag-btn" data-answer="yes">Yes — repetitive work in there</button>
+            <button class="diag-btn" data-answer="no">No — every step needs thought</button>
+          </div>
+        </div>
+
+        <button class="diag-submit" id="diagSubmit" disabled>See your diagnosis →</button>
+      </div>
+
+      <div class="diag-result" id="diagResult">
+        <div class="diag-result-tag">Primary move for this workflow</div>
+        <h3 class="diag-result-headline" id="diagResultHeadline"></h3>
+        <p class="diag-result-body" id="diagResultBody"></p>
+        <div class="diag-result-secondary" id="diagResultSecondary">
+          <div class="diag-result-secondary-label">Also worth considering</div>
+          <p class="diag-result-secondary-text" id="diagResultSecondaryText"></p>
+        </div>
+        <button class="diag-retake" id="diagRetake">Diagnose another workflow</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflection">
+  <div class="container">
+    <div class="section-num reveal">05 — Reflection</div>
+    <h2 class="section-title reveal">Before you move on.</h2>
+    <p class="reflection-prompt reveal">
+      What's one workflow your team runs every week that, if you applied these four moves in order, you'd probably end up redesigning or eliminating — not automating?
+    </p>
+    <textarea class="reflection-input" id="reflectionInput" placeholder="Write your reflection here..."></textarea>
+    <p class="reflection-note">Your reflection stays in this browser. Nothing is sent anywhere — this is for you.<span class="reflection-saved" id="reflectionSaved">✓ saved locally</span></p>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="section-num reveal">06 — Takeaways</div>
+    <h2 class="section-title reveal">Three things to carry into Module 1.4.</h2>
+    <ol class="takeaway-list">
+      <li class="reveal">
+        <h3 class="takeaway-title">The model isn't the bottleneck.</h3>
+        <p class="takeaway-body">Workflow redesign is the single biggest predictor of AI ROI across every major study. The constraint on value isn't the technology. It's whether you're willing to redesign the work.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">The order matters.</h3>
+        <p class="takeaway-body">Eliminate. Redesign. Augment. Automate. Most teams start at the bottom and never ask the higher-value questions — which is exactly why 95% of pilots have no measurable impact.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Redesign needs safety.</h3>
+        <p class="takeaway-body">All of this work — questioning workflows, killing reports, restructuring processes — only happens on teams where people feel safe to try and fail. That's the next module.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="reading">
+  <div class="container">
+    <div class="section-num reveal">07 — Going deeper</div>
+    <h2 class="section-title reveal">Recommended reading.</h2>
+    <p class="reading-lead reveal">Three short pieces. Each is a primary source for ideas in this module.</p>
+    <div class="reading-grid">
+      <div class="reading-item reveal">
+        <div class="reading-source">MIT Sloan</div>
+        <h3 class="reading-title"><a href="https://sloanreview.mit.edu/article/why-ai-demands-a-new-breed-of-leaders/" target="_blank" rel="noopener" class="reading-link">How AI Is Reshaping Workflows and Redefining Jobs</a></h3>
+        <p class="reading-meta">the workflow-as-system frame</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">Microsoft</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/a-generative-ai-reset-rewiring-to-turn-potential-into-value-in-2024" target="_blank" rel="noopener" class="reading-link">AI Decision Brief — Frontier Leaders Redesign End-to-End</a></h3>
+        <p class="reading-meta">short and sharp; the "model isn't the bottleneck" piece</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">Bain &amp; Company</div>
+        <h3 class="reading-title"><a href="https://www.bain.com/insights/want-more-out-of-your-ai-investments-think-people-first/" target="_blank" rel="noopener" class="reading-link">Want More Out of Your AI Investments? Think People First.</a></h3>
+        <p class="reading-meta">the role and workflow design argument, with case study</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="complete-section">
+  <div class="container">
+    <div class="section-num reveal">08 — Complete</div>
+    <h2 class="section-title reveal">Ready to move on?</h2>
+    <p class="complete-lead reveal">
+      Mark this module complete and your progress will be saved. You can revisit it at any time.
+    </p>
+    <button class="complete-btn" id="completeBtn">
+      <span class="complete-text">Mark module</span>
+      <span class="complete-check">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="next-module">
+  <div class="container">
+    <div class="next-card">
+      <div>
+        <a href="module-1-2-leading-by-example.html" class="next-prev">← Module 1.2 — Leading by Example</a>
+        <div class="next-label" style="margin-top: 1.5rem;">Next up</div>
+        <div class="next-title">Module 1.4 — Creating space to <em>experiment</em></div>
+        <p class="next-desc">
+          The cultural foundation that makes workflow redesign actually possible. Amy Edmondson's research on psychological safety, applied to teams navigating fear of replacement and fear of irrelevance at the same time.
+        </p>
+      </div>
+      <a href="module-1-4-creating-space-to-experiment.html" class="next-cta">Begin Module 1.4 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>Axidio University · A complimentary program for Axidio clients</div>
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+}, { passive: true });
+
+// Reveal on scroll
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Stat counters
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1200;
+      const startTime = performance.now();
+      const animate = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased);
+        if (progress < 1) requestAnimationFrame(animate);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+// Diagnostic
+const workflowInput = document.getElementById('workflowInput');
+const diagQuestions = document.getElementById('diagQuestions');
+const diagSubmit = document.getElementById('diagSubmit');
+const diagResult = document.getElementById('diagResult');
+const answers = { eliminate: null, redesign: null, augment: null, automate: null };
+
+workflowInput.addEventListener('input', () => {
+  const val = workflowInput.value.trim();
+  if (val.length > 2) {
+    diagQuestions.classList.add('active');
+    const lower = val.charAt(0).toLowerCase() + val.slice(1);
+    document.getElementById('wfNameInline').textContent = lower;
+    document.getElementById('wfName1').textContent = lower;
+    document.getElementById('wfName2').textContent = lower;
+    document.getElementById('wfName3').textContent = lower;
+    document.getElementById('wfName4').textContent = lower;
+  } else {
+    diagQuestions.classList.remove('active');
+  }
+});
+
+document.querySelectorAll('.diag-q').forEach(q => {
+  const move = q.dataset.move;
+  q.querySelectorAll('.diag-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      q.querySelectorAll('.diag-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      answers[move] = btn.dataset.answer;
+      // Enable submit when all answered
+      const allAnswered = Object.values(answers).every(a => a !== null);
+      diagSubmit.disabled = !allAnswered;
+    });
+  });
+});
+
+const results = {
+  eliminate: {
+    headline: 'Start with <em>elimination</em>.',
+    body: 'You answered honestly — if you stopped this workflow, not much would actually break. That\'s the cheapest, most valuable insight in the entire module. Before you optimize anything else, ask whether this work deserves to exist at all. Many workflows survive because killing them is awkward, not because they\'re valuable. Kill it. The hours come back. The team thanks you.',
+  },
+  redesign: {
+    headline: 'Start with <em>redesign</em>.',
+    body: 'The seams in this workflow — duplicate entries, manual handoffs, bridges between systems that should talk to each other — are doing the most damage. Don\'t automate them. Restructure the workflow end-to-end first, then bring AI in. McKinsey\'s research is unambiguous: workflow redesign is the single biggest predictor of AI ROI. This is where your effort belongs.',
+  },
+  augment: {
+    headline: 'Start with <em>augmentation</em>.',
+    body: 'The judgment in this workflow is the value — and that\'s good. The win is a hybrid: AI generates options, surfaces patterns, drafts first versions. The person still decides. Resist the urge to fully automate; the judgment is what makes the output worth producing. Pick one or two places where AI could sharpen the thinking, and start there.',
+  },
+  automate: {
+    headline: 'Automation is fine — but it\'s the <em>smallest</em> move.',
+    body: 'You\'ve got repetitive, low-judgment steps that are good candidates for full automation. That\'s real value — but it\'s the smallest of the four moves. Before you spend cycles automating, double-check that you haven\'t missed an elimination opportunity (does this workflow need to exist?) or a redesign opportunity (are the surrounding handoffs adding waste?). Then automate.',
+  }
+};
+
+const secondaryAdvice = {
+  eliminate: 'Once you\'ve confirmed elimination, the rest of the moves don\'t matter for this workflow. Move on.',
+  redesign: 'After redesigning the structure, parts of the new workflow may be candidates for augmentation or automation. Sequence matters.',
+  augment: 'If there are also repetitive sub-steps in this workflow, automate them — but only after the judgment moments are clearly designed.',
+  automate: 'Don\'t skip the higher-priority moves. Ten minutes asking "should this exist?" can save weeks of automation work.'
+};
+
+diagSubmit.addEventListener('click', () => {
+  // Priority order: eliminate > redesign > augment > automate
+  let primary = null;
+  if (answers.eliminate === 'no') primary = 'eliminate';
+  else if (answers.redesign === 'yes') primary = 'redesign';
+  else if (answers.augment === 'yes') primary = 'augment';
+  else if (answers.automate === 'yes') primary = 'automate';
+  else primary = 'automate'; // fallback
+
+  const r = results[primary];
+  document.getElementById('diagResultHeadline').innerHTML = r.headline;
+  document.getElementById('diagResultBody').textContent = r.body;
+  document.getElementById('diagResultSecondaryText').textContent = secondaryAdvice[primary];
+  diagResult.classList.add('active');
+  setTimeout(() => {
+    diagResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+});
+
+document.getElementById('diagRetake').addEventListener('click', () => {
+  workflowInput.value = '';
+  diagQuestions.classList.remove('active');
+  diagResult.classList.remove('active');
+  document.querySelectorAll('.diag-btn').forEach(b => b.classList.remove('selected'));
+  Object.keys(answers).forEach(k => answers[k] = null);
+  diagSubmit.disabled = true;
+  workflowInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  workflowInput.focus();
+});
+
+// Reflection save indicator
+const reflectionInput = document.getElementById('reflectionInput');
+const reflectionSaved = document.getElementById('reflectionSaved');
+let savedTimer;
+reflectionInput.addEventListener('input', () => {
+  clearTimeout(savedTimer);
+  reflectionSaved.classList.remove('visible');
+  savedTimer = setTimeout(() => {
+    reflectionSaved.classList.add('visible');
+    setTimeout(() => reflectionSaved.classList.remove('visible'), 2000);
+  }, 600);
+});
+
+// Complete button
+document.getElementById('completeBtn').addEventListener('click', function() {
+  this.classList.add('done');
+});
+</script>
+
+</body>
+</html>

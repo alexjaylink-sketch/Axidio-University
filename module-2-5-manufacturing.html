@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2.5 — Manufacturing &amp; Production Planning | Axidio University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root { --cream: #ffffff; --cream-soft: #f5f9fa; --paper: #ffffff; --ink: #0f1419; --ink-soft: #3a4651; --accent: #1abdc4; --accent-soft: #5dd3d8; --accent-dark: #14959b; --gold: #ffd43b; --coral: #ff6b9d; --muted: #6b7480; --line: #e5ebed; --line-soft: #f0f4f5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; font-weight: 400; font-size: 17px; -webkit-font-smoothing: antialiased; }
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 100; transition: width 0.15s linear; }
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 1280px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.7rem; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 34px; height: 24px; position: relative; flex-shrink: 0; display: inline-block; }
+.brand-mark::before { content: ''; position: absolute; bottom: 2px; left: 0; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); box-shadow: 10px -8px 0 0 var(--accent), 20px -16px 0 0 var(--accent); }
+.brand-mark::after { content: ''; position: absolute; top: 0; right: 2px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; box-shadow: -22px 16px 0 0 var(--coral); }
+.brand-uni { font-style: italic; font-weight: 400; color: var(--accent); }
+.crumb { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.crumb a:hover { color: var(--accent); }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+section { position: relative; z-index: 2; }
+.hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -10%; top: 30%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.06) 0%, transparent 70%); pointer-events: none; }
+.module-tag { display: inline-flex; align-items: center; gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2.5rem; }
+.module-tag::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink); margin-bottom: 2.5rem; max-width: 18ch; }
+.hero h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.hero-deck { font-size: 1.3rem; color: var(--ink-soft); max-width: 58ch; line-height: 1.5; font-weight: 300; }
+.hero-deck strong { font-weight: 600; color: var(--ink); }
+.hero-meta { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--line); max-width: 800px; }
+.meta-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.meta-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.meta-value { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: var(--ink); font-weight: 600; }
+.section-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.95rem; color: var(--accent); margin-bottom: 1.2rem; letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.section-num::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.section-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 26ch; margin-bottom: 2rem; }
+.section-title em { font-style: italic; color: var(--accent); font-weight: 600; }
+.stats-band { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.stats-band::before { content: ''; position: absolute; left: -10%; bottom: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 60%); pointer-events: none; }
+.stats-band .section-title { color: var(--cream); }
+.stats-band .section-num { color: var(--accent-soft); }
+.stats-band .section-num::before { background: var(--accent-soft); }
+.stats-lead { max-width: 60ch; color: rgba(255, 255, 255, 0.78); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+.stat { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 1.75rem; }
+.stat-number { font-family: 'Poppins', sans-serif; font-size: clamp(3.5rem, 7vw, 5rem); font-weight: 600; line-height: 1; color: var(--accent-soft); margin-bottom: 1.25rem; display: block; letter-spacing: -0.03em; }
+.stat-text { font-size: 1rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
+.stat-source { margin-top: 1.25rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.08em; text-transform: uppercase; }
+.source-link { color: var(--accent-soft); text-decoration: none; border-bottom: 1px solid var(--accent-soft); padding-bottom: 1px; transition: color 0.2s, border-color 0.2s; }
+.source-link:hover { color: var(--cream); border-bottom-color: var(--cream); }
+.modes { padding: 7rem 0; }
+.modes-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.mode-card { background: var(--paper); border: 1px solid var(--line); padding: 2.5rem 2rem 2rem; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.mode-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.mode-card::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; }
+.mode-card.legacy::before { background: var(--muted); }
+.mode-card.current::before { background: var(--accent); }
+.mode-card.emerging::before { background: var(--gold); }
+.mode-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1rem; }
+.mode-card.legacy .mode-label { color: var(--muted); }
+.mode-card.current .mode-label { color: var(--accent); }
+.mode-card.emerging .mode-label { color: var(--gold); }
+.mode-name { font-family: 'Poppins', sans-serif; font-size: 1.3rem; line-height: 1.2; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 1.25rem; }
+.mode-name em { font-style: italic; color: var(--accent); }
+.mode-desc { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; margin-bottom: 1.5rem; }
+.mode-desc strong { font-weight: 600; color: var(--ink); }
+.mode-marker { padding-top: 1.25rem; border-top: 1px dashed var(--line); font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.mode-marker strong { font-style: normal; font-weight: 600; color: var(--ink); }
+.modes-summary { margin-top: 3rem; padding: 1.75rem 2rem; background: var(--cream-soft); border-left: 3px solid var(--accent); font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.5; }
+.modes-summary strong { font-style: normal; font-weight: 600; color: var(--accent); }
+.changes { padding: 7rem 0; background: var(--cream-soft); }
+.changes-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.change-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.change-block { display: grid; grid-template-columns: 100px 1fr; gap: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--paper); border: 1px solid var(--line); transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+.change-block::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--accent); }
+.change-block:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.change-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 2.5rem; color: var(--accent); font-weight: 500; line-height: 1; padding-top: 0.25rem; }
+.change-body { flex: 1; }
+.change-name { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.015em; }
+.change-name em { font-style: italic; color: var(--accent); }
+.change-desc { font-size: 1rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.25rem; }
+.change-desc strong { font-weight: 600; color: var(--ink); }
+.change-pattern { display: inline-block; padding: 0.4rem 0.85rem; background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.04em; font-weight: 600; border-left: 2px solid var(--accent); }
+.breaks { padding: 7rem 0; }
+.breaks-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.breaks-list { background: var(--paper); border: 1px solid var(--line); }
+.breaks-row { display: grid; grid-template-columns: 60px 1fr 1.2fr; gap: 2.5rem; padding: 2.25rem 2.5rem; border-bottom: 1px solid var(--line-soft); align-items: start; }
+.breaks-row:last-child { border-bottom: none; }
+.breaks-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1.4rem; color: var(--coral); font-weight: 500; line-height: 1; padding-top: 0.25rem; }
+.breaks-name { font-family: 'Poppins', sans-serif; font-size: 1.15rem; line-height: 1.3; color: var(--ink); font-weight: 600; letter-spacing: -0.015em; }
+.breaks-desc { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+.breaks-desc strong { font-weight: 600; color: var(--ink); }
+.exercise { padding: 7rem 0; background: var(--cream-soft); }
+.exercise-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 3.5rem; font-weight: 300; }
+.exercise-card { background: var(--paper); border: 1px solid var(--line); padding: 4rem; max-width: 920px; margin: 0 auto; position: relative; box-shadow: 0 1px 0 rgba(15, 20, 25, 0.04), 0 30px 60px -30px rgba(15, 20, 25, 0.1); }
+.exercise-card::before { content: ''; position: absolute; top: -1px; left: 3rem; width: 80px; height: 3px; background: var(--accent); }
+.exercise-step { margin-bottom: 2.75rem; padding-bottom: 2.5rem; border-bottom: 1px dashed var(--line); }
+.exercise-step:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
+.exercise-step-header { display: flex; align-items: baseline; gap: 1.25rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+.exercise-step-num { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+.exercise-step-q { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.exercise-step-help { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.5; }
+.exercise-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.exercise-option { background: var(--cream-soft); border: 1px solid var(--line); padding: 1rem 1.25rem; font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: var(--ink); cursor: pointer; text-align: left; transition: all 0.2s; font-weight: 500; }
+.exercise-option:hover { border-color: var(--accent); background: var(--paper); color: var(--accent); }
+.exercise-option.selected { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.exercise-input { width: 100%; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.98rem; color: var(--ink); transition: border-color 0.2s, background 0.2s; resize: vertical; min-height: 100px; line-height: 1.5; font-weight: 400; }
+.exercise-input:focus { outline: none; border-color: var(--accent); background: var(--paper); }
+.exercise-input::placeholder { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+.exercise-generate { margin-top: 1rem; padding: 1rem 2.25rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; }
+.exercise-generate:hover:not(:disabled) { background: var(--accent); }
+.exercise-generate:disabled { opacity: 0.35; cursor: not-allowed; }
+.exercise-output { display: none; margin-top: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--ink); color: var(--cream); position: relative; }
+.exercise-output.active { display: block; animation: fadeUp 0.5s ease; }
+.exercise-output::before { content: ''; position: absolute; top: 0; left: 0; width: 80px; height: 3px; background: var(--accent-soft); }
+.exercise-output-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.75rem; font-weight: 600; }
+.exercise-output-title { font-family: 'Poppins', sans-serif; font-size: 1.5rem; line-height: 1.2; color: var(--cream); margin-bottom: 1.75rem; font-weight: 600; letter-spacing: -0.015em; }
+.exercise-output-title em { font-style: italic; color: var(--accent-soft); }
+.exercise-output-block { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.exercise-output-block:last-of-type { border-bottom: none; }
+.exercise-output-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); font-weight: 600; margin-bottom: 0.45rem; }
+.exercise-output-value { font-family: 'Poppins', sans-serif; font-size: 1rem; color: rgba(255, 255, 255, 0.95); line-height: 1.5; }
+.exercise-output-value.italic { font-style: italic; }
+.exercise-closing { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.18); }
+.exercise-closing-text { font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: rgba(255, 255, 255, 0.78); line-height: 1.55; font-style: italic; }
+.exercise-closing-text strong { font-style: normal; color: var(--cream); font-weight: 600; }
+.exercise-retake { margin-top: 1.5rem; background: none; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); padding: 0.65rem 1.5rem; font-family: 'Poppins', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+.exercise-retake:hover { border-color: var(--accent-soft); color: var(--accent-soft); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.reflection { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.reflection::before { content: ''; position: absolute; right: -15%; top: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 65%); pointer-events: none; }
+.reflection .section-title { color: var(--cream); }
+.reflection .section-num { color: var(--accent-soft); }
+.reflection .section-num::before { background: var(--accent-soft); }
+.reflection-prompt { font-family: 'Poppins', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.35; font-style: italic; color: var(--cream); max-width: 52ch; margin-bottom: 2.5rem; font-weight: 500; letter-spacing: -0.015em; }
+.reflection-input { width: 100%; max-width: 720px; min-height: 160px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18); color: var(--cream); padding: 1.5rem 1.75rem; font-family: 'Poppins', sans-serif; font-size: 1rem; resize: vertical; line-height: 1.6; transition: border-color 0.2s; }
+.reflection-input::placeholder { color: rgba(255, 255, 255, 0.4); font-style: italic; }
+.reflection-input:focus { outline: none; border-color: var(--accent-soft); }
+.reflection-note { margin-top: 1.25rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+.reflection-saved { display: inline-block; margin-left: 1rem; color: var(--accent-soft); font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+.reflection-saved.visible { opacity: 1; }
+.takeaways { padding: 7rem 0; }
+.takeaway-list { list-style: none; counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.takeaway-list li { counter-increment: t; padding: 2.5rem 2rem 2rem; background: var(--paper); border: 1px solid var(--line); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.takeaway-list li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.takeaway-list li::before { content: counter(t, decimal-leading-zero); position: absolute; top: -0.75rem; left: 2rem; background: var(--cream); padding: 0 0.6rem; font-family: 'Poppins', sans-serif; font-style: italic; color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+.takeaway-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.takeaway-body { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+.reading { background: var(--cream-soft); padding: 7rem 0; }
+.reading-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 3rem; }
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+.reading-item { background: var(--paper); padding: 2.25rem 2rem 2rem; border-top: 3px solid var(--accent); transition: transform 0.3s, box-shadow 0.3s; }
+.reading-item:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.reading-source { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem; font-weight: 600; }
+.reading-title { font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.75rem; font-weight: 600; color: var(--ink); }
+.reading-link { color: inherit; text-decoration: none; transition: color 0.2s; }
+.reading-link::after { content: ' ↗'; font-size: 0.82em; color: var(--accent); display: inline-block; margin-left: 0.1em; transition: transform 0.2s; }
+.reading-link:hover { color: var(--accent); }
+.reading-link:hover::after { transform: translate(2px, -2px); }
+.reading-meta { font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+.complete-section { padding: 7rem 0 8rem; text-align: center; }
+.complete-section .section-num { justify-content: center; }
+.complete-section .section-title { margin: 0 auto 1rem; }
+.complete-lead { max-width: 52ch; margin: 0 auto 2.5rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+.complete-btn { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.3rem 2.75rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
+.complete-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 20px 40px -15px rgba(26, 189, 196, 0.4); }
+.complete-btn.done { background: var(--accent); pointer-events: none; }
+.complete-check { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.complete-btn.done .complete-check { opacity: 1; }
+.complete-btn.done .complete-text::after { content: ' complete'; }
+.next-module { background: var(--ink); color: var(--cream); padding: 5rem 0; position: relative; overflow: hidden; }
+.next-module::before { content: ''; position: absolute; left: -10%; top: -30%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.12) 0%, transparent 65%); pointer-events: none; }
+.next-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2.5rem; position: relative; z-index: 2; }
+.next-label { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.65rem; font-weight: 600; }
+.next-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 0.65rem; font-weight: 600; letter-spacing: -0.02em; }
+.next-title em { font-style: italic; color: var(--accent-soft); }
+.next-desc { color: rgba(255, 255, 255, 0.72); max-width: 50ch; font-size: 1rem; line-height: 1.55; }
+.next-cta { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.1rem 2.2rem; border: 1px solid var(--cream); color: var(--cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; font-weight: 500; transition: all 0.25s; white-space: nowrap; }
+.next-cta:hover { background: var(--cream); color: var(--ink); }
+.next-prev { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+.next-prev:hover { color: var(--accent-soft); }
+footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+.footer-content a { color: var(--accent-soft); text-decoration: none; }
+.footer-content a:hover { color: var(--cream); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 900px) {
+  .modes-grid { grid-template-columns: 1fr; }
+  .breaks-row { grid-template-columns: 50px 1fr; gap: 1rem; padding: 1.75rem 1.5rem; }
+  .breaks-desc { grid-column: 2; }
+  .change-block { grid-template-columns: 60px 1fr; gap: 1.5rem; padding: 2rem 2rem 1.75rem; }
+  .change-num { font-size: 1.8rem; }
+  .exercise-card { padding: 2.5rem 2rem; }
+  .exercise-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 3.5rem; }
+  section.stats-band, section.modes, section.changes, section.breaks, section.exercise, section.reflection, section.takeaways, section.reading, section.complete-section { padding: 4.5rem 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .crumb { font-size: 0.7rem; }
+  .exercise-card { padding: 2rem 1.5rem; }
+  .change-block { padding: 1.75rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand"><span class="brand-mark"></span><span>Axidio <span class="brand-uni">University</span></span></a>
+    <div class="crumb"><a href="axidio-university.html">Track 2</a> · Module 2.5</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="module-tag">Module 2.5 · AI for Supply Chain Practitioners</div>
+    <h1>AI on the <em>factory floor</em>.</h1>
+    <p class="hero-deck">
+      Manufacturing has been quietly running on AI for years — <strong>predictive maintenance, computer vision quality, constraint-aware scheduling</strong> are some of the oldest measurable AI wins in supply chain. The newer wave is adaptive: AI that responds to live floor conditions, agentic responses to exceptions, and a production planner whose Monday morning looks different than it did five years ago. This module is for the supply chain practitioner who connects to the factory floor — even if you don't stand on it every day.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Built for</span><span class="meta-value">Production planners</span></div>
+      <div class="meta-item"><span class="meta-label">Track</span><span class="meta-value">SCM Practitioner</span></div>
+      <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">5 of 8</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="section-num reveal">01 — What the research says</div>
+    <h2 class="section-title reveal">Mature in some places, <em>only just starting</em> in others.</h2>
+    <p class="stats-lead reveal">
+      Manufacturing AI has one of the longest deployment track records in supply chain — predictive maintenance has been delivering measurable ROI for over a decade. But adoption is uneven. The numbers below describe both the proven impact and the gap between leaders and the broader industry.
+    </p>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="50">0</span>%</span>
+        <p class="stat-text">reduction in equipment downtime with AI-driven predictive maintenance. The longest-running, most-measurable AI use case in supply chain.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/harnessing-generative-ai-in-manufacturing-and-supply-chains" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">25–<span class="counter-num" data-target="40">0</span>%</span>
+        <p class="stat-text">reduction in manufacturing maintenance costs with AI — and similar gains projected on production scheduling and quality cost.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/from-pilots-to-performance-how-coos-can-scale-ai-in-manufacturing" target="_blank" rel="noopener" class="source-link">McKinsey COO Survey, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">20–<span class="counter-num" data-target="50">0</span>%</span>
+        <p class="stat-text">less time spent on maintenance planning. Time freed for engineering judgment, root-cause work, and the floor calls that matter most.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/harnessing-generative-ai-in-manufacturing-and-supply-chains" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="65">0</span>%</span>
+        <p class="stat-text">of manufacturing maintenance teams plan to deploy AI within the next twelve months. The adoption curve is steep — and starting now.</p>
+        <p class="stat-source"><a href="https://oxmaint.com/industries/manufacturing-plant/manufacturing-maintenance-global-industry-report-2025" target="_blank" rel="noopener" class="source-link">Manufacturing Maintenance Report, 2025</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="modes">
+  <div class="container">
+    <div class="section-num reveal">02 — How the floor has changed</div>
+    <h2 class="section-title reveal">Three rhythms of factory work — and where the leaders are.</h2>
+    <p class="modes-lead reveal">
+      Manufacturing has a wider spread between leaders and laggards than almost any other supply chain function. McKinsey research consistently shows Global Lighthouse manufacturers running three to five years ahead of competitors on the AI curve. The center column below is mature-but-not-exotic. The right column is where the frontier sits today.
+    </p>
+
+    <div class="modes-grid">
+      <div class="mode-card legacy reveal">
+        <div class="mode-label">Where many plants still sit</div>
+        <h3 class="mode-name">Reactive and rule-based.</h3>
+        <p class="mode-desc">Maintenance happens after a breakdown or on a fixed calendar. Quality inspection runs by sampling and visual check. <strong>Production schedules are built in spreadsheets</strong> and locked weekly. The factory hears about a problem from the floor, not from a system.</p>
+        <div class="mode-marker"><strong>The cost:</strong> downtime is high, defects escape, schedules go stale by Wednesday. Heroic operators paper over the gaps.</div>
+      </div>
+
+      <div class="mode-card current reveal">
+        <div class="mode-label">Where leaders operate today</div>
+        <h3 class="mode-name">Predictive, vision-enabled, scheduled by AI.</h3>
+        <p class="mode-desc">Predictive maintenance flags failures days or weeks before they happen. <strong>Computer vision inspects every part, not a sample.</strong> Constraint-aware AI scheduling produces production plans that respect real capacity, material availability, and changeover costs. The floor and the system see the same picture.</p>
+        <div class="mode-marker"><strong>The shift:</strong> the planner's job moves from rebuilding the schedule to deciding which exceptions need a human override.</div>
+      </div>
+
+      <div class="mode-card emerging reveal">
+        <div class="mode-label">The emerging mode</div>
+        <h3 class="mode-name">Adaptive and <em>agentic</em>.</h3>
+        <p class="mode-desc">Schedules <strong>adapt in real time</strong> as conditions shift — a line goes down, a material is late, a high-priority order comes in. AI agents propose the reshuffle, the planner approves or amends. Floor copilots answer operator questions on the line. The factory becomes more responsive than its weekly plan.</p>
+        <div class="mode-marker"><strong>The reality:</strong> still early for most plants. The math works; the change management is the harder problem.</div>
+      </div>
+    </div>
+
+    <div class="modes-summary reveal">
+      <strong>Three to five years.</strong> That's the lead Global Lighthouse manufacturers have over competitors on AI adoption, by McKinsey's count. Closing it doesn't require frontier capability — it requires the discipline to deploy what's already proven.
+    </div>
+  </div>
+</section>
+
+<section class="changes">
+  <div class="container">
+    <div class="section-num reveal">03 — Three specific changes</div>
+    <h2 class="section-title reveal">The three things AI <em>actually</em> changes on the floor.</h2>
+    <p class="changes-lead reveal">
+      Each maps to a pattern from Module 2.1. Manufacturing is unusual in that <strong>all three patterns are mature here</strong> — predictive maintenance has been delivering on pattern one for a decade, vision QC delivers on pattern two at line speed, and LLM-driven scheduling explanations are an emerging pattern three.
+    </p>
+
+    <div class="change-list">
+      <div class="change-block reveal">
+        <div class="change-num">01</div>
+        <div class="change-body">
+          <h3 class="change-name">Predictive maintenance flips the <em>maintenance equation</em>.</h3>
+          <p class="change-desc">Reactive maintenance is expensive: you replace parts after they break, and the line is down while you do it. Scheduled maintenance is wasteful: you replace parts on a calendar regardless of whether they need it. <strong>Predictive maintenance does neither</strong> — it watches the machine and replaces parts just before they would have failed. McKinsey reports up to 50% downtime reduction; the better plants take 25–40% off maintenance cost in the same move.</p>
+          <span class="change-pattern">Pattern 01 · Better prediction</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">02</div>
+        <div class="change-body">
+          <h3 class="change-name">Computer vision inspects <em>every part</em>, not a sample.</h3>
+          <p class="change-desc">Manual QC was always a compromise: inspect a sample, accept the statistical risk on the rest. AI computer vision changes the economics — every part going down the line can be inspected at line speed, with detection rates that match or exceed an experienced human inspector. <strong>The exception management pattern at industrial scale.</strong> The quality engineer's job moves from inspecting to deciding what to do about the few defects the system surfaces.</p>
+          <span class="change-pattern">Pattern 02 · Exception management at scale</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">03</div>
+        <div class="change-body">
+          <h3 class="change-name">Schedule narrative and <em>"why this plan"</em> at speed.</h3>
+          <p class="change-desc">The hardest part of production planning isn't building the schedule — it's <strong>explaining it to everyone who has a stake in it.</strong> Why is this order being delayed? Why is this line not running tonight? Why did we change the sequence? LLMs can now draft the explanation, surface the constraint that drove the trade-off, and produce the narrative the planner used to write themselves. Less time writing, more time deciding.</p>
+          <span class="change-pattern">Pattern 03 · Decision support &amp; narrative</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="breaks">
+  <div class="container">
+    <div class="section-num reveal">04 — Where it breaks</div>
+    <h2 class="section-title reveal">Five places where factory AI is <em>worse</em> than your judgment.</h2>
+    <p class="breaks-lead reveal">
+      Manufacturing has a distinctive set of edges where AI struggles — many of them inherited from the physical world the algorithms are trying to model. The supply chain practitioner and the floor team between them still own the judgment in these corners.
+    </p>
+
+    <div class="breaks-list">
+      <div class="breaks-row reveal">
+        <div class="breaks-num">01</div>
+        <div class="breaks-name">New equipment with no operating history.</div>
+        <div class="breaks-desc">Predictive maintenance learns from your machine's actual behavior. <strong>A new line, a new asset class, a recently re-tooled cell has nothing for the model to learn from yet.</strong> The first six to twelve months belong to traditional maintenance practice; layer in PdM once the data exists.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">02</div>
+        <div class="breaks-name">New products on existing lines.</div>
+        <div class="breaks-desc">A new product introduction shifts changeover times, material flow, and quality patterns. The constraint-aware AI scheduler has confident expectations grounded in the <em>old</em> product mix. <strong>NPI ramp is when human judgment matters most</strong> — and when the AI's quiet wrongness is hardest to spot.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">03</div>
+        <div class="breaks-name">Edge-case defects the vision system never saw.</div>
+        <div class="breaks-desc">AI vision is brilliant at the failure modes in its training data. A novel defect — a new supplier's slightly different surface finish, a process drift that introduces a quality issue no one anticipated — can be invisible to the model. <strong>Operators who notice "something looks different today" are still the front line.</strong> Don't let the AI's confidence flatten their input.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">04</div>
+        <div class="breaks-name">Cross-line and supply chain integration.</div>
+        <div class="breaks-desc">A schedule looks great on line A. It's a disaster on line B because of a shared resource the AI didn't know about — a person, a tool, a supplier delivery, an upstream constraint. <strong>The cross-line and end-to-end view is still a human integration problem</strong> even when individual lines are highly AI-optimized.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">05</div>
+        <div class="breaks-name">The operator's instinct.</div>
+        <div class="breaks-desc">The sound a machine makes before it goes down. The smell of a process running hot. The feel of a vibration that wasn't there yesterday. <strong>Twenty years of pattern recognition that doesn't live in any sensor.</strong> AI extends the operator's reach; it doesn't replace the operator. Plants that flatten this distinction lose what the system can't see.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="container">
+    <div class="section-num reveal">05 — Bring your own production workflow</div>
+    <h2 class="section-title reveal">Pick a workflow. Find the pattern. Run an experiment.</h2>
+    <p class="exercise-lead reveal">
+      Same shape as the prior exercises: bring a production or manufacturing workflow you actually run or interact with, map a piece of it to one of the three patterns, and commit to one small experiment before next Friday. Even if you're not on the floor every day — most supply chain practitioners touch production somewhere.
+    </p>
+
+    <div class="exercise-card reveal">
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">01</span>
+          <span class="exercise-step-q">Which part of production touches your week?</span>
+        </div>
+        <p class="exercise-step-help">Pick the closest. If your role spans several, pick the one that consumes the most time.</p>
+        <div class="exercise-options" id="areaOptions">
+          <button class="exercise-option" data-value="Production scheduling — building or reviewing the production plan">Production scheduling</button>
+          <button class="exercise-option" data-value="Maintenance planning and reliability">Maintenance &amp; reliability</button>
+          <button class="exercise-option" data-value="Quality and inspection">Quality &amp; inspection</button>
+          <button class="exercise-option" data-value="Capacity planning and constraint analysis">Capacity &amp; constraints</button>
+          <button class="exercise-option" data-value="Changeover and line balancing">Changeover &amp; line balancing</button>
+          <button class="exercise-option" data-value="NPI / new product introduction on the line">NPI ramp-up</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">02</span>
+          <span class="exercise-step-q">Describe a workflow that consumes serious time.</span>
+        </div>
+        <p class="exercise-step-help">Weekly schedule build, maintenance kickoff, quality incident review, capacity check before a sales commit — anything you do regularly. Note roughly how long it takes.</p>
+        <textarea class="exercise-input" id="workflowInput" placeholder='e.g. "Every Friday I rebuild next week&apos;s production schedule from the master plan. I pull constraints, check labor availability, validate material delivery dates, sequence changeovers, and publish to operations. Takes about 6 hours and the schedule is partially obsolete by Wednesday."'></textarea>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">03</span>
+          <span class="exercise-step-q">Which pattern would change this workflow most?</span>
+        </div>
+        <p class="exercise-step-help">All three patterns are mature in manufacturing. Pick the one that matches the actual change you'd want.</p>
+        <div class="exercise-options" id="patternOptions" style="grid-template-columns: 1fr;">
+          <button class="exercise-option" data-value="Pattern 01 — Better prediction. A better failure forecast, defect forecast, or constraint prediction could change the inputs.">Pattern 01 — Better prediction. A better failure forecast, defect forecast, or constraint prediction could change the inputs.</button>
+          <button class="exercise-option" data-value="Pattern 02 — Exception management. AI could scan every unit/event and surface only what needs my attention.">Pattern 02 — Exception management. AI could scan every unit/event and surface only what needs my attention.</button>
+          <button class="exercise-option" data-value="Pattern 03 — Decision support &amp; narrative. An LLM could draft the schedule explanation, the incident write-up, or the why-this-plan summary.">Pattern 03 — Decision support &amp; narrative. An LLM could draft the schedule explanation, the incident write-up, or the why-this-plan summary.</button>
+          <button class="exercise-option" data-value="Mostly agentic — let AI propose the reshuffle and I approve.">Mostly agentic — let AI propose the reshuffle and I approve.</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">04</span>
+          <span class="exercise-step-q">One experiment you'll run this week.</span>
+        </div>
+        <p class="exercise-step-help">Small, reversible, done by Friday. The point isn't to replace anything — it's to learn whether AI plausibly does a piece of the work better, faster, or just differently.</p>
+        <textarea class="exercise-input" id="experimentInput" placeholder='e.g. "This Friday I&apos;ll feed an LLM the constraints, the current order book, and the changeover matrix, and ask it to propose a sequence. I&apos;ll compare it to what I&apos;d schedule manually. Note where the two diverge and which I&apos;d trust in front of a customer."'></textarea>
+      </div>
+
+      <button class="exercise-generate" id="exerciseGenerate" disabled>Generate my experiment card →</button>
+
+      <div class="exercise-output" id="exerciseOutput">
+        <div class="exercise-output-tag">Your production experiment</div>
+        <h3 class="exercise-output-title">Where AI fits in <em><span id="outArea"></span></em>.</h3>
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">The workflow</div>
+          <p class="exercise-output-value italic" id="outWorkflow"></p>
+        </div>
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">Pattern fit</div>
+          <p class="exercise-output-value" id="outPattern"></p>
+        </div>
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">This week's experiment</div>
+          <p class="exercise-output-value italic" id="outExperiment"></p>
+        </div>
+        <div class="exercise-closing">
+          <p class="exercise-closing-text">
+            <strong>The factory floor is where AI confidence gets stress-tested.</strong> If an experiment surfaces "the model said X, and I said Y, and the line said Y was right" — that's a more valuable artifact than any savings number. Run small, write down the disagreements, share the learning.
+          </p>
+        </div>
+        <button class="exercise-retake" id="exerciseRetake">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflection">
+  <div class="container">
+    <div class="section-num reveal">06 — Reflection</div>
+    <h2 class="section-title reveal">Before you move on.</h2>
+    <p class="reflection-prompt reveal">
+      McKinsey says Global Lighthouse plants are three to five years ahead on AI. Honest gut check: where would your plant or your function fit on that curve, and what's the single piece of "already mature" AI work that hasn't been deployed in your environment yet?
+    </p>
+    <textarea class="reflection-input" id="reflectionInput" placeholder="Write your reflection here..."></textarea>
+    <p class="reflection-note">Your reflection stays in this browser. Nothing is sent anywhere — this is for you.<span class="reflection-saved" id="reflectionSaved">✓ saved locally</span></p>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="section-num reveal">07 — Takeaways</div>
+    <h2 class="section-title reveal">Three things to carry into Module 2.6.</h2>
+    <ol class="takeaway-list">
+      <li class="reveal">
+        <h3 class="takeaway-title">Maturity is uneven and that's fine.</h3>
+        <p class="takeaway-body">Predictive maintenance has been delivering for a decade. Adaptive scheduling is still early at most plants. The supply chain practitioner's job is to know which is which — and not let a vendor pitch collapse the distinction. The gap between leaders and the rest is a deployment problem more than a capability one.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Every-part inspection changes the QC conversation.</h3>
+        <p class="takeaway-body">Sampling-based QC accepted statistical risk. Computer vision at line speed doesn't have to. The role of the quality team moves from "did we miss any defects" to "what do we do about the ones we caught" — that's a different kind of work, and a more strategic one.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">The operator's instinct is a feature, not a bug.</h3>
+        <p class="takeaway-body">The most expensive thing a plant can do with AI is flatten the floor's accumulated pattern recognition. Operators who notice "this doesn't sound right" are still the front line. AI extends their reach; it doesn't replace their judgment.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="reading">
+  <div class="container">
+    <div class="section-num reveal">08 — Going deeper</div>
+    <h2 class="section-title reveal">Recommended reading.</h2>
+    <p class="reading-lead reveal">Three pieces grounding this module's claims — the primary McKinsey sources for the manufacturing AI stats and the broader operations context.</p>
+    <div class="reading-grid">
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/from-pilots-to-performance-how-coos-can-scale-ai-in-manufacturing" target="_blank" rel="noopener" class="reading-link">From Pilots to Performance — How COOs Can Scale AI in Manufacturing</a></h3>
+        <p class="reading-meta">McKinsey's December 2025 COO 100 survey; what's working at scale and where pilots stall</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/harnessing-generative-ai-in-manufacturing-and-supply-chains" target="_blank" rel="noopener" class="reading-link">Harnessing Generative AI in Manufacturing and Supply Chains</a></h3>
+        <p class="reading-meta">primary source for several of the stats above; the half-trillion-dollar productivity case for AI in manufacturing operations</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/the-race-to-rewire-operations-how-the-story-unfolded-in-2025" target="_blank" rel="noopener" class="reading-link">The Race to Rewire Operations — How the Story Unfolded in 2025</a></h3>
+        <p class="reading-meta">year-end overview of how robotics, gen AI, and agentic AI co-evolved in operations through 2025</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="complete-section">
+  <div class="container">
+    <div class="section-num reveal">09 — Complete</div>
+    <h2 class="section-title reveal">Ready to move on?</h2>
+    <p class="complete-lead reveal">
+      Mark this module complete. Module 2.6 turns to transportation and logistics — where routing optimization was the first AI win and agentic booking is the next one.
+    </p>
+    <button class="complete-btn" id="completeBtn">
+      <span class="complete-text">Mark module</span>
+      <span class="complete-check">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="next-module">
+  <div class="container">
+    <div class="next-card">
+      <div>
+        <a href="module-2-4-network-sourcing.html" class="next-prev">← Module 2.4 · Network &amp; Sourcing</a>
+        <div class="next-label" style="margin-top: 1.5rem;">Next up</div>
+        <div class="next-title">Module 2.6 — Transportation &amp; <em>Logistics</em></div>
+        <p class="next-desc">
+          Routing was the first AI win in supply chain. Agentic booking is the next. Where the shipment lives between your dock and your customer is where the next wave of AI is showing up — and where the human-in-the-loop question matters most.
+        </p>
+      </div>
+      <a href="module-2-6-transportation.html" class="next-cta">Continue →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>Axidio University · A complimentary program for Axidio clients</div>
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => { const h = document.documentElement; const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100; document.getElementById('progress').style.width = scrolled + '%'; }, { passive: true });
+const revealObserver = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } }); }, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+const counterObserver = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { const el = e.target; const target = parseInt(el.dataset.target); const duration = 1200; const startTime = performance.now(); const animate = (now) => { const elapsed = now - startTime; const progress = Math.min(elapsed / duration, 1); const eased = 1 - Math.pow(1 - progress, 3); el.textContent = Math.floor(target * eased); if (progress < 1) requestAnimationFrame(animate); else el.textContent = target; }; requestAnimationFrame(animate); counterObserver.unobserve(el); } }); }, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+const state = { area: null, workflow: '', pattern: null, experiment: '' };
+document.querySelectorAll('#areaOptions .exercise-option').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('#areaOptions .exercise-option').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.area = btn.dataset.value; checkExerciseReady(); }); });
+document.querySelectorAll('#patternOptions .exercise-option').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('#patternOptions .exercise-option').forEach(b => b.classList.remove('selected')); btn.classList.add('selected'); state.pattern = btn.dataset.value; checkExerciseReady(); }); });
+document.getElementById('workflowInput').addEventListener('input', (e) => { state.workflow = e.target.value.trim(); checkExerciseReady(); });
+document.getElementById('experimentInput').addEventListener('input', (e) => { state.experiment = e.target.value.trim(); checkExerciseReady(); });
+function checkExerciseReady() { const ready = state.area && state.workflow.length > 3 && state.pattern && state.experiment.length > 3; document.getElementById('exerciseGenerate').disabled = !ready; }
+document.getElementById('exerciseGenerate').addEventListener('click', () => { document.getElementById('outArea').textContent = state.area; document.getElementById('outWorkflow').textContent = state.workflow; document.getElementById('outPattern').textContent = state.pattern; document.getElementById('outExperiment').textContent = state.experiment; document.getElementById('exerciseOutput').classList.add('active'); setTimeout(() => { document.getElementById('exerciseOutput').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100); });
+document.getElementById('exerciseRetake').addEventListener('click', () => { state.area = null; state.workflow = ''; state.pattern = null; state.experiment = ''; document.querySelectorAll('.exercise-option').forEach(b => b.classList.remove('selected')); document.getElementById('workflowInput').value = ''; document.getElementById('experimentInput').value = ''; document.getElementById('exerciseOutput').classList.remove('active'); document.getElementById('exerciseGenerate').disabled = true; document.querySelector('.exercise-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+const reflectionInput = document.getElementById('reflectionInput');
+const reflectionSaved = document.getElementById('reflectionSaved');
+let savedTimer;
+reflectionInput.addEventListener('input', () => { clearTimeout(savedTimer); reflectionSaved.classList.remove('visible'); savedTimer = setTimeout(() => { reflectionSaved.classList.add('visible'); setTimeout(() => reflectionSaved.classList.remove('visible'), 2000); }, 600); });
+document.getElementById('completeBtn').addEventListener('click', function() { this.classList.add('done'); });
+</script>
+
+</body>
+</html>

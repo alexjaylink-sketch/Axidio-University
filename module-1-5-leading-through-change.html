@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1.5 — Leading Through the Change | Axidio University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #ffffff;
+  --cream-soft: #f5f9fa;
+  --paper: #ffffff;
+  --ink: #0f1419;
+  --ink-soft: #3a4651;
+  --accent: #1abdc4;
+  --accent-soft: #5dd3d8;
+  --accent-dark: #14959b;
+  --gold: #ffd43b;
+  --coral: #ff6b9d;
+  --muted: #6b7480;
+  --line: #e5ebed;
+  --line-soft: #f0f4f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 100; transition: width 0.15s linear; }
+
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 1280px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.7rem; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 34px; height: 24px; position: relative; flex-shrink: 0; display: inline-block; }
+.brand-mark::before { content: ''; position: absolute; bottom: 2px; left: 0; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); box-shadow: 10px -8px 0 0 var(--accent), 20px -16px 0 0 var(--accent); }
+.brand-mark::after { content: ''; position: absolute; top: 0; right: 2px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; box-shadow: -22px 16px 0 0 var(--coral); }
+.brand-uni { font-style: italic; font-weight: 400; color: var(--accent); }
+.crumb { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.crumb a:hover { color: var(--accent); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+section { position: relative; z-index: 2; }
+
+/* Hero */
+.hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -10%; top: 30%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.06) 0%, transparent 70%); pointer-events: none; }
+.module-tag { display: inline-flex; align-items: center; gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2.5rem; }
+.module-tag::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink); margin-bottom: 2.5rem; max-width: 18ch; }
+.hero h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.hero-deck { font-size: 1.3rem; color: var(--ink-soft); max-width: 58ch; line-height: 1.5; font-weight: 300; }
+.hero-deck strong { font-weight: 600; color: var(--ink); }
+.hero-meta { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--line); max-width: 800px; }
+.meta-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.meta-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.meta-value { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: var(--ink); font-weight: 600; }
+
+.section-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.95rem; color: var(--accent); margin-bottom: 1.2rem; letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.section-num::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.section-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 22ch; margin-bottom: 2rem; }
+.section-title em { font-style: italic; color: var(--accent); font-weight: 600; }
+
+/* Stats */
+.stats-band { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.stats-band::before { content: ''; position: absolute; left: -10%; bottom: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 60%); pointer-events: none; }
+.stats-band .section-title { color: var(--cream); }
+.stats-band .section-num { color: var(--accent-soft); }
+.stats-band .section-num::before { background: var(--accent-soft); }
+.stats-lead { max-width: 60ch; color: rgba(255, 255, 255, 0.78); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; }
+.stat { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 1.75rem; }
+.stat-number { font-family: 'Poppins', sans-serif; font-size: clamp(3.5rem, 7vw, 5rem); font-weight: 600; line-height: 1; color: var(--accent-soft); margin-bottom: 1.25rem; display: block; letter-spacing: -0.03em; }
+.stat-text { font-size: 1rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
+.stat-source { margin-top: 1.25rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Why this change is different */
+.different { padding: 7rem 0; background: var(--cream-soft); }
+.different-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.different-list { background: var(--paper); border: 1px solid var(--line); }
+.different-row { display: grid; grid-template-columns: 80px 1.3fr 1fr; gap: 2.5rem; padding: 2.5rem 2.5rem; border-bottom: 1px solid var(--line-soft); align-items: start; }
+.different-row:last-child { border-bottom: none; }
+.different-num { font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 300; color: var(--accent); line-height: 1; letter-spacing: -0.04em; }
+.different-name { font-family: 'Poppins', sans-serif; font-size: 1.3rem; line-height: 1.25; color: var(--ink); font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.75rem; }
+.different-desc { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.6; }
+.different-implication { padding: 1.25rem 1.5rem; background: var(--cream-soft); border-left: 2px solid var(--accent); }
+.different-implication-label { font-family: 'Poppins', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+.different-implication-text { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1rem; color: var(--ink-soft); line-height: 1.5; }
+
+/* Three shifts */
+.shifts { padding: 7rem 0; }
+.shifts-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.shift-row { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 2.5rem; padding: 3rem 0; border-top: 1px solid var(--line); align-items: start; }
+.shift-row:last-child { border-bottom: 1px solid var(--line); }
+.shift-num { font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 300; color: var(--accent); line-height: 1; letter-spacing: -0.04em; }
+.shift-side { padding: 1.75rem 1.75rem; }
+.shift-side.from { background: var(--cream-soft); position: relative; }
+.shift-side.from::before { content: ''; position: absolute; top: -1px; left: 0; width: 50px; height: 2px; background: var(--muted); }
+.shift-side.to { background: var(--paper); border: 1px solid var(--accent); position: relative; }
+.shift-side.to::before { content: ''; position: absolute; top: -1px; left: 0; width: 50px; height: 2px; background: var(--accent); }
+.shift-tag { display: inline-block; font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.75rem; }
+.shift-side.from .shift-tag { color: var(--muted); }
+.shift-side.to .shift-tag { color: var(--accent); }
+.shift-quote { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1.05rem; line-height: 1.45; color: var(--ink); margin-bottom: 1rem; font-weight: 500; }
+.shift-side.from .shift-quote { color: var(--muted); }
+.shift-explain { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* 90-Day Plan Builder */
+.plan { padding: 7rem 0; background: var(--cream-soft); }
+.plan-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 3.5rem; font-weight: 300; }
+.plan-card { background: var(--paper); border: 1px solid var(--line); padding: 4rem; max-width: 920px; margin: 0 auto; position: relative; box-shadow: 0 1px 0 rgba(15, 20, 25, 0.04), 0 30px 60px -30px rgba(15, 20, 25, 0.1); }
+.plan-card::before { content: ''; position: absolute; top: -1px; left: 3rem; width: 80px; height: 3px; background: var(--accent); }
+.plan-phase { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px dashed var(--line); }
+.plan-phase:last-of-type { border-bottom: none; margin-bottom: 2rem; padding-bottom: 0; }
+.plan-phase-header { display: flex; align-items: baseline; gap: 1.25rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.plan-phase-num { font-family: 'Poppins', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+.plan-phase-name { font-family: 'Poppins', sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.plan-phase-desc { color: var(--ink-soft); font-size: 0.98rem; line-height: 1.55; margin-bottom: 1.5rem; }
+.plan-input-group { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem; }
+.plan-input-label { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.92rem; color: var(--muted); margin-bottom: 0.4rem; }
+.plan-input { width: 100%; padding: 0.9rem 1.1rem; border: 1px solid var(--line); background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.98rem; color: var(--ink); transition: border-color 0.2s, background 0.2s; resize: vertical; min-height: 70px; font-weight: 400; line-height: 1.5; }
+.plan-input::placeholder { color: var(--muted); font-style: italic; }
+.plan-input:focus { outline: none; border-color: var(--accent); background: var(--paper); }
+.plan-generate { margin-top: 1.5rem; padding: 1rem 2.25rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; }
+.plan-generate:hover:not(:disabled) { background: var(--accent); }
+.plan-generate:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.plan-output { display: none; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--line); }
+.plan-output.active { display: block; animation: fadeUp 0.5s ease; }
+.plan-output-tag { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+.plan-output-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin-bottom: 2.5rem; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.plan-output-phase { padding: 1.75rem 2rem; background: var(--cream-soft); border-left: 3px solid var(--accent); margin-bottom: 1.25rem; }
+.plan-output-phase-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+.plan-output-days { font-family: 'Poppins', sans-serif; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.plan-output-phase-name { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.plan-output-block { margin-top: 1rem; }
+.plan-output-q { font-size: 0.78rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 0.25rem; }
+.plan-output-a { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1rem; color: var(--ink); line-height: 1.5; padding-left: 0; }
+.plan-retake { margin-top: 2rem; background: none; border: 1px solid var(--line); padding: 0.7rem 1.5rem; font-family: 'Poppins', sans-serif; font-size: 0.85rem; color: var(--muted); cursor: pointer; letter-spacing: 0.03em; transition: all 0.2s; }
+.plan-retake:hover { border-color: var(--ink); color: var(--ink); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reflection, takeaways, reading, complete, next, footer — same as 1.4 */
+.reflection { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.reflection::before { content: ''; position: absolute; right: -15%; top: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 65%); pointer-events: none; }
+.reflection .section-title { color: var(--cream); }
+.reflection .section-num { color: var(--accent-soft); }
+.reflection .section-num::before { background: var(--accent-soft); }
+.reflection-prompt { font-family: 'Poppins', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.35; font-style: italic; color: var(--cream); max-width: 50ch; margin-bottom: 2.5rem; font-weight: 500; letter-spacing: -0.015em; }
+.reflection-input { width: 100%; max-width: 720px; min-height: 160px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18); color: var(--cream); padding: 1.5rem 1.75rem; font-family: 'Poppins', sans-serif; font-size: 1rem; resize: vertical; line-height: 1.6; transition: border-color 0.2s; }
+.reflection-input::placeholder { color: rgba(255, 255, 255, 0.4); font-style: italic; }
+.reflection-input:focus { outline: none; border-color: var(--accent-soft); }
+.reflection-note { margin-top: 1.25rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+.reflection-saved { display: inline-block; margin-left: 1rem; color: var(--accent-soft); font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+.reflection-saved.visible { opacity: 1; }
+
+.takeaways { padding: 7rem 0; }
+.takeaway-list { list-style: none; counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.takeaway-list li { counter-increment: t; padding: 2.5rem 2rem 2rem; background: var(--paper); border: 1px solid var(--line); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.takeaway-list li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.takeaway-list li::before { content: counter(t, decimal-leading-zero); position: absolute; top: -0.75rem; left: 2rem; background: var(--cream); padding: 0 0.6rem; font-family: 'Poppins', sans-serif; font-style: italic; color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+.takeaway-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.takeaway-body { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+
+.reading { background: var(--cream-soft); padding: 7rem 0; }
+.reading-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 3rem; }
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+.reading-item { background: var(--paper); padding: 2.25rem 2rem 2rem; border-top: 3px solid var(--accent); transition: transform 0.3s, box-shadow 0.3s; }
+.reading-item:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.reading-source { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem; font-weight: 600; }
+.reading-title { font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.75rem; font-weight: 600; color: var(--ink); }
+.reading-meta { font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+
+.complete-section { padding: 7rem 0 8rem; text-align: center; }
+.complete-section .section-num { justify-content: center; }
+.complete-section .section-title { margin: 0 auto 1rem; }
+.complete-lead { max-width: 52ch; margin: 0 auto 2.5rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+.complete-btn { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.3rem 2.75rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
+.complete-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 20px 40px -15px rgba(26, 189, 196, 0.4); }
+.complete-btn.done { background: var(--accent); pointer-events: none; }
+.complete-check { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.complete-btn.done .complete-check { opacity: 1; }
+.complete-btn.done .complete-text::after { content: ' complete'; }
+
+.next-module { background: var(--ink); color: var(--cream); padding: 5rem 0; position: relative; overflow: hidden; }
+.next-module::before { content: ''; position: absolute; left: -10%; top: -30%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.12) 0%, transparent 65%); pointer-events: none; }
+.next-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2.5rem; position: relative; z-index: 2; }
+.next-label { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.65rem; font-weight: 600; }
+.next-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 0.65rem; font-weight: 600; letter-spacing: -0.02em; }
+.next-title em { font-style: italic; color: var(--accent-soft); }
+.next-desc { color: rgba(255, 255, 255, 0.72); max-width: 50ch; font-size: 1rem; line-height: 1.55; }
+.next-cta { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.1rem 2.2rem; border: 1px solid var(--cream); color: var(--cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; font-weight: 500; transition: all 0.25s; white-space: nowrap; }
+.next-cta:hover { background: var(--cream); color: var(--ink); }
+.next-prev { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+.next-prev:hover { color: var(--accent-soft); }
+
+footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+.footer-content a { color: var(--accent-soft); text-decoration: none; }
+.footer-content a:hover { color: var(--cream); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .different-row { grid-template-columns: 50px 1fr; gap: 1rem; padding: 1.75rem 1.5rem; }
+  .different-implication { grid-column: 2; }
+  .shift-row { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.5rem 0; }
+  .shift-num { font-size: 2rem; }
+  .plan-card { padding: 2.5rem 2rem; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 3.5rem; }
+  section.stats-band, section.different, section.shifts, section.plan, section.reflection, section.takeaways, section.reading, section.complete-section { padding: 4.5rem 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .crumb { font-size: 0.7rem; }
+  .plan-card { padding: 2rem 1.5rem; }
+}
+
+.source-link {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.source-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+.reading-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.reading-link::after {
+  content: ' ↗';
+  font-size: 0.82em;
+  color: var(--accent);
+  display: inline-block;
+  margin-left: 0.1em;
+  transition: transform 0.2s;
+}
+.reading-link:hover {
+  color: var(--accent);
+}
+.reading-link:hover::after {
+  transform: translate(2px, -2px);
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand">
+      <span class="brand-mark"></span>
+      <span>Axidio <span class="brand-uni">University</span></span>
+    </a>
+    <div class="crumb"><a href="axidio-university.html">Track 1</a> · Module 1.5</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="module-tag">Module 1.5 · Leading in the AI Era</div>
+    <h1>The destination keeps <em>moving</em>.</h1>
+    <p class="hero-deck">
+      Most change management playbooks were built for transitions with a fixed end state — a new ERP, a new org chart, a new policy. <strong>AI change isn't like that.</strong> The tools, use cases, and implications all evolve faster than any rollout plan. This module is about leading through that — and a 90-day plan to turn the leadership behaviors in this track into team practice.
+    </p>
+    <div class="hero-meta"><div class="meta-item"><span class="meta-label">Built for</span><span class="meta-value">Anyone who leads</span></div>
+      <div class="meta-item"><span class="meta-label">Track</span><span class="meta-value">Leading in AI</span></div>
+      <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">5 of 6</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="section-num reveal">01 — Why change leadership matters</div>
+    <h2 class="section-title reveal">Change is the work — not a phase <em>of</em> the work.</h2>
+    <p class="stats-lead reveal">
+      In traditional transformations, change management is a stream alongside the technical work. In AI, change management <em>is</em> the work — and leaders who treat it like a side workstream consistently watch their initiatives stall.
+    </p>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="47">0</span>%</span>
+        <p class="stat-text">of senior leaders rank leadership effectiveness as the biggest single factor driving AI ROI — bigger than any technology investment.</p>
+        <p class="stat-source"><a href="https://hbr.org/2026/03/7-factors-that-drive-returns-on-ai-investments-according-to-a-new-survey" target="_blank" rel="noopener" class="source-link">Harvard Business Review</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">2×</span>
+        <p class="stat-text">revenue growth advantage for companies that invest in building trust around AI vs. those that don't. Change leadership pays back.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">Most</span>
+        <p class="stat-text">organizations are redeploying time saved through AI into new tasks rather than cutting headcount. The workforce story is transformation, not elimination.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="different">
+  <div class="container">
+    <div class="section-num reveal">02 — Why this change is different</div>
+    <h2 class="section-title reveal">Four ways AI change <em>breaks</em> the traditional playbook.</h2>
+    <p class="different-lead reveal">
+      If you reach for the same playbook you used for your last ERP rollout or org restructure, you'll spend a year executing it and still not have moved your team. Here's why — and what changes about how you lead.
+    </p>
+
+    <div class="different-list">
+      <div class="different-row reveal">
+        <div class="different-num">01</div>
+        <div>
+          <div class="different-name">The destination keeps moving.</div>
+          <p class="different-desc">Traditional change has an end state: a defined system, structure, or policy you're navigating to. AI change has no fixed destination — the tools, capabilities, and use cases keep evolving while you're rolling them out. The communication-then-execution pattern doesn't fit.</p>
+        </div>
+        <div class="different-implication">
+          <div class="different-implication-label">Implication</div>
+          <p class="different-implication-text">Lead with direction and principles, not a roadmap. Update the team monthly on what's changed and what that means.</p>
+        </div>
+      </div>
+
+      <div class="different-row reveal">
+        <div class="different-num">02</div>
+        <div>
+          <div class="different-name">The fear is bigger than usual.</div>
+          <p class="different-desc">Most change initiatives ask people to learn a new tool or process. AI change asks people to consider whether their <em>role</em> still exists. That fear runs deeper than any change management framework was designed to handle.</p>
+        </div>
+        <div class="different-implication">
+          <div class="different-implication-label">Implication</div>
+          <p class="different-implication-text">Talk about roles before tools. Be specific. Acknowledge the fear instead of dismissing it.</p>
+        </div>
+      </div>
+
+      <div class="different-row reveal">
+        <div class="different-num">03</div>
+        <div>
+          <div class="different-name">The capability is distributed, not centralized.</div>
+          <p class="different-desc">Past tech transformations were rolled out top-down through IT. AI capability is distributed — anyone with a laptop has access to the same tools your CIO does. Centralized rollout plans miss what's already happening on your team.</p>
+        </div>
+        <div class="different-implication">
+          <div class="different-implication-label">Implication</div>
+          <p class="different-implication-text">Identify the people already experimenting. Empower them as ambassadors. Don't pretend you're starting from zero.</p>
+        </div>
+      </div>
+
+      <div class="different-row reveal">
+        <div class="different-num">04</div>
+        <div>
+          <div class="different-name">The proof comes from peers, not pilots.</div>
+          <p class="different-desc">In traditional change, a successful pilot is the proof you need to scale. In AI, the pilot rarely generalizes — the work that matters is whether <em>peers</em> on your team are sharing stories with each other about what worked. That's the only signal that scales.</p>
+        </div>
+        <div class="different-implication">
+          <div class="different-implication-label">Implication</div>
+          <p class="different-implication-text">Stop running pilots and presenting results. Start running rhythms — weekly stories your team tells each other.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shifts">
+  <div class="container">
+    <div class="section-num reveal">03 — Three communication shifts</div>
+    <h2 class="section-title reveal">How to <em>talk</em> about the change, without losing people.</h2>
+    <p class="shifts-lead reveal">
+      How leaders communicate about AI change predicts adoption more than any rollout plan. Three shifts come up consistently in the research — moves that distinguish leaders whose teams lean in from leaders whose teams comply and quietly disengage.
+    </p>
+
+    <div class="shift-row reveal">
+      <div class="shift-num">01</div>
+      <div class="shift-side from">
+        <span class="shift-tag">Shift from — Process</span>
+        <p class="shift-quote">"We're rolling out AI tools across the org by Q3."</p>
+        <p class="shift-explain">Reads as a corporate mandate. The team hears "compliance is required." Nobody is inspired by a timeline.</p>
+      </div>
+      <div class="shift-side to">
+        <span class="shift-tag">Shift to — Purpose</span>
+        <p class="shift-quote">"Our goal is to make better decisions, faster, with less burnout. AI is part of how we get there. Here's how it changes <em>your</em> work, specifically."</p>
+        <p class="shift-explain">Anchors the change in something the team already wants. AI becomes a means, not the message.</p>
+      </div>
+    </div>
+
+    <div class="shift-row reveal">
+      <div class="shift-num">02</div>
+      <div class="shift-side from">
+        <span class="shift-tag">Shift from — Tools</span>
+        <p class="shift-quote">"We're adopting [Tool X] across the team starting next month."</p>
+        <p class="shift-explain">Centers the conversation on software. The team hears noise — "another tool" — and waits for the next one to replace it.</p>
+      </div>
+      <div class="shift-side to">
+        <span class="shift-tag">Shift to — Roles</span>
+        <p class="shift-quote">"Here's how this role will look in twelve months. Here's what stays the same. Here's what changes. Here's where AI fits in — and here's what won't be different."</p>
+        <p class="shift-explain">Addresses the real question underneath ("what happens to me?") and gives the team a concrete picture instead of vague reassurance.</p>
+      </div>
+    </div>
+
+    <div class="shift-row reveal">
+      <div class="shift-num">03</div>
+      <div class="shift-side from">
+        <span class="shift-tag">Shift from — Efficiency</span>
+        <p class="shift-quote">"AI will help us do more with less."</p>
+        <p class="shift-explain">Heard as a euphemism for headcount cuts. Even when it isn't, the team correctly identifies the pattern and quietly braces for it.</p>
+      </div>
+      <div class="shift-side to">
+        <span class="shift-tag">Shift to — Redeployment</span>
+        <p class="shift-quote">"AI will save us roughly X hours per week per role. Here's what we're going to do with those hours."</p>
+        <p class="shift-explain">Names the savings honestly, then names the use of them. The conversation becomes about what's possible, not about who survives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan">
+  <div class="container">
+    <div class="section-num reveal">04 — The exercise</div>
+    <h2 class="section-title reveal">Your <em>90-day</em> change plan.</h2>
+    <p class="plan-lead reveal">
+      Fill in the three phases below. Your answers compose into a 90-day plan you can screenshot, share with your manager, or pin to your monitor. Real specifics beat aspirational language — write what you'll actually do.
+    </p>
+
+    <div class="plan-card reveal">
+      <div class="plan-phase">
+        <div class="plan-phase-header">
+          <span class="plan-phase-num">01</span>
+          <span class="plan-phase-name">Days 1–30 — Find your ambassadors.</span>
+        </div>
+        <p class="plan-phase-desc">Your first 30 days are about mapping who's already on the curve. Some of your team is experimenting privately; some is opting out quietly. Identify both.</p>
+        <div class="plan-input-group">
+          <div>
+            <div class="plan-input-label">2–3 people on my team who could be AI ambassadors (already curious, already experimenting, others trust them):</div>
+            <textarea class="plan-input" id="p1a" placeholder="Names + one sentence on why each"></textarea>
+          </div>
+          <div>
+            <div class="plan-input-label">1–2 people most at risk of being left behind (anxious, avoidant, or quietly opting out):</div>
+            <textarea class="plan-input" id="p1b" placeholder="Names + one sentence on what they need"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-phase">
+        <div class="plan-phase-header">
+          <span class="plan-phase-num">02</span>
+          <span class="plan-phase-name">Days 31–60 — Reframe the conversation.</span>
+        </div>
+        <p class="plan-phase-desc">In the second month, run the three communication shifts. The point isn't to give a single speech — it's to retire the old framings and replace them, one conversation at a time.</p>
+        <div class="plan-input-group">
+          <div>
+            <div class="plan-input-label">How will I describe the purpose of AI change to my team (not the process, the purpose)?</div>
+            <textarea class="plan-input" id="p2a" placeholder="Write the actual sentence you'll use in your next staff meeting"></textarea>
+          </div>
+          <div>
+            <div class="plan-input-label">Which role on my team most needs a specific role-and-AI conversation in the next 60 days?</div>
+            <textarea class="plan-input" id="p2b" placeholder="Role + the specific question you need to answer for that role"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-phase">
+        <div class="plan-phase-header">
+          <span class="plan-phase-num">03</span>
+          <span class="plan-phase-name">Days 61–90 — Build the rhythm.</span>
+        </div>
+        <p class="plan-phase-desc">By month three, the work shifts from "running a change initiative" to "establishing a rhythm." The rhythm is what scales beyond your direct effort.</p>
+        <div class="plan-input-group">
+          <div>
+            <div class="plan-input-label">What's one weekly ritual I'll establish (e.g. "I tried something" rounds, weekly AI experiment shares, monthly office hours)?</div>
+            <textarea class="plan-input" id="p3a" placeholder="The specific ritual + when it happens"></textarea>
+          </div>
+          <div>
+            <div class="plan-input-label">What's one signal I'll watch to know if it's working?</div>
+            <textarea class="plan-input" id="p3b" placeholder="The observable behavior change that tells you the rhythm is real"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button class="plan-generate" id="planGenerate" disabled>Generate my plan →</button>
+
+      <div class="plan-output" id="planOutput">
+        <div class="plan-output-tag">Your 90-day change plan</div>
+        <h3 class="plan-output-title">From now until day 90.</h3>
+
+        <div class="plan-output-phase">
+          <div class="plan-output-phase-header">
+            <span class="plan-output-days">Days 01—30</span>
+            <span class="plan-output-phase-name">Find your ambassadors</span>
+          </div>
+          <div class="plan-output-block">
+            <div class="plan-output-q">My ambassadors</div>
+            <p class="plan-output-a" id="out1a"></p>
+          </div>
+          <div class="plan-output-block">
+            <div class="plan-output-q">Who needs support</div>
+            <p class="plan-output-a" id="out1b"></p>
+          </div>
+        </div>
+
+        <div class="plan-output-phase">
+          <div class="plan-output-phase-header">
+            <span class="plan-output-days">Days 31—60</span>
+            <span class="plan-output-phase-name">Reframe the conversation</span>
+          </div>
+          <div class="plan-output-block">
+            <div class="plan-output-q">How I'll describe the purpose</div>
+            <p class="plan-output-a" id="out2a"></p>
+          </div>
+          <div class="plan-output-block">
+            <div class="plan-output-q">Role-specific conversation I need to have</div>
+            <p class="plan-output-a" id="out2b"></p>
+          </div>
+        </div>
+
+        <div class="plan-output-phase">
+          <div class="plan-output-phase-header">
+            <span class="plan-output-days">Days 61—90</span>
+            <span class="plan-output-phase-name">Build the rhythm</span>
+          </div>
+          <div class="plan-output-block">
+            <div class="plan-output-q">My weekly ritual</div>
+            <p class="plan-output-a" id="out3a"></p>
+          </div>
+          <div class="plan-output-block">
+            <div class="plan-output-q">The signal I'll watch</div>
+            <p class="plan-output-a" id="out3b"></p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; font-size: 0.92rem; color: var(--muted); font-style: italic; line-height: 1.55;">
+          Screenshot this. Share it with one person you trust to hold you to it. The plans that work are the ones somebody else has seen.
+        </div>
+
+        <button class="plan-retake" id="planRetake">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflection">
+  <div class="container">
+    <div class="section-num reveal">05 — Reflection</div>
+    <h2 class="section-title reveal">Before you move on.</h2>
+    <p class="reflection-prompt reveal">
+      Of the three communication shifts — purpose, roles, redeployment — which one are you most quietly avoiding having with your team? Why?
+    </p>
+    <textarea class="reflection-input" id="reflectionInput" placeholder="Write your reflection here..."></textarea>
+    <p class="reflection-note">Your reflection stays in this browser. Nothing is sent anywhere — this is for you.<span class="reflection-saved" id="reflectionSaved">✓ saved locally</span></p>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="section-num reveal">06 — Takeaways</div>
+    <h2 class="section-title reveal">Three things to carry into Module 1.6.</h2>
+    <ol class="takeaway-list">
+      <li class="reveal">
+        <h3 class="takeaway-title">Old playbooks don't fit.</h3>
+        <p class="takeaway-body">AI change has no fixed destination, runs on distributed capability, and triggers existential fear in ways traditional transformations don't. Lead with principles, not roadmaps.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Three shifts move the conversation.</h3>
+        <p class="takeaway-body">Purpose over process. Roles over tools. Redeployment over efficiency. The leaders whose teams lean in are running these three shifts in their actual sentences, not their slide decks.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Rhythm scales beyond you.</h3>
+        <p class="takeaway-body">The 90-day plan ends with rhythm because rhythm is what survives without your direct effort. Module 1.6 turns that rhythm into the durable practice that sustains the work for years.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="reading">
+  <div class="container">
+    <div class="section-num reveal">07 — Going deeper</div>
+    <h2 class="section-title reveal">Recommended reading.</h2>
+    <p class="reading-lead reveal">Three short pieces. Each is a primary source for ideas in this module.</p>
+    <div class="reading-grid">
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey QuantumBlack</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/a-generative-ai-reset-rewiring-to-turn-potential-into-value-in-2024" target="_blank" rel="noopener" class="reading-link">Reconfiguring Work: Change Management in the Age of Gen AI</a></h3>
+        <p class="reading-meta">the ambassadors / superusers framework, with case examples</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener" class="reading-link">The State of AI in 2025 — Workforce Implications</a></h3>
+        <p class="reading-meta">executive summary; sourced for the redeployment finding</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">Bain &amp; Company</div>
+        <h3 class="reading-title"><a href="https://www.bain.com/insights/want-more-out-of-your-ai-investments-think-people-first/" target="_blank" rel="noopener" class="reading-link">Want More Out of Your AI Investments? Think People First.</a></h3>
+        <p class="reading-meta">role design as the AI value lever</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="complete-section">
+  <div class="container">
+    <div class="section-num reveal">08 — Complete</div>
+    <h2 class="section-title reveal">Ready to move on?</h2>
+    <p class="complete-lead reveal">
+      Mark this module complete and your progress will be saved. The last module of Track 1 is next.
+    </p>
+    <button class="complete-btn" id="completeBtn">
+      <span class="complete-text">Mark module</span>
+      <span class="complete-check">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="next-module">
+  <div class="container">
+    <div class="next-card">
+      <div>
+        <a href="module-1-4-creating-space-to-experiment.html" class="next-prev">← Module 1.4 — Creating Space to Experiment</a>
+        <div class="next-label" style="margin-top: 1.5rem;">Final module of Track 1</div>
+        <div class="next-title">Module 1.6 — Building <em>trust</em>, setting guardrails</div>
+        <p class="next-desc">
+          What turns AI adoption from a one-time push into a durable practice — and a charter builder that produces a one-page set of principles you can share with your team this week.
+        </p>
+      </div>
+      <a href="module-1-6-building-trust.html" class="next-cta">Begin Module 1.6 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>Axidio University · A complimentary program for Axidio clients</div>
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+}, { passive: true });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1200;
+      const startTime = performance.now();
+      const animate = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased);
+        if (progress < 1) requestAnimationFrame(animate);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+// Plan builder
+const inputs = ['p1a', 'p1b', 'p2a', 'p2b', 'p3a', 'p3b'];
+const generateBtn = document.getElementById('planGenerate');
+
+function checkInputs() {
+  const allFilled = inputs.every(id => document.getElementById(id).value.trim().length > 3);
+  generateBtn.disabled = !allFilled;
+}
+inputs.forEach(id => document.getElementById(id).addEventListener('input', checkInputs));
+
+generateBtn.addEventListener('click', () => {
+  inputs.forEach((id, i) => {
+    const outId = 'out' + id.substring(1);
+    document.getElementById(outId).textContent = document.getElementById(id).value.trim();
+  });
+  document.getElementById('planOutput').classList.add('active');
+  setTimeout(() => {
+    document.getElementById('planOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+});
+
+document.getElementById('planRetake').addEventListener('click', () => {
+  inputs.forEach(id => document.getElementById(id).value = '');
+  document.getElementById('planOutput').classList.remove('active');
+  generateBtn.disabled = true;
+  document.querySelector('.plan-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+const reflectionInput = document.getElementById('reflectionInput');
+const reflectionSaved = document.getElementById('reflectionSaved');
+let savedTimer;
+reflectionInput.addEventListener('input', () => {
+  clearTimeout(savedTimer);
+  reflectionSaved.classList.remove('visible');
+  savedTimer = setTimeout(() => {
+    reflectionSaved.classList.add('visible');
+    setTimeout(() => reflectionSaved.classList.remove('visible'), 2000);
+  }, 600);
+});
+
+document.getElementById('completeBtn').addEventListener('click', function() {
+  this.classList.add('done');
+});
+</script>
+
+</body>
+</html>

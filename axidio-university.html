@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axidio University — Complimentary leadership programs for Axidio clients</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  /* Axidio brand palette */
+  --cream: #ffffff;
+  --cream-soft: #f5f9fa;
+  --paper: #ffffff;
+  --ink: #0f1419;
+  --ink-soft: #3a4651;
+  --accent: #1abdc4;
+  --accent-soft: #5dd3d8;
+  --accent-dark: #14959b;
+  --gold: #ffd43b;
+  --coral: #ff6b9d;
+  --muted: #6b7480;
+  --line: #e5ebed;
+  --line-soft: #f0f4f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clean Axidio aesthetic — no paper texture */
+
+/* Nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand-mark {
+  width: 34px;
+  height: 24px;
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+}
+/* Three teal diamonds rising diagonally — evokes the Axidio arrow burst */
+.brand-mark::before {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  box-shadow:
+    10px -8px 0 0 var(--accent),
+    20px -16px 0 0 var(--accent);
+}
+/* Yellow + coral accent dots */
+.brand-mark::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: -22px 16px 0 0 var(--coral);
+}
+.brand-uni {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav-link {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-link:hover {
+  color: var(--accent);
+}
+.nav-cta {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+section { position: relative; z-index: 2; }
+
+/* Hero */
+.hero {
+  padding: 8rem 0 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -10%;
+  top: 15%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 2.5rem;
+}
+.hero-tag::before {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: var(--accent);
+}
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  color: var(--ink);
+  margin-bottom: 2.5rem;
+  max-width: 18ch;
+}
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero-deck {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  color: var(--ink-soft);
+  max-width: 58ch;
+  line-height: 1.5;
+  font-weight: 300;
+}
+.hero-deck strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+.hero-meta {
+  margin-top: 4rem;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 220px;
+}
+.meta-block-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.meta-block-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+/* Section base */
+.section-num {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-num::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  max-width: 22ch;
+  margin-bottom: 2rem;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.section-lead {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  max-width: 60ch;
+  line-height: 1.55;
+  font-weight: 300;
+  margin-bottom: 4rem;
+}
+
+/* Why band */
+.why-band {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 7rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.why-band::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  bottom: -20%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.14) 0%, transparent 60%);
+  pointer-events: none;
+}
+.why-band .section-title { color: var(--cream); }
+.why-band .section-num { color: var(--accent-soft); }
+.why-band .section-num::before { background: var(--accent-soft); }
+.why-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.why-body {
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.65;
+  font-weight: 300;
+}
+.why-body p { margin-bottom: 1.25rem; }
+.why-body strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+.why-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.pillar {
+  padding: 1.75rem 1.5rem;
+  border-left: 2px solid var(--accent-soft);
+  background: rgba(255,255,255,0.03);
+}
+.pillar-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--cream);
+}
+.pillar-body {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+/* Tracks */
+.tracks {
+  padding: 7rem 0;
+}
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.track-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 2.5rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.track-card.featured {
+  border-color: var(--ink);
+}
+.track-card.featured::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 2rem;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+}
+.track-num {
+  font-family: 'Poppins', sans-serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+.track-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+.track-desc {
+  font-size: 0.98rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  flex: 1;
+}
+.track-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 1rem;
+}
+.track-count {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.track-status {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.track-status.live { color: var(--accent); }
+.track-status.coming { color: var(--muted); }
+
+/* Track 1 detail */
+.track-detail {
+  background: var(--cream-soft);
+  padding: 7rem 0;
+}
+.track-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+.track-detail-header .section-title {
+  margin-bottom: 0;
+}
+.track-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.track-detail-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent-soft);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.module-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.module-row {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 2.5rem;
+  border-bottom: 1px solid var(--line-soft);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.2s;
+  position: relative;
+}
+.module-row:last-child { border-bottom: none; }
+.module-row.available { cursor: pointer; }
+.module-row.available:hover {
+  background: var(--cream);
+}
+.module-row.available:hover .module-cta {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+.module-row.locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.module-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 300;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.module-row.locked .module-number {
+  color: var(--muted);
+}
+.module-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.module-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.module-desc {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  max-width: 60ch;
+}
+.module-time {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.module-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s, transform 0.2s;
+}
+.module-cta.locked-cta {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Stats */
+.stats-section {
+  padding: 7rem 0;
+  background: var(--ink);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.stats-section::before {
+  content: '';
+  position: absolute;
+  right: -15%;
+  top: -30%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.15) 0%, transparent 65%);
+  pointer-events: none;
+}
+.stats-section .section-title { color: var(--cream); }
+.stats-section .section-num { color: var(--accent-soft); }
+.stats-section .section-num::before { background: var(--accent-soft); }
+.stats-section .section-lead { color: rgba(255, 255, 255, 0.78); }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2.5rem;
+}
+.big-stat {
+  border-top: 1px solid rgba(255,255,255,0.18);
+  padding-top: 1.75rem;
+}
+.big-stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent-soft);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.03em;
+  display: block;
+}
+.big-stat-text {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.55;
+}
+.big-stat-source {
+  margin-top: 1.1rem;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* FAQ */
+.faq {
+  padding: 7rem 0;
+  background: var(--cream-soft);
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: 900px;
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+.faq-item {
+  border-bottom: 1px solid var(--line);
+}
+.faq-q {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 1.75rem 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--accent); }
+.faq-toggle {
+  font-family: 'Manrope', sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+  font-weight: 300;
+  transition: transform 0.3s;
+  line-height: 1;
+}
+.faq-item.open .faq-toggle {
+  transform: rotate(45deg);
+}
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.faq-a-inner {
+  padding: 0 0 1.75rem;
+  font-size: 1rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  max-width: 65ch;
+}
+.faq-item.open .faq-a {
+  max-height: 320px;
+}
+
+/* CTA band */
+.cta-band {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 6rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-band-content {
+  position: relative;
+  z-index: 2;
+}
+.cta-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  max-width: 24ch;
+  margin: 0 auto 1.5rem;
+  color: var(--cream);
+  letter-spacing: -0.02em;
+}
+.cta-title em {
+  font-style: italic;
+  color: var(--accent-soft);
+}
+.cta-body {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 52ch;
+  margin: 0 auto 2.5rem;
+  line-height: 1.55;
+}
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem 2.5rem;
+  background: var(--accent);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+.cta-btn:hover {
+  background: var(--cream);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 4rem 0 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+.footer-brand {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.footer-brand em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-soft);
+}
+.footer-tagline {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+  max-width: 38ch;
+  line-height: 1.55;
+}
+.footer-col-title {
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+.footer-link {
+  display: block;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.92rem;
+  text-decoration: none;
+  margin-bottom: 0.65rem;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: var(--cream); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.55);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-bottom a {
+  color: var(--accent-soft);
+  text-decoration: none;
+}
+
+/* Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .why-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .module-row { grid-template-columns: 60px 1fr; gap: 1.5rem; padding: 1.75rem 1.5rem; }
+  .module-time, .module-cta { grid-column: 2; padding-top: 0.5rem; }
+  .module-number { font-size: 1.75rem; }
+  .nav-links { gap: 1rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4.5rem 0 3.5rem; }
+  section { padding: 4.5rem 0 !important; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .nav-links .nav-link { display: none; }
+  .track-detail-header { flex-direction: column; align-items: flex-start; }
+  .hero-meta { gap: 2rem; }
+  .module-row { padding: 1.5rem 1.25rem; }
+}
+
+.source-link {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.source-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+.reading-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.reading-link:hover {
+  color: var(--accent);
+}
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand">
+      <span class="brand-mark"></span>
+      <span>Axidio <span class="brand-uni">University</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#tracks" class="nav-link">Tracks</a>
+      <a href="#why" class="nav-link">Why this exists</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="https://axidio.com" class="nav-cta">← axidio.com</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">Axidio University · Now in pilot</div>
+    <h1>Built for the leaders our clients <em>are becoming</em>.</h1>
+    <p class="hero-deck">
+      A complimentary leadership development program for Axidio client teams. <strong>Designed for anyone who leads</strong> — first-line supervisor to C-suite — and grounded in the research on what actually makes AI adoption work.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-block">
+        <span class="meta-block-label">Cost</span>
+        <span class="meta-block-value">Complimentary for clients</span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-block-label">Format</span>
+        <span class="meta-block-value">Self-paced</span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-block-label">Outcome</span>
+        <span class="meta-block-value">Credentials you can share</span>
+      </div>
+      <div class="meta-block">
+        <span class="meta-block-label">Built by</span>
+        <span class="meta-block-value">Axidio AI Advisory</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="why-band" id="why">
+  <div class="container">
+    <div class="section-num reveal">01 — Why this exists</div>
+    <h2 class="section-title reveal">The technology isn't the bottleneck. <em>Leadership is.</em></h2>
+    <div class="why-grid">
+      <div class="why-body reveal">
+        <p>Our clients are running AI initiatives that span every function — forecasting, fulfillment, transportation, S&amp;OP. Some are working. <strong>Most are stalling.</strong></p>
+        <p>The pattern is consistent across BCG, McKinsey, MIT, Bain, and Harvard research: when AI initiatives fail, it isn't the technology. It's leadership and culture. Specifically, it's leaders who don't yet have the playbook for leading teams through a kind of change where the destination keeps moving.</p>
+        <p>Axidio University is our response. <strong>It's free for our clients</strong> because the work we do together gets better when their leaders are ready. We built it for everyone on a client's team who leads people — not just the executives who sit at the strategy table.</p>
+      </div>
+      <div class="why-pillars reveal">
+        <div class="pillar">
+          <div class="pillar-title">Leadership-first</div>
+          <p class="pillar-body">Every module teaches a leadership behavior, not an AI concept. AI is the context, not the subject.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Research-grounded</div>
+          <p class="pillar-body">Every claim is traceable. We cite the source. No vibes-based curriculum.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Job-level agnostic</div>
+          <p class="pillar-body">Built for first-line supervisors and C-suite alike. Different stakes, same leadership questions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tracks" id="tracks">
+  <div class="container">
+    <div class="section-num reveal">02 — The program</div>
+    <h2 class="section-title reveal">Three tracks. <em>One foundation.</em></h2>
+    <p class="section-lead reveal">
+      The curriculum is built around three audience-specific tracks. Each is self-contained — start anywhere, finish anywhere. Together they form a complete program a client organization can deploy across its leadership.
+    </p>
+    <div class="track-grid">
+      <div class="track-card featured reveal">
+        <span class="track-num">Track 01.</span>
+        <h3 class="track-title">Leading in the AI Era</h3>
+        <p class="track-desc">The leadership behaviors that determine whether AI adoption works — modeling, workflow thinking, creating safety, leading through change.</p>
+        <div class="track-meta">
+          <span class="track-count">6 modules</span>
+          <span class="track-status live">● Now in pilot</span>
+        </div>
+      </div>
+      <div class="track-card reveal">
+        <span class="track-num">Track 02.</span>
+        <h3 class="track-title">AI for Supply Chain Practitioners</h3>
+        <p class="track-desc">Functional fluency for planners, analysts, and ops managers — where AI is changing forecasting, inventory, transportation, warehousing, and S&amp;OP.</p>
+        <div class="track-meta">
+          <span class="track-count">8 modules · 8 available</span>
+          <span class="track-status live">● Live now</span>
+        </div>
+      </div>
+      <div class="track-card reveal">
+        <span class="track-num">Track 03.</span>
+        <h3 class="track-title">RETINA Power User Certification</h3>
+        <p class="track-desc">Get more out of the Axidio RETINA platform — building dashboards, working with RIA, exception management, and the workflow patterns that scale.</p>
+        <div class="track-meta">
+          <span class="track-count">6 modules</span>
+          <span class="track-status coming">Coming Q4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="track-detail" id="track-1">
+  <div class="container">
+    <div class="track-detail-header">
+      <div>
+        <div class="section-num reveal">03 — Track 1 modules</div>
+        <h2 class="section-title reveal">Leading in the <em>AI Era</em>.</h2>
+      </div>
+      <div class="track-detail-badge reveal">Live now</div>
+    </div>
+    <p class="section-lead reveal" style="margin-bottom: 3.5rem;">
+      Six modules, sequenced deliberately. Each one teaches a single leadership behavior, grounded in published research and finished with a practical exercise the learner can apply within a week.
+    </p>
+
+    <div class="module-list">
+      <a href="module-1-1-leadership-mandate.html" class="module-row available reveal">
+        <div class="module-number">1.1</div>
+        <div class="module-info">
+          <div class="module-name">The Leadership Mandate in the AI Era</div>
+          <div class="module-desc">Why leaders themselves are the variable that most predicts AI success or failure — and the three default stances every leader needs to recognize in themselves.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-1-2-leading-by-example.html" class="module-row available reveal">
+        <div class="module-number">1.2</div>
+        <div class="module-info">
+          <div class="module-name">Leading by Example: Modeling AI Use</div>
+          <div class="module-desc">What modeling AI use actually looks like, why visible behavior moves teams faster than any strategy memo, and the 30-day commitment that makes it real.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-1-3-workflow-first.html" class="module-row available reveal">
+        <div class="module-number">1.3</div>
+        <div class="module-info">
+          <div class="module-name">Workflow First: Rethinking How Work Gets Done</div>
+          <div class="module-desc">Why workflow redesign is the biggest predictor of AI ROI, and the questions that get a team unstuck from automating broken processes.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-1-4-creating-space-to-experiment.html" class="module-row available reveal">
+        <div class="module-number">1.4</div>
+        <div class="module-info">
+          <div class="module-name">Creating Space to Experiment</div>
+          <div class="module-desc">Psychological safety in practice — the foundational research from Amy Edmondson, applied to teams navigating fear of replacement and fear of irrelevance at the same time.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-1-5-leading-through-change.html" class="module-row available reveal">
+        <div class="module-number">1.5</div>
+        <div class="module-info">
+          <div class="module-name">Leading Your Team Through the Change</div>
+          <div class="module-desc">How to communicate, support, and guide a team through a transition where the destination keeps moving — and the role of AI ambassadors in scaling that effort.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-1-6-building-trust.html" class="module-row available reveal">
+        <div class="module-number">1.6</div>
+        <div class="module-info">
+          <div class="module-name">Building Trust, Setting Guardrails, Sustaining Momentum</div>
+          <div class="module-desc">What turns AI adoption from a one-time push into a durable practice — trust, governance as enabler, and the ethical leadership that protects long-term value.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="track-detail" id="track-2" style="background: var(--cream-soft);">
+  <div class="container">
+    <div class="track-detail-header">
+      <div>
+        <div class="section-num reveal">04 — Track 2 modules</div>
+        <h2 class="section-title reveal">AI for Supply Chain <em>Practitioners</em>.</h2>
+      </div>
+      <div class="track-detail-badge reveal">Live now</div>
+    </div>
+    <p class="section-lead reveal" style="margin-bottom: 3.5rem;">
+      Eight modules going deep on the practitioner work — demand planning, inventory, sourcing, S&amp;OP, and the workflows on your screen this week. Built for any supply chain practitioner, no AI background assumed. All eight modules are now live.
+    </p>
+
+    <div class="module-list">
+      <a href="module-2-1-foundations.html" class="module-row available reveal">
+        <div class="module-number">2.1</div>
+        <div class="module-info">
+          <div class="module-name">Foundations: Where AI Actually Changes Supply Chain Work</div>
+          <div class="module-desc">A practitioner's map of AI across the end-to-end supply chain — what's real, what's promising, what's hype, and the three patterns that show up in every function we'll cover next.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-2-2-demand-planning.html" class="module-row available reveal">
+        <div class="module-number">2.2</div>
+        <div class="module-info">
+          <div class="module-name">Demand Planning in the AI Era</div>
+          <div class="module-desc">Where the work has changed the most. Statistical baselines, narrative overrides, exception briefs, and the parts of forecast review that AI can't yet touch.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-2-3-inventory.html" class="module-row available reveal">
+        <div class="module-number">2.3</div>
+        <div class="module-info">
+          <div class="module-name">Inventory &amp; Replenishment</div>
+          <div class="module-desc">Multi-echelon optimization meets agentic exception handling. How safety stock policies change when demand sensing runs in real time — and where AI is still brittle.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-2-4-network-sourcing.html" class="module-row available reveal">
+        <div class="module-number">2.4</div>
+        <div class="module-info">
+          <div class="module-name">Network Design &amp; Strategic Sourcing</div>
+          <div class="module-desc">Scenario modeling at speed. How AI changes the cadence of network and sourcing decisions from annual exercise to continuous practice — and how risk modeling sharpens.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-2-5-manufacturing.html" class="module-row available reveal">
+        <div class="module-number">2.5</div>
+        <div class="module-info">
+          <div class="module-name">Manufacturing &amp; Production Planning</div>
+          <div class="module-desc">Constraint-aware scheduling, predictive maintenance integration, and the production planner's day with and without AI assistance. Where the factory floor is being rewired.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-2-6-transportation.html" class="module-row available reveal">
+        <div class="module-number">2.6</div>
+        <div class="module-info">
+          <div class="module-name">Transportation &amp; Logistics</div>
+          <div class="module-desc">Routing, mode selection, carrier management, and the early agentic layer where AI literally books and adjusts. Where human-in-the-loop matters most.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-2-7-sop.html" class="module-row available reveal">
+        <div class="module-number">2.7</div>
+        <div class="module-info">
+          <div class="module-name">S&amp;OP and Integrated Business Planning</div>
+          <div class="module-desc">The supply chain's monthly leadership rhythm — and how AI is changing meeting prep, the exception brief, and the consensus process around it.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+
+      <a href="module-2-8-toolkit.html" class="module-row available reveal">
+        <div class="module-number">2.8</div>
+        <div class="module-info">
+          <div class="module-name">Working with AI: A Practitioner's Toolkit</div>
+          <div class="module-desc">The cross-cutting capstone. Prompt patterns for supply chain work, knowing when AI is confidently wrong, building your own AI-assisted workbook, and the questions to ask before trusting a model output.</div>
+        </div><div class="module-cta">Begin →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="container">
+    <div class="section-num reveal">05 — Why now</div>
+    <h2 class="section-title reveal">The research is <em>unambiguous</em>.</h2>
+    <p class="section-lead reveal">
+      Across every major study published in the last 18 months, the same pattern repeats. AI initiatives fail on leadership and culture — not technology. The numbers are stark.
+    </p>
+    <div class="stats-grid">
+      <div class="big-stat reveal">
+        <span class="big-stat-number">70%</span>
+        <p class="big-stat-text">of AI adoption challenges trace to people and process issues, not technology.</p>
+        <p class="big-stat-source"><a href="https://www.bcg.com/publications/2026/ai-transformation-is-a-workforce-transformation" target="_blank" rel="noopener" class="source-link">BCG AI Radar, 2024</a></p>
+      </div>
+      <div class="big-stat reveal">
+        <span class="big-stat-number">95%</span>
+        <p class="big-stat-text">of generative AI pilots show no measurable bottom-line impact — most fail on brittle workflows.</p>
+        <p class="big-stat-source"><a href="https://mlq.ai/media/quarterly_decks/v0.1_State_of_AI_in_Business_2025_Report.pdf" target="_blank" rel="noopener" class="source-link">MIT, 2025 study</a></p>
+      </div>
+      <div class="big-stat reveal">
+        <span class="big-stat-number">83%</span>
+        <p class="big-stat-text">of executives believe psychological safety measurably improves AI initiative success.</p>
+        <p class="big-stat-source"><a href="https://www.infosys.com/newsroom/press-releases/2025/psychological-safety-driving-ai-initiatives.html" target="_blank" rel="noopener" class="source-link">MIT Technology Review, 2025</a></p>
+      </div>
+      <div class="big-stat reveal">
+        <span class="big-stat-number">47%</span>
+        <p class="big-stat-text">of senior business leaders rank leadership effectiveness as the biggest factor driving AI ROI.</p>
+        <p class="big-stat-source"><a href="https://hbr.org/2026/03/7-factors-that-drive-returns-on-ai-investments-according-to-a-new-survey" target="_blank" rel="noopener" class="source-link">Harvard Business Review</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-num reveal">06 — Common questions</div>
+    <h2 class="section-title reveal">FAQ.</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <button class="faq-q">Is Axidio University really free?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes — completely complimentary for active Axidio clients. The program is a benefit of working with us. There's no separate billing, no per-seat license, and no upsell wrapped inside the modules. The reason we built it this way is simple: the engagements we run together work better when client leaders show up ready.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Who is this for inside our organization?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Anyone who leads a team. The curriculum is deliberately job-level agnostic — a first-line warehouse supervisor and a Chief Supply Chain Officer face genuinely different stakes, but the underlying leadership questions are the same. Distribute it broadly.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is this a replacement for paid AI Advisory work?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">No — by design. Axidio University teaches generic leadership behaviors with AI as the context. It does not architect AI solutions for your business, assess your readiness in detail, or build a custom roadmap. That's the paid AI Advisory practice. The University makes leaders <em>ready</em> for that engagement; it does not replace it.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long does a track take?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Track 1 is six modules. Each is self-paced — most learners spread the track across two to four weeks. Modules are self-contained, so you can complete them in any order, though we recommend starting at 1.1.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What do I get when I finish?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">A completion credential for each track that you can share on LinkedIn. More importantly: a specific set of leadership practices you can apply to your team within days, and a vocabulary that makes you a sharper collaborator with the AI work happening across your organization.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">When are Tracks 2 and 3 launching?<span class="faq-toggle">+</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Track 2 (AI for Supply Chain Practitioners) is now fully launched — all eight modules from foundations through the practitioner's capstone toolkit are live. Track 3 (RETINA Power User Certification) follows. If you're already an Axidio client and want early access to Track 3 draft modules, ask your engagement lead.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-band-content">
+      <h2 class="cta-title">Ready to start with <em>Module 1.1</em>?</h2>
+      <p class="cta-body">No registration. No email gate. Just open the module and begin. Your progress lives in your browser.</p>
+      <a href="module-1-1-leadership-mandate.html" class="cta-btn">Begin Track 1 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark"></span>
+          Axidio <em>University</em>
+        </div>
+        <p class="footer-tagline">A complimentary leadership development program for Axidio client teams. Built by the Axidio AI Advisory practice.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Program</div>
+        <a href="#tracks" class="footer-link">Tracks</a>
+        <a href="#track-1" class="footer-link">Track 1 modules</a>
+        <a href="#faq" class="footer-link">FAQ</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Axidio</div>
+        <a href="https://axidio.com" class="footer-link">axidio.com</a>
+        <a href="https://axidio.com/ai-advisory.php" class="footer-link">AI Advisory</a>
+        <a href="https://axidio.com/retina.php" class="footer-link">RETINA</a>
+        <a href="https://axidio.com/contact-us.php" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+      <div>Complimentary for active Axidio clients</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Reveal on scroll
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    // Open this if it wasn't already
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2.2 — Demand Planning in the AI Era | Axidio University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #ffffff;
+  --cream-soft: #f5f9fa;
+  --paper: #ffffff;
+  --ink: #0f1419;
+  --ink-soft: #3a4651;
+  --accent: #1abdc4;
+  --accent-soft: #5dd3d8;
+  --accent-dark: #14959b;
+  --gold: #ffd43b;
+  --coral: #ff6b9d;
+  --muted: #6b7480;
+  --line: #e5ebed;
+  --line-soft: #f0f4f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 100; transition: width 0.15s linear; }
+
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 1280px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.7rem; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 34px; height: 24px; position: relative; flex-shrink: 0; display: inline-block; }
+.brand-mark::before { content: ''; position: absolute; bottom: 2px; left: 0; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); box-shadow: 10px -8px 0 0 var(--accent), 20px -16px 0 0 var(--accent); }
+.brand-mark::after { content: ''; position: absolute; top: 0; right: 2px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; box-shadow: -22px 16px 0 0 var(--coral); }
+.brand-uni { font-style: italic; font-weight: 400; color: var(--accent); }
+.crumb { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.crumb a:hover { color: var(--accent); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+section { position: relative; z-index: 2; }
+
+.hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -10%; top: 30%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.06) 0%, transparent 70%); pointer-events: none; }
+.module-tag { display: inline-flex; align-items: center; gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2.5rem; }
+.module-tag::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink); margin-bottom: 2.5rem; max-width: 18ch; }
+.hero h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.hero-deck { font-size: 1.3rem; color: var(--ink-soft); max-width: 58ch; line-height: 1.5; font-weight: 300; }
+.hero-deck strong { font-weight: 600; color: var(--ink); }
+.hero-meta { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--line); max-width: 800px; }
+.meta-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.meta-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.meta-value { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: var(--ink); font-weight: 600; }
+
+.section-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.95rem; color: var(--accent); margin-bottom: 1.2rem; letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.section-num::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.section-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 26ch; margin-bottom: 2rem; }
+.section-title em { font-style: italic; color: var(--accent); font-weight: 600; }
+
+/* Stats */
+.stats-band { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.stats-band::before { content: ''; position: absolute; left: -10%; bottom: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 60%); pointer-events: none; }
+.stats-band .section-title { color: var(--cream); }
+.stats-band .section-num { color: var(--accent-soft); }
+.stats-band .section-num::before { background: var(--accent-soft); }
+.stats-lead { max-width: 60ch; color: rgba(255, 255, 255, 0.78); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+.stat { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 1.75rem; }
+.stat-number { font-family: 'Poppins', sans-serif; font-size: clamp(3.5rem, 7vw, 5rem); font-weight: 600; line-height: 1; color: var(--accent-soft); margin-bottom: 1.25rem; display: block; letter-spacing: -0.03em; }
+.stat-text { font-size: 1rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
+.stat-source { margin-top: 1.25rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.08em; text-transform: uppercase; }
+.source-link {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.source-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+
+/* Before / After comparison */
+.beforeafter { padding: 7rem 0; }
+.beforeafter-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.ba-col { padding: 2.5rem 2.25rem; background: var(--paper); border: 1px solid var(--line); position: relative; }
+.ba-col-before::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--muted); }
+.ba-col-after::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--accent); }
+.ba-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1.25rem; }
+.ba-col-before .ba-label { color: var(--muted); }
+.ba-col-after .ba-label { color: var(--accent); }
+.ba-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; line-height: 1.25; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 1.5rem; }
+.ba-list { list-style: none; padding: 0; }
+.ba-list li { padding: 0.85rem 0 0.85rem 1.5rem; border-bottom: 1px dashed var(--line-soft); position: relative; font-size: 0.96rem; color: var(--ink-soft); line-height: 1.5; }
+.ba-list li:last-child { border-bottom: none; }
+.ba-list li::before { content: ''; position: absolute; left: 0; top: 1.25rem; width: 8px; height: 1px; background: var(--accent); }
+.ba-col-before .ba-list li::before { background: var(--muted); }
+.ba-list li strong { font-weight: 600; color: var(--ink); }
+.ba-summary { margin-top: 2.5rem; padding: 1.75rem 2rem; background: var(--cream-soft); border-left: 3px solid var(--accent); font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.5; }
+.ba-summary strong { font-style: normal; font-weight: 600; color: var(--accent); }
+
+/* Three changes */
+.changes { padding: 7rem 0; background: var(--cream-soft); }
+.changes-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.change-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.change-block { display: grid; grid-template-columns: 100px 1fr; gap: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--paper); border: 1px solid var(--line); transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+.change-block::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--accent); }
+.change-block:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.change-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 2.5rem; color: var(--accent); font-weight: 500; line-height: 1; padding-top: 0.25rem; }
+.change-body { flex: 1; }
+.change-name { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.015em; }
+.change-name em { font-style: italic; color: var(--accent); }
+.change-desc { font-size: 1rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.25rem; }
+.change-desc strong { font-weight: 600; color: var(--ink); }
+.change-pattern { display: inline-block; padding: 0.4rem 0.85rem; background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.04em; font-weight: 600; border-left: 2px solid var(--accent); }
+
+/* The override question */
+.override { padding: 7rem 0; }
+.override-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.override-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.override-col { background: var(--paper); padding: 2.5rem 2.25rem; border: 1px solid var(--line); position: relative; }
+.override-col-more::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--gold); }
+.override-col-less::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--coral); }
+.override-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1.25rem; }
+.override-col-more .override-label { color: var(--gold); }
+.override-col-less .override-label { color: var(--coral); }
+.override-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; line-height: 1.25; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 1.5rem; }
+.override-list { list-style: none; padding: 0; }
+.override-list li { padding: 0.85rem 0 0.85rem 1.5rem; border-bottom: 1px dashed var(--line-soft); position: relative; font-size: 0.96rem; color: var(--ink-soft); line-height: 1.55; }
+.override-list li:last-child { border-bottom: none; }
+.override-list li::before { content: ''; position: absolute; left: 0; top: 1.3rem; width: 8px; height: 1px; }
+.override-col-more .override-list li::before { background: var(--gold); }
+.override-col-less .override-list li::before { background: var(--coral); }
+.override-list li strong { font-weight: 600; color: var(--ink); }
+
+/* Exercise */
+.exercise { padding: 7rem 0; background: var(--cream-soft); }
+.exercise-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 3.5rem; font-weight: 300; }
+.exercise-card { background: var(--paper); border: 1px solid var(--line); padding: 4rem; max-width: 920px; margin: 0 auto; position: relative; box-shadow: 0 1px 0 rgba(15, 20, 25, 0.04), 0 30px 60px -30px rgba(15, 20, 25, 0.1); }
+.exercise-card::before { content: ''; position: absolute; top: -1px; left: 3rem; width: 80px; height: 3px; background: var(--accent); }
+.exercise-step { margin-bottom: 2.75rem; padding-bottom: 2.5rem; border-bottom: 1px dashed var(--line); }
+.exercise-step:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
+.exercise-step-header { display: flex; align-items: baseline; gap: 1.25rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+.exercise-step-num { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+.exercise-step-q { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.exercise-step-help { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.5; }
+.exercise-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.exercise-option { background: var(--cream-soft); border: 1px solid var(--line); padding: 1rem 1.25rem; font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: var(--ink); cursor: pointer; text-align: left; transition: all 0.2s; font-weight: 500; }
+.exercise-option:hover { border-color: var(--accent); background: var(--paper); color: var(--accent); }
+.exercise-option.selected { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.exercise-input { width: 100%; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.98rem; color: var(--ink); transition: border-color 0.2s, background 0.2s; resize: vertical; min-height: 100px; line-height: 1.5; font-weight: 400; }
+.exercise-input:focus { outline: none; border-color: var(--accent); background: var(--paper); }
+.exercise-input::placeholder { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+
+.exercise-generate { margin-top: 1rem; padding: 1rem 2.25rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; }
+.exercise-generate:hover:not(:disabled) { background: var(--accent); }
+.exercise-generate:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.exercise-output { display: none; margin-top: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--ink); color: var(--cream); position: relative; animation: none; }
+.exercise-output.active { display: block; animation: fadeUp 0.5s ease; }
+.exercise-output::before { content: ''; position: absolute; top: 0; left: 0; width: 80px; height: 3px; background: var(--accent-soft); }
+.exercise-output-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.75rem; font-weight: 600; }
+.exercise-output-title { font-family: 'Poppins', sans-serif; font-size: 1.5rem; line-height: 1.2; color: var(--cream); margin-bottom: 1.75rem; font-weight: 600; letter-spacing: -0.015em; }
+.exercise-output-title em { font-style: italic; color: var(--accent-soft); }
+.exercise-output-block { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.exercise-output-block:last-of-type { border-bottom: none; }
+.exercise-output-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); font-weight: 600; margin-bottom: 0.45rem; }
+.exercise-output-value { font-family: 'Poppins', sans-serif; font-size: 1rem; color: rgba(255, 255, 255, 0.95); line-height: 1.5; }
+.exercise-output-value.italic { font-style: italic; }
+.exercise-closing { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.18); }
+.exercise-closing-text { font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: rgba(255, 255, 255, 0.78); line-height: 1.55; font-style: italic; }
+.exercise-closing-text strong { font-style: normal; color: var(--cream); font-weight: 600; }
+.exercise-retake { margin-top: 1.5rem; background: none; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); padding: 0.65rem 1.5rem; font-family: 'Poppins', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+.exercise-retake:hover { border-color: var(--accent-soft); color: var(--accent-soft); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Reflection */
+.reflection { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.reflection::before { content: ''; position: absolute; right: -15%; top: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 65%); pointer-events: none; }
+.reflection .section-title { color: var(--cream); }
+.reflection .section-num { color: var(--accent-soft); }
+.reflection .section-num::before { background: var(--accent-soft); }
+.reflection-prompt { font-family: 'Poppins', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.35; font-style: italic; color: var(--cream); max-width: 52ch; margin-bottom: 2.5rem; font-weight: 500; letter-spacing: -0.015em; }
+.reflection-input { width: 100%; max-width: 720px; min-height: 160px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18); color: var(--cream); padding: 1.5rem 1.75rem; font-family: 'Poppins', sans-serif; font-size: 1rem; resize: vertical; line-height: 1.6; transition: border-color 0.2s; }
+.reflection-input::placeholder { color: rgba(255, 255, 255, 0.4); font-style: italic; }
+.reflection-input:focus { outline: none; border-color: var(--accent-soft); }
+.reflection-note { margin-top: 1.25rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+.reflection-saved { display: inline-block; margin-left: 1rem; color: var(--accent-soft); font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+.reflection-saved.visible { opacity: 1; }
+
+/* Takeaways */
+.takeaways { padding: 7rem 0; }
+.takeaway-list { list-style: none; counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.takeaway-list li { counter-increment: t; padding: 2.5rem 2rem 2rem; background: var(--paper); border: 1px solid var(--line); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.takeaway-list li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.takeaway-list li::before { content: counter(t, decimal-leading-zero); position: absolute; top: -0.75rem; left: 2rem; background: var(--cream); padding: 0 0.6rem; font-family: 'Poppins', sans-serif; font-style: italic; color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+.takeaway-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.takeaway-body { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* Reading */
+.reading { background: var(--cream-soft); padding: 7rem 0; }
+.reading-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 3rem; }
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+.reading-item { background: var(--paper); padding: 2.25rem 2rem 2rem; border-top: 3px solid var(--accent); transition: transform 0.3s, box-shadow 0.3s; }
+.reading-item:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.reading-source { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem; font-weight: 600; }
+.reading-title { font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.75rem; font-weight: 600; color: var(--ink); }
+.reading-link { color: inherit; text-decoration: none; transition: color 0.2s; }
+.reading-link::after { content: ' ↗'; font-size: 0.82em; color: var(--accent); display: inline-block; margin-left: 0.1em; transition: transform 0.2s; }
+.reading-link:hover { color: var(--accent); }
+.reading-link:hover::after { transform: translate(2px, -2px); }
+.reading-meta { font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+
+/* Complete */
+.complete-section { padding: 7rem 0 8rem; text-align: center; }
+.complete-section .section-num { justify-content: center; }
+.complete-section .section-title { margin: 0 auto 1rem; }
+.complete-lead { max-width: 52ch; margin: 0 auto 2.5rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+.complete-btn { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.3rem 2.75rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
+.complete-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 20px 40px -15px rgba(26, 189, 196, 0.4); }
+.complete-btn.done { background: var(--accent); pointer-events: none; }
+.complete-check { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.complete-btn.done .complete-check { opacity: 1; }
+.complete-btn.done .complete-text::after { content: ' complete'; }
+
+/* Next module */
+.next-module { background: var(--ink); color: var(--cream); padding: 5rem 0; position: relative; overflow: hidden; }
+.next-module::before { content: ''; position: absolute; left: -10%; top: -30%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.12) 0%, transparent 65%); pointer-events: none; }
+.next-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2.5rem; position: relative; z-index: 2; }
+.next-label { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.65rem; font-weight: 600; }
+.next-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 0.65rem; font-weight: 600; letter-spacing: -0.02em; }
+.next-title em { font-style: italic; color: var(--accent-soft); }
+.next-desc { color: rgba(255, 255, 255, 0.72); max-width: 50ch; font-size: 1rem; line-height: 1.55; }
+.next-cta { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.1rem 2.2rem; border: 1px solid var(--cream); color: var(--cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; font-weight: 500; transition: all 0.25s; white-space: nowrap; }
+.next-cta.active-next:hover { background: var(--cream); color: var(--ink); }
+.next-prev { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+.next-prev:hover { color: var(--accent-soft); }
+
+footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+.footer-content a { color: var(--accent-soft); text-decoration: none; }
+.footer-content a:hover { color: var(--cream); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .ba-grid { grid-template-columns: 1fr; }
+  .override-grid { grid-template-columns: 1fr; }
+  .change-block { grid-template-columns: 60px 1fr; gap: 1.5rem; padding: 2rem 2rem 1.75rem; }
+  .change-num { font-size: 1.8rem; }
+  .exercise-card { padding: 2.5rem 2rem; }
+  .exercise-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 3.5rem; }
+  section.stats-band, section.beforeafter, section.changes, section.override, section.exercise, section.reflection, section.takeaways, section.reading, section.complete-section { padding: 4.5rem 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .crumb { font-size: 0.7rem; }
+  .exercise-card { padding: 2rem 1.5rem; }
+  .change-block { padding: 1.75rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand">
+      <span class="brand-mark"></span>
+      <span>Axidio <span class="brand-uni">University</span></span>
+    </a>
+    <div class="crumb"><a href="axidio-university.html">Track 2</a> · Module 2.2</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="module-tag">Module 2.2 · AI for Supply Chain Practitioners</div>
+    <h1>Where AI changed planning <em>first</em>.</h1>
+    <p class="hero-deck">
+      Demand planning is supply chain's longest-running experiment with AI. Machine learning has been delivering measurable wins on the forecast for years; LLMs are now layering narrative, override surfacing, and consensus support on top. <strong>The work has changed.</strong> This module walks through what's actually different in a planner's week — and where judgment still has to come from a human.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Built for</span><span class="meta-value">Demand planners</span></div>
+      <div class="meta-item"><span class="meta-label">Track</span><span class="meta-value">SCM Practitioner</span></div>
+      <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">2 of 8</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="section-num reveal">01 — What the research says</div>
+    <h2 class="section-title reveal">The forecast is the headline, but the <em>work</em> is the story.</h2>
+    <p class="stats-lead reveal">
+      Across multi-year McKinsey research, AI in demand planning produces a consistent pattern of gains — and Gartner projects the capability becoming baseline by 2030. The numbers are real. The harder question for any practitioner is what to do with the time AI gives you back.
+    </p>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <span class="stat-number">20–<span class="counter-num" data-target="50">0</span>%</span>
+        <p class="stat-text">reduction in demand forecast errors with AI-driven forecasting, compared to traditional statistical baselines.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/harnessing-generative-ai-in-manufacturing-and-supply-chains" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="65">0</span>%</span>
+        <p class="stat-text">reduction in lost sales and product unavailability — a downstream effect of better demand forecasts feeding inventory.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/harnessing-generative-ai-in-manufacturing-and-supply-chains" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">25–<span class="counter-num" data-target="40">0</span>%</span>
+        <p class="stat-text">improvement in administrative costs in planning operations — the time freed when AI handles routine baseline and narrative work.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/harnessing-generative-ai-in-manufacturing-and-supply-chains" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="70">0</span>%</span>
+        <p class="stat-text">of large organizations projected to adopt AI-based demand forecasting by 2030. Touchless forecasting is moving from experiment to baseline.</p>
+        <p class="stat-source"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-09-16-gartner-predicts-70-percent-of-large-orgs-will-adopt-ai-based-supply-chain-forecasting-to-predict-future-demand-by-2030" target="_blank" rel="noopener" class="source-link">Gartner, 2025</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="beforeafter">
+  <div class="container">
+    <div class="section-num reveal">02 — The planner's week</div>
+    <h2 class="section-title reveal">What's actually different about Monday morning.</h2>
+    <p class="beforeafter-lead reveal">
+      The work didn't disappear. It moved. Compare the rhythm of a demand planner's week before mature AI tooling and after. The shift isn't more output — it's a different allocation of attention.
+    </p>
+
+    <div class="ba-grid">
+      <div class="ba-col ba-col-before reveal">
+        <div class="ba-label">Before</div>
+        <h3 class="ba-title">The planner's week, pre-AI</h3>
+        <ul class="ba-list">
+          <li><strong>Generate the baseline.</strong> Pull data, run the statistical model, clean up obvious anomalies, save the file.</li>
+          <li><strong>Review every SKU.</strong> Scan hundreds or thousands of forecasts. Spot the off-pattern ones manually.</li>
+          <li><strong>Hand-tune the overrides.</strong> Adjust forecasts based on promo plans, customer info, known disruptions.</li>
+          <li><strong>Write the narrative from scratch.</strong> Variance explanations, override rationales, deck for the demand consensus.</li>
+          <li><strong>Defend it in the meeting.</strong> Stakeholders push back; you answer with what you remember and what's on the page.</li>
+        </ul>
+      </div>
+
+      <div class="ba-col ba-col-after reveal">
+        <div class="ba-label">After</div>
+        <h3 class="ba-title">The planner's week, post-AI</h3>
+        <ul class="ba-list">
+          <li><strong>The baseline runs autonomously.</strong> ML model trained on history, seasonality, leading indicators — produces a forecast with a measured accuracy you can trust by category.</li>
+          <li><strong>AI surfaces the SKUs that need you.</strong> Anomalies, large variance, new patterns — the system shows the ten that matter, not the thousand that don't.</li>
+          <li><strong>You override with context.</strong> Promo, customer call, fire at a competitor's plant — you bring the things the model can't see.</li>
+          <li><strong>The narrative drafts itself.</strong> LLM proposes variance explanations and override rationales; you edit for judgment, framing, and political read.</li>
+          <li><strong>You defend it with the data behind you.</strong> Stakeholder asks why — you (or an AI copilot) can pull the underlying drivers in seconds.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ba-summary reveal">
+      The work shifts from <strong>generation</strong> to <strong>curation</strong>. The hours don't necessarily shrink — but the questions you spend them on get more interesting.
+    </div>
+  </div>
+</section>
+
+<section class="changes">
+  <div class="container">
+    <div class="section-num reveal">03 — Three specific changes</div>
+    <h2 class="section-title reveal">The three things AI <em>actually</em> changes in a planning cycle.</h2>
+    <p class="changes-lead reveal">
+      Map each one to a pattern from Module 2.1. None of them is hypothetical — all three are in production at organizations running mature demand planning AI today.
+    </p>
+
+    <div class="change-list">
+      <div class="change-block reveal">
+        <div class="change-num">01</div>
+        <div class="change-body">
+          <h3 class="change-name">The <em>baseline</em> gets better — and runs without you.</h3>
+          <p class="change-desc">Machine learning models routinely outperform traditional statistical forecasts on stable, dense-history categories. <strong>The 20–50% accuracy improvement headlines come from this change alone.</strong> The model trains on more signals (seasonality, weather, promotions, leading indicators) and updates continuously. For most teams, this is the first AI win — and the easiest to measure.</p>
+          <span class="change-pattern">Pattern 01 · Better prediction</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">02</div>
+        <div class="change-body">
+          <h3 class="change-name">The <em>overrides</em> get surfaced for you.</h3>
+          <p class="change-desc">Instead of reviewing every SKU, you review the ones the system flags — large variance, new pattern, missing data, off-policy override history. <strong>The list of "needs your attention" is now in the tens, not the thousands.</strong> The skill shifts from "spot the anomaly" to "decide what to do about the surfaced anomaly." Most planners are spending less time hunting and more time deciding.</p>
+          <span class="change-pattern">Pattern 02 · Exception management at scale</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">03</div>
+        <div class="change-body">
+          <h3 class="change-name">The <em>narrative</em> drafts itself.</h3>
+          <p class="change-desc">An LLM reads the forecast, the actuals, the variance, your override notes — and drafts the variance explanation, the consensus deck, the brief for the next S&amp;OP. <strong>You edit instead of starting from blank.</strong> The catch: this is the pattern most likely to hallucinate. A drafted narrative that sounds confident and is subtly wrong is worse than no draft at all. The discipline is to read every sentence with your domain knowledge engaged.</p>
+          <span class="change-pattern">Pattern 03 · Decision support &amp; narrative</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="override">
+  <div class="container">
+    <div class="section-num reveal">04 — The override question</div>
+    <h2 class="section-title reveal">When to <em>trust</em> the model — and when to <em>override</em> it.</h2>
+    <p class="override-lead reveal">
+      The single most consequential judgment in modern demand planning isn't the forecast number — it's the override decision. Two failure modes are common, and both are expensive. Override too often and you erase the model's accuracy advantage. Override too rarely and you let the model carry decisions it isn't equipped to make.
+    </p>
+
+    <div class="override-grid">
+      <div class="override-col override-col-more reveal">
+        <div class="override-label">You should override more when…</div>
+        <h3 class="override-title">The model can't see what you know.</h3>
+        <ul class="override-list">
+          <li><strong>The data history is thin.</strong> New product launch, new customer, new region — the model is extrapolating from inadequate data.</li>
+          <li><strong>You have non-data context.</strong> A customer just told you about an upcoming promo. A competitor had a fire. Your sales lead has new intel that hasn't hit the data yet.</li>
+          <li><strong>The drivers have shifted.</strong> A pricing change, a category restructure, a channel shift — the model's training set assumes a world that no longer exists.</li>
+          <li><strong>A structural break is happening now.</strong> Tariffs reshaping demand, a recession changing buying patterns. The model is averaging across regimes that don't apply.</li>
+        </ul>
+      </div>
+
+      <div class="override-col override-col-less reveal">
+        <div class="override-label">You should override less when…</div>
+        <h3 class="override-title">Your override is gut, not signal.</h3>
+        <ul class="override-list">
+          <li><strong>You're anchoring to last year.</strong> Last year was a number you remember. The model has weighed all the prior years and the current trend. Don't override toward last year just because it's familiar.</li>
+          <li><strong>The override "just feels right."</strong> Without a specific reason — a known event, a stakeholder input, a piece of context — the gut override usually adds error, not signal.</li>
+          <li><strong>You're protecting against being wrong.</strong> Hedging the forecast to make a downside less embarrassing is bias, not judgment.</li>
+          <li><strong>You haven't checked the override audit.</strong> If your last twelve overrides on this SKU all went the wrong direction, that's information. Most planners don't track it. Modern AI tools do.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="container">
+    <div class="section-num reveal">05 — Bring your own forecast workflow</div>
+    <h2 class="section-title reveal">Pick a step. Find the pattern. Run an experiment.</h2>
+    <p class="exercise-lead reveal">
+      Bring the forecast workflow you actually run — weekly, monthly, the one on your screen most often. Map a piece of it to one of the three patterns from Module 2.1, and commit to one small experiment you can finish before next Friday. Aim for learning, not transformation.
+    </p>
+
+    <div class="exercise-card reveal">
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">01</span>
+          <span class="exercise-step-q">What's your primary forecasting horizon?</span>
+        </div>
+        <p class="exercise-step-help">Pick the one you spend the most time on. Most planners touch several.</p>
+        <div class="exercise-options" id="horizonOptions">
+          <button class="exercise-option" data-value="Weekly operational forecast">Weekly operational forecast</button>
+          <button class="exercise-option" data-value="Monthly demand consensus">Monthly demand consensus</button>
+          <button class="exercise-option" data-value="Quarterly / annual planning">Quarterly / annual planning</button>
+          <button class="exercise-option" data-value="New product launch forecasts">New product launch forecasts</button>
+          <button class="exercise-option" data-value="Promo &amp; event forecasts">Promo &amp; event forecasts</button>
+          <button class="exercise-option" data-value="A blend across horizons">A blend across horizons</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">02</span>
+          <span class="exercise-step-q">Describe one step of your forecast workflow.</span>
+        </div>
+        <p class="exercise-step-help">Specific is better than ambitious. The step that takes the longest, or the one you find most tedious. Note roughly how long it takes you today.</p>
+        <textarea class="exercise-input" id="workflowInput" placeholder='e.g. "Every Tuesday I export the SKU-level baseline from APO, paste it into Excel, identify the 30 SKUs with the largest week-over-week change, write a paragraph on each, and email it to demand and supply planning before Wednesday\u2019s meeting. Takes about 5 hours."'></textarea>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">03</span>
+          <span class="exercise-step-q">Which pattern would change this step the most?</span>
+        </div>
+        <p class="exercise-step-help">Best guess. Multiple patterns can apply — pick the biggest opportunity.</p>
+        <div class="exercise-options" id="patternOptions" style="grid-template-columns: 1fr;">
+          <button class="exercise-option" data-value="Pattern 01 — Better prediction. An ML baseline could replace or augment the statistical one.">Pattern 01 — Better prediction. An ML baseline could replace or augment the statistical one.</button>
+          <button class="exercise-option" data-value="Pattern 02 — Exception management. AI could surface only the SKUs that need my judgment.">Pattern 02 — Exception management. AI could surface only the SKUs that need my judgment.</button>
+          <button class="exercise-option" data-value="Pattern 03 — Decision support &amp; narrative. An LLM could draft the variance explanations or briefs.">Pattern 03 — Decision support &amp; narrative. An LLM could draft the variance explanations or briefs.</button>
+          <button class="exercise-option" data-value="Not sure yet — that's why I'm here.">Not sure yet — that's why I'm here.</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">04</span>
+          <span class="exercise-step-q">One experiment you'll run this week.</span>
+        </div>
+        <p class="exercise-step-help">Small. Concrete. Done by Friday. Comparison to your normal output is the win — even if (especially if) the AI gets some of it wrong.</p>
+        <textarea class="exercise-input" id="experimentInput" placeholder='e.g. "This Tuesday I\u2019ll paste five of next week\u2019s biggest variance SKUs into Copilot and ask it to draft the variance explanation. I\u2019ll compare what it writes to what I would have written. Flag anything wrong, anything I would have missed, and any framing it caught that I didn\u2019t."'></textarea>
+      </div>
+
+      <button class="exercise-generate" id="exerciseGenerate" disabled>Generate my experiment card →</button>
+
+      <div class="exercise-output" id="exerciseOutput">
+        <div class="exercise-output-tag">Your forecast experiment</div>
+        <h3 class="exercise-output-title">Where AI fits in <em><span id="outHorizon"></span></em>.</h3>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">The workflow step</div>
+          <p class="exercise-output-value italic" id="outWorkflow"></p>
+        </div>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">Pattern fit</div>
+          <p class="exercise-output-value" id="outPattern"></p>
+        </div>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">This week's experiment</div>
+          <p class="exercise-output-value italic" id="outExperiment"></p>
+        </div>
+
+        <div class="exercise-closing">
+          <p class="exercise-closing-text">
+            <strong>The point is the comparison, not the speed.</strong> Run the experiment. Note where the AI was useful, where it was wrong, and where it caught something you would have missed. That's the data that tells you whether to expand the experiment next week or rethink it.
+          </p>
+        </div>
+
+        <button class="exercise-retake" id="exerciseRetake">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflection">
+  <div class="container">
+    <div class="section-num reveal">06 — Reflection</div>
+    <h2 class="section-title reveal">Before you move on.</h2>
+    <p class="reflection-prompt reveal">
+      Which part of your weekly forecast cycle is most ready for AI today — and which part are you least willing to hand over? What does that tell you about where your judgment actually lives in this work?
+    </p>
+    <textarea class="reflection-input" id="reflectionInput" placeholder="Write your reflection here..."></textarea>
+    <p class="reflection-note">Your reflection stays in this browser. Nothing is sent anywhere — this is for you.<span class="reflection-saved" id="reflectionSaved">✓ saved locally</span></p>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="section-num reveal">07 — Takeaways</div>
+    <h2 class="section-title reveal">Three things to carry into Module 2.3.</h2>
+    <ol class="takeaway-list">
+      <li class="reveal">
+        <h3 class="takeaway-title">Baseline + narrative is real today.</h3>
+        <p class="takeaway-body">A better ML forecast and an LLM-drafted variance narrative are mature, deployed, and measurable. If you're a planner without either yet, you're not "early" — you're behind the curve. Both are table stakes by end of 2026.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Overrides are where judgment lives.</h3>
+        <p class="takeaway-body">The two failure modes — overriding too often, overriding too rarely — are equally expensive. The discipline is to override with reason, track the result, and adjust over time. Most planners don't audit their own overrides. Start.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Touchless forecasting is coming.</h3>
+        <p class="takeaway-body">Gartner projects 70% adoption by 2030. That doesn't mean planners disappear — it means the work that requires planners changes. Tracks 2.7 and 2.8 will come back to this.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="reading">
+  <div class="container">
+    <div class="section-num reveal">08 — Going deeper</div>
+    <h2 class="section-title reveal">Recommended reading.</h2>
+    <p class="reading-lead reveal">Three primary-source pieces on the state of AI in operations and demand planning. Each is short enough to read between meetings.</p>
+    <div class="reading-grid">
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/harnessing-generative-ai-in-manufacturing-and-supply-chains" target="_blank" rel="noopener" class="reading-link">Harnessing Generative AI in Manufacturing and Supply Chains</a></h3>
+        <p class="reading-meta">the source for the 20–50% / 65% / 25–40% numbers in the stats band; broader context on operations AI</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Operations</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/operations/our-insights/productivity-first-ai-and-the-coo-agenda" target="_blank" rel="noopener" class="reading-link">Productivity First — AI and the COO Agenda</a></h3>
+        <p class="reading-meta">where AI is changing operations work in 2025; the practitioner-level view for COOs and their teams</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">Gartner</div>
+        <h3 class="reading-title"><a href="https://www.gartner.com/en/newsroom/press-releases/2025-09-16-gartner-predicts-70-percent-of-large-orgs-will-adopt-ai-based-supply-chain-forecasting-to-predict-future-demand-by-2030" target="_blank" rel="noopener" class="reading-link">70% of Large Orgs Will Adopt AI-Based Forecasting by 2030</a></h3>
+        <p class="reading-meta">the touchless forecasting trajectory, the barriers, the five-step adoption plan Gartner recommends</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="complete-section">
+  <div class="container">
+    <div class="section-num reveal">09 — Complete</div>
+    <h2 class="section-title reveal">Ready to move on?</h2>
+    <p class="complete-lead reveal">
+      Mark this module complete and your progress will be saved. Module 2.3 is about inventory — where exception management becomes the dominant pattern.
+    </p>
+    <button class="complete-btn" id="completeBtn">
+      <span class="complete-text">Mark module</span>
+      <span class="complete-check">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="next-module">
+  <div class="container">
+    <div class="next-card">
+      <div>
+        <a href="module-2-1-foundations.html" class="next-prev">← Module 2.1 · Foundations</a>
+        <div class="next-label" style="margin-top: 1.5rem;">Next up</div>
+        <div class="next-title">Module 2.3 — Inventory &amp; <em>Replenishment</em></div>
+        <p class="next-desc">
+          From inventory <em>review</em> to inventory <em>decision</em>. Multi-echelon optimization, dynamic safety stock, agentic replenishment — and the SKUs where human judgment still wins.
+        </p>
+      </div>
+      <a href="module-2-3-inventory.html" class="next-cta active-next">Continue →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>Axidio University · A complimentary program for Axidio clients</div>
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+}, { passive: true });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1200;
+      const startTime = performance.now();
+      const animate = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased);
+        if (progress < 1) requestAnimationFrame(animate);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+// Exercise
+const state = { horizon: null, workflow: '', pattern: null, experiment: '' };
+
+document.querySelectorAll('#horizonOptions .exercise-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#horizonOptions .exercise-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.horizon = btn.dataset.value;
+    checkExerciseReady();
+  });
+});
+document.querySelectorAll('#patternOptions .exercise-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#patternOptions .exercise-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.pattern = btn.dataset.value;
+    checkExerciseReady();
+  });
+});
+document.getElementById('workflowInput').addEventListener('input', (e) => {
+  state.workflow = e.target.value.trim();
+  checkExerciseReady();
+});
+document.getElementById('experimentInput').addEventListener('input', (e) => {
+  state.experiment = e.target.value.trim();
+  checkExerciseReady();
+});
+
+function checkExerciseReady() {
+  const ready = state.horizon && state.workflow.length > 3 && state.pattern && state.experiment.length > 3;
+  document.getElementById('exerciseGenerate').disabled = !ready;
+}
+
+document.getElementById('exerciseGenerate').addEventListener('click', () => {
+  document.getElementById('outHorizon').textContent = state.horizon;
+  document.getElementById('outWorkflow').textContent = state.workflow;
+  document.getElementById('outPattern').textContent = state.pattern;
+  document.getElementById('outExperiment').textContent = state.experiment;
+  document.getElementById('exerciseOutput').classList.add('active');
+  setTimeout(() => {
+    document.getElementById('exerciseOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+});
+
+document.getElementById('exerciseRetake').addEventListener('click', () => {
+  state.horizon = null; state.workflow = ''; state.pattern = null; state.experiment = '';
+  document.querySelectorAll('.exercise-option').forEach(b => b.classList.remove('selected'));
+  document.getElementById('workflowInput').value = '';
+  document.getElementById('experimentInput').value = '';
+  document.getElementById('exerciseOutput').classList.remove('active');
+  document.getElementById('exerciseGenerate').disabled = true;
+  document.querySelector('.exercise-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+const reflectionInput = document.getElementById('reflectionInput');
+const reflectionSaved = document.getElementById('reflectionSaved');
+let savedTimer;
+reflectionInput.addEventListener('input', () => {
+  clearTimeout(savedTimer);
+  reflectionSaved.classList.remove('visible');
+  savedTimer = setTimeout(() => {
+    reflectionSaved.classList.add('visible');
+    setTimeout(() => reflectionSaved.classList.remove('visible'), 2000);
+  }, 600);
+});
+
+document.getElementById('completeBtn').addEventListener('click', function() {
+  this.classList.add('done');
+});
+</script>
+
+</body>
+</html>

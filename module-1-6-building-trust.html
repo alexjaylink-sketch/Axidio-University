@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 1.6 — Building Trust, Setting Guardrails | Axidio University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #ffffff;
+  --cream-soft: #f5f9fa;
+  --paper: #ffffff;
+  --ink: #0f1419;
+  --ink-soft: #3a4651;
+  --accent: #1abdc4;
+  --accent-soft: #5dd3d8;
+  --accent-dark: #14959b;
+  --gold: #ffd43b;
+  --coral: #ff6b9d;
+  --muted: #6b7480;
+  --line: #e5ebed;
+  --line-soft: #f0f4f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 400;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 100; transition: width 0.15s linear; }
+
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 1280px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.7rem; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 34px; height: 24px; position: relative; flex-shrink: 0; display: inline-block; }
+.brand-mark::before { content: ''; position: absolute; bottom: 2px; left: 0; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); box-shadow: 10px -8px 0 0 var(--accent), 20px -16px 0 0 var(--accent); }
+.brand-mark::after { content: ''; position: absolute; top: 0; right: 2px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; box-shadow: -22px 16px 0 0 var(--coral); }
+.brand-uni { font-style: italic; font-weight: 400; color: var(--accent); }
+.crumb { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.crumb a:hover { color: var(--accent); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+section { position: relative; z-index: 2; }
+
+/* Hero */
+.hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -10%; top: 30%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.06) 0%, transparent 70%); pointer-events: none; }
+.module-tag { display: inline-flex; align-items: center; gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2.5rem; }
+.module-tag::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+.module-tag.final { color: var(--accent); }
+.module-tag.final::after { content: '· Final module'; color: var(--muted); margin-left: 0.5rem; font-weight: 400; letter-spacing: 0.12em; }
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink); margin-bottom: 2.5rem; max-width: 18ch; }
+.hero h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.hero-deck { font-size: 1.3rem; color: var(--ink-soft); max-width: 58ch; line-height: 1.5; font-weight: 300; }
+.hero-deck strong { font-weight: 600; color: var(--ink); }
+.hero-meta { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--line); max-width: 800px; }
+.meta-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.meta-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.meta-value { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: var(--ink); font-weight: 600; }
+
+.section-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.95rem; color: var(--accent); margin-bottom: 1.2rem; letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.section-num::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.section-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 22ch; margin-bottom: 2rem; }
+.section-title em { font-style: italic; color: var(--accent); font-weight: 600; }
+
+/* Stats */
+.stats-band { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.stats-band::before { content: ''; position: absolute; left: -10%; bottom: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 60%); pointer-events: none; }
+.stats-band .section-title { color: var(--cream); }
+.stats-band .section-num { color: var(--accent-soft); }
+.stats-band .section-num::before { background: var(--accent-soft); }
+.stats-lead { max-width: 60ch; color: rgba(255, 255, 255, 0.78); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+.stat { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 1.75rem; }
+.stat-number { font-family: 'Poppins', sans-serif; font-size: clamp(3.5rem, 7vw, 5rem); font-weight: 600; line-height: 1; color: var(--accent-soft); margin-bottom: 1.25rem; display: block; letter-spacing: -0.03em; }
+.stat-text { font-size: 1rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
+.stat-source { margin-top: 1.25rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* Trust prereq */
+.trust { padding: 7rem 0; background: var(--cream-soft); }
+.trust-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.65; }
+.trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.trust-card { background: var(--paper); border: 1px solid var(--line); padding: 3rem 2.5rem; position: relative; }
+.trust-card::before { content: ''; position: absolute; top: -1px; left: 2.5rem; width: 60px; height: 3px; background: var(--accent); }
+.trust-card-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; }
+.trust-card-name { font-family: 'Poppins', sans-serif; font-size: clamp(1.5rem, 2.5vw, 1.9rem); font-weight: 600; line-height: 1.2; margin-bottom: 1rem; color: var(--ink); letter-spacing: -0.02em; }
+.trust-card-name em { font-style: italic; color: var(--accent); }
+.trust-card-desc { font-size: 1rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.25rem; }
+.trust-card-desc:last-child { margin-bottom: 0; }
+.trust-card-desc strong { font-weight: 600; color: var(--ink); }
+
+/* Governance */
+.governance { padding: 7rem 0; }
+.governance-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.gov-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.gov-card { padding: 2.25rem 2rem; background: var(--paper); border: 1px solid var(--line); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.gov-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.gov-card-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.9rem; color: var(--accent); margin-bottom: 0.85rem; font-weight: 500; }
+.gov-card-name { font-family: 'Poppins', sans-serif; font-size: 1.25rem; font-weight: 600; line-height: 1.25; margin-bottom: 0.85rem; color: var(--ink); letter-spacing: -0.015em; }
+.gov-card-desc { font-size: 0.96rem; color: var(--ink-soft); line-height: 1.55; }
+.gov-card-desc strong { font-weight: 600; color: var(--ink); }
+.gov-card-example { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--line); font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.92rem; color: var(--muted); line-height: 1.5; }
+
+/* Charter Builder */
+.charter { padding: 7rem 0; background: var(--cream-soft); }
+.charter-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 3.5rem; font-weight: 300; }
+.charter-card { background: var(--paper); border: 1px solid var(--line); padding: 4rem; max-width: 920px; margin: 0 auto; position: relative; box-shadow: 0 1px 0 rgba(15, 20, 25, 0.04), 0 30px 60px -30px rgba(15, 20, 25, 0.1); }
+.charter-card::before { content: ''; position: absolute; top: -1px; left: 3rem; width: 80px; height: 3px; background: var(--accent); }
+.charter-field { margin-bottom: 2.25rem; }
+.charter-field:last-of-type { margin-bottom: 0; }
+.charter-field-label { font-family: 'Poppins', sans-serif; font-size: 0.92rem; color: var(--ink); margin-bottom: 0.5rem; font-weight: 600; letter-spacing: -0.005em; }
+.charter-field-help { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.88rem; color: var(--muted); margin-bottom: 0.85rem; line-height: 1.45; }
+.charter-input { width: 100%; padding: 0.9rem 1.1rem; border: 1px solid var(--line); background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.98rem; color: var(--ink); transition: border-color 0.2s, background 0.2s; resize: vertical; line-height: 1.5; }
+.charter-input:focus { outline: none; border-color: var(--accent); background: var(--paper); }
+.charter-input.text { min-height: auto; padding: 0.85rem 1.1rem; }
+.charter-input.area { min-height: 90px; }
+.charter-input.area-tall { min-height: 110px; }
+.charter-input::placeholder { color: var(--muted); font-style: italic; font-size: 0.92rem; }
+.charter-generate { margin-top: 1rem; padding: 1rem 2.25rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; }
+.charter-generate:hover:not(:disabled) { background: var(--accent); }
+.charter-generate:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Charter Output — designed to look like a real document */
+.charter-output { display: none; margin-top: 3.5rem; }
+.charter-output.active { display: block; animation: fadeUp 0.5s ease; }
+.charter-document { background: var(--paper); padding: 4rem; border: 1px solid var(--line); position: relative; box-shadow: 0 10px 40px -10px rgba(15, 20, 25, 0.18); }
+.charter-document::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 60%, var(--gold) 60%, var(--gold) 80%, var(--coral) 80%, var(--coral) 100%); }
+.charter-doc-header { padding-bottom: 2rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
+.charter-doc-eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.75rem; }
+.charter-doc-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.7rem, 3.5vw, 2.4rem); font-weight: 700; line-height: 1.1; color: var(--ink); letter-spacing: -0.025em; margin-bottom: 0.5rem; }
+.charter-doc-team { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1.1rem; color: var(--ink-soft); font-weight: 400; }
+.charter-doc-section { margin-bottom: 2.5rem; }
+.charter-doc-section:last-child { margin-bottom: 0; }
+.charter-doc-section-label { font-family: 'Poppins', sans-serif; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px dashed var(--line); }
+.charter-principles-list { list-style: none; padding: 0; }
+.charter-principles-list li { font-family: 'Poppins', sans-serif; font-size: 1.05rem; line-height: 1.5; color: var(--ink); padding: 0.65rem 0 0.65rem 1.5rem; position: relative; font-weight: 500; }
+.charter-principles-list li::before { content: ''; position: absolute; left: 0; top: 1.05rem; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+.charter-doc-text { font-family: 'Poppins', sans-serif; font-size: 1rem; line-height: 1.6; color: var(--ink); white-space: pre-line; }
+.charter-doc-when { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.5; font-weight: 500; }
+.charter-doc-footer { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; }
+.charter-doc-footer-item-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.25rem; color: var(--muted); }
+.charter-doc-footer-item-value { font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: var(--ink); font-weight: 500; }
+.charter-actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.charter-action { background: none; border: 1px solid var(--line); padding: 0.85rem 1.75rem; font-family: 'Poppins', sans-serif; font-size: 0.88rem; color: var(--ink); cursor: pointer; letter-spacing: 0.03em; transition: all 0.2s; font-weight: 500; }
+.charter-action:hover { border-color: var(--accent); color: var(--accent); }
+.charter-action.primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.charter-action.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--cream); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Reflection */
+.reflection { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.reflection::before { content: ''; position: absolute; right: -15%; top: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 65%); pointer-events: none; }
+.reflection .section-title { color: var(--cream); }
+.reflection .section-num { color: var(--accent-soft); }
+.reflection .section-num::before { background: var(--accent-soft); }
+.reflection-prompt { font-family: 'Poppins', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.35; font-style: italic; color: var(--cream); max-width: 50ch; margin-bottom: 2.5rem; font-weight: 500; letter-spacing: -0.015em; }
+.reflection-input { width: 100%; max-width: 720px; min-height: 160px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18); color: var(--cream); padding: 1.5rem 1.75rem; font-family: 'Poppins', sans-serif; font-size: 1rem; resize: vertical; line-height: 1.6; transition: border-color 0.2s; }
+.reflection-input::placeholder { color: rgba(255, 255, 255, 0.4); font-style: italic; }
+.reflection-input:focus { outline: none; border-color: var(--accent-soft); }
+.reflection-note { margin-top: 1.25rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+.reflection-saved { display: inline-block; margin-left: 1rem; color: var(--accent-soft); font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+.reflection-saved.visible { opacity: 1; }
+
+/* Takeaways */
+.takeaways { padding: 7rem 0; }
+.takeaway-list { list-style: none; counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.takeaway-list li { counter-increment: t; padding: 2.5rem 2rem 2rem; background: var(--paper); border: 1px solid var(--line); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.takeaway-list li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.takeaway-list li::before { content: counter(t, decimal-leading-zero); position: absolute; top: -0.75rem; left: 2rem; background: var(--cream); padding: 0 0.6rem; font-family: 'Poppins', sans-serif; font-style: italic; color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+.takeaway-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.takeaway-body { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* Reading */
+.reading { background: var(--cream-soft); padding: 7rem 0; }
+.reading-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 3rem; }
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+.reading-item { background: var(--paper); padding: 2.25rem 2rem 2rem; border-top: 3px solid var(--accent); transition: transform 0.3s, box-shadow 0.3s; }
+.reading-item:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.reading-source { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem; font-weight: 600; }
+.reading-title { font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.75rem; font-weight: 600; color: var(--ink); }
+.reading-meta { font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+
+/* Track Completion — replaces standard "next module" for final module */
+.completion { background: var(--ink); color: var(--cream); padding: 8rem 0 7rem; position: relative; overflow: hidden; }
+.completion::before { content: ''; position: absolute; left: -10%; top: -20%; width: 700px; height: 700px; background: radial-gradient(circle, rgba(26, 189, 196, 0.16) 0%, transparent 65%); pointer-events: none; }
+.completion::after { content: ''; position: absolute; right: -10%; bottom: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255, 212, 59, 0.07) 0%, transparent 65%); pointer-events: none; }
+.completion-mark { display: inline-flex; align-items: center; gap: 0.7rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); font-weight: 600; margin-bottom: 1.5rem; }
+.completion-mark::before { content: ''; width: 36px; height: 1px; background: var(--accent-soft); }
+.completion-title { font-family: 'Poppins', sans-serif; font-size: clamp(2.6rem, 6.5vw, 4.8rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.02; color: var(--cream); margin-bottom: 1.5rem; max-width: 22ch; }
+.completion-title em { font-style: italic; color: var(--accent-soft); font-weight: 600; }
+.completion-deck { font-size: 1.2rem; color: rgba(255, 255, 255, 0.78); max-width: 56ch; line-height: 1.55; font-weight: 300; margin-bottom: 4rem; }
+.completion-deck strong { color: var(--cream); font-weight: 600; }
+
+.modules-completed { margin-bottom: 4.5rem; }
+.modules-completed-label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 1.5rem; font-weight: 600; }
+.module-completed-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem 2rem; max-width: 760px; }
+.module-completed { display: flex; align-items: center; gap: 0.85rem; padding: 0.6rem 0; font-size: 0.96rem; color: rgba(255, 255, 255, 0.85); font-weight: 400; }
+.module-completed-check { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); border-radius: 50%; flex-shrink: 0; }
+.module-completed-name strong { font-weight: 600; color: var(--cream); }
+
+.tracks-ahead { margin-top: 1rem; }
+.tracks-ahead-label { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 1.5rem; font-weight: 600; }
+.track-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.track-card { padding: 2.25rem 2rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); }
+.track-card-status { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.82rem; color: var(--gold); margin-bottom: 0.85rem; font-weight: 500; letter-spacing: 0.02em; }
+.track-card-name { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 600; line-height: 1.2; margin-bottom: 0.85rem; color: var(--cream); letter-spacing: -0.015em; }
+.track-card-desc { font-size: 0.96rem; color: rgba(255, 255, 255, 0.7); line-height: 1.55; }
+.completion-cta-row { margin-top: 4rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.completion-cta { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.1rem 2.2rem; border: 1px solid var(--cream); color: var(--cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; font-weight: 500; transition: all 0.25s; }
+.completion-cta:hover { background: var(--cream); color: var(--ink); }
+.completion-cta.primary { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.completion-cta.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--cream); }
+
+/* Complete button */
+.complete-section { padding: 7rem 0 8rem; text-align: center; }
+.complete-section .section-num { justify-content: center; }
+.complete-section .section-title { margin: 0 auto 1rem; }
+.complete-lead { max-width: 52ch; margin: 0 auto 2.5rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+.complete-btn { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.3rem 2.75rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
+.complete-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 20px 40px -15px rgba(26, 189, 196, 0.4); }
+.complete-btn.done { background: var(--accent); pointer-events: none; }
+.complete-check { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.complete-btn.done .complete-check { opacity: 1; }
+.complete-btn.done .complete-text::after { content: ' Track 1 complete'; }
+
+footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+.footer-content a { color: var(--accent-soft); text-decoration: none; }
+.footer-content a:hover { color: var(--cream); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .trust-grid { grid-template-columns: 1fr; }
+  .gov-list { grid-template-columns: 1fr; }
+  .module-completed-list { grid-template-columns: 1fr; }
+  .charter-card { padding: 2.5rem 2rem; }
+  .charter-document { padding: 2.5rem 2rem; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 3.5rem; }
+  section.stats-band, section.trust, section.governance, section.charter, section.reflection, section.takeaways, section.reading, section.complete-section, section.completion { padding: 4.5rem 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .crumb { font-size: 0.7rem; }
+  .charter-card, .charter-document { padding: 2rem 1.5rem; }
+  .trust-card { padding: 2rem 1.75rem; }
+}
+
+.source-link {
+  color: var(--accent-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+  padding-bottom: 1px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.source-link:hover {
+  color: var(--cream);
+  border-bottom-color: var(--cream);
+}
+.reading-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.reading-link::after {
+  content: ' ↗';
+  font-size: 0.82em;
+  color: var(--accent);
+  display: inline-block;
+  margin-left: 0.1em;
+  transition: transform 0.2s;
+}
+.reading-link:hover {
+  color: var(--accent);
+}
+.reading-link:hover::after {
+  transform: translate(2px, -2px);
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand">
+      <span class="brand-mark"></span>
+      <span>Axidio <span class="brand-uni">University</span></span>
+    </a>
+    <div class="crumb"><a href="axidio-university.html">Track 1</a> · Module 1.6</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="module-tag final">Module 1.6 · Leading in the AI Era</div>
+    <h1>Build the trust that <em>compounds</em>.</h1>
+    <p class="hero-deck">
+      Modeling, redesign, safety, and change leadership all add up to <strong>trust</strong> — and the leaders who turn an AI push into a durable practice are the ones who build it visibly. This module is about the guardrails that enable rather than restrict, and the one-page charter that turns it all into something your team can actually point to.
+    </p>
+    <div class="hero-meta"><div class="meta-item"><span class="meta-label">Built for</span><span class="meta-value">Anyone who leads</span></div>
+      <div class="meta-item"><span class="meta-label">Track</span><span class="meta-value">Leading in AI</span></div>
+      <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">6 of 6</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="section-num reveal">01 — Why trust compounds</div>
+    <h2 class="section-title reveal">Trust is the asset class <em>most leaders</em> underprice.</h2>
+    <p class="stats-lead reveal">
+      Trust looks soft in the moment — and pays back hardest over time. Companies that invest in it consistently outpace the ones that treat it as a slogan. Governance, ethics, and visible leadership oversight aren't compliance theater. They're how an early AI push becomes a five-year advantage.
+    </p>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <span class="stat-number">2×</span>
+        <p class="stat-text">revenue growth advantage for companies investing in AI trust — twice as likely to see 10%+ revenue growth.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">3.6×</span>
+        <p class="stat-text">bottom-line impact boost in orgs where leadership takes direct, visible oversight of AI initiatives — vs. delegating it.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">2.5×</span>
+        <p class="stat-text">more likely to earn customer trust, for organizations with mature ethical AI practices.</p>
+        <p class="stat-source"><a href="https://www.lse.ac.uk/study-at-lse/executive-education/insights/articles/seven-leadership-practices-for-successful-ai-transformation" target="_blank" rel="noopener" class="source-link">LSE Seven Practices, 2025</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="52">0</span>%</span>
+        <p class="stat-text">of boards are now always engaged in setting AI ethics policy — up sharply from prior years. Governance is moving up.</p>
+        <p class="stat-source"><a href="https://www.lse.ac.uk/study-at-lse/executive-education/insights/articles/seven-leadership-practices-for-successful-ai-transformation" target="_blank" rel="noopener" class="source-link">LSE / Conference Board</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="container">
+    <div class="section-num reveal">02 — Trust as prerequisite</div>
+    <h2 class="section-title reveal">There are <em>two</em> trust gaps. Most leaders close one.</h2>
+    <p class="trust-lead reveal">
+      Trust in AI work isn't a single thing. It's two distinct gaps that need to be closed in parallel — and most leaders work on one without realizing the other is also open. Closing one without closing the other gets you adoption that looks good on paper and erodes at the edges.
+    </p>
+
+    <div class="trust-grid">
+      <div class="trust-card reveal">
+        <div class="trust-card-label">Gap 01</div>
+        <h3 class="trust-card-name">Does my team trust <em>me</em> on this?</h3>
+        <p class="trust-card-desc">Whether your team believes you actually mean what you say about AI. Whether your behavior matches your speeches. Whether you'd hold yourself to the same standard you're asking of them.</p>
+        <p class="trust-card-desc"><strong>Closes through visible behavior, not policy.</strong> The leaders who model AI use, name what they don't know, and own the guardrails publicly close this gap. The ones who delegate it sustain it.</p>
+      </div>
+
+      <div class="trust-card reveal">
+        <div class="trust-card-label">Gap 02</div>
+        <h3 class="trust-card-name">Does my team trust <em>the AI</em>?</h3>
+        <p class="trust-card-desc">Whether your team trusts AI outputs enough to use them on real work — not just performative or low-stakes tasks. Whether they trust the guardrails enough to take a real risk.</p>
+        <p class="trust-card-desc"><strong>Closes through clarity, not enthusiasm.</strong> The teams that trust the AI are the ones with clear "always OK" lists, clear "never OK" lists, and a fast path to ask when in doubt — without the asking itself becoming a punishment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="governance">
+  <div class="container">
+    <div class="section-num reveal">03 — Governance as enabler</div>
+    <h2 class="section-title reveal">Four moves that turn guardrails into <em>permission</em>.</h2>
+    <p class="governance-lead reveal">
+      "Governance" gets a bad name on most teams because it usually shows up as restriction. The leaders who get the most from AI governance treat it as the opposite — clear permission to act, where the act is bounded. Here are four moves that distinguish enabling governance from bureaucratic governance.
+    </p>
+
+    <div class="gov-list">
+      <div class="gov-card reveal">
+        <div class="gov-card-num">01</div>
+        <div class="gov-card-name">A clear "always OK" list.</div>
+        <p class="gov-card-desc">A short list of AI uses your team can do without asking — no permission, no escalation, no review. The shorter and clearer the list, the faster your team moves.</p>
+        <p class="gov-card-example">e.g. "Drafting internal emails, summarizing meetings, brainstorming, code that won't ship to customers — all green-lit. No approval needed."</p>
+      </div>
+
+      <div class="gov-card reveal">
+        <div class="gov-card-num">02</div>
+        <div class="gov-card-name">A clear "never OK" list.</div>
+        <p class="gov-card-desc">A short list of things that always require human review — usually anything customer-facing, anything with PII, anything financial, anything legal. <strong>Be specific.</strong> "Use judgment" is not a policy.</p>
+        <p class="gov-card-example">e.g. "Customer communications must be reviewed by a person before sending. Code that touches payment flows must be reviewed by an engineer. No exceptions."</p>
+      </div>
+
+      <div class="gov-card reveal">
+        <div class="gov-card-num">03</div>
+        <div class="gov-card-name">A fast "when in doubt" path.</div>
+        <p class="gov-card-desc">A named, predictable place to go when something doesn't fit the lists. <strong>Asking can't be punished</strong> or the path becomes shadow AI use. Speed of response matters more than depth.</p>
+        <p class="gov-card-example">e.g. "Slack #ai-questions, expected response within 4 working hours. No question is too small. We celebrate the asking."</p>
+      </div>
+
+      <div class="gov-card reveal">
+        <div class="gov-card-num">04</div>
+        <div class="gov-card-name">A regular review cadence.</div>
+        <p class="gov-card-desc">The lists themselves should change as the team learns. Set a recurring review — quarterly is right for most teams — and pre-commit to moving items between lists based on real evidence.</p>
+        <p class="gov-card-example">e.g. "We review the charter every quarter. Each review, at least one item moves between lists. Evolving the charter is a sign of learning, not a failure."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="charter">
+  <div class="container">
+    <div class="section-num reveal">04 — The exercise</div>
+    <h2 class="section-title reveal">Build your team's <em>charter</em>.</h2>
+    <p class="charter-lead reveal">
+      Fill in the fields below. Your answers compose into a one-page AI Principles Charter — clean, screenshot-ready, sharable. Don't aim for perfection. Aim for clarity. The best charter is the one your team can actually point to.
+    </p>
+
+    <div class="charter-card reveal">
+      <div class="charter-field">
+        <div class="charter-field-label">Team name <span style="color: var(--muted); font-weight: 400;">(optional)</span></div>
+        <div class="charter-field-help">For the header of your charter. If you skip this, we'll call it "Our Team."</div>
+        <input type="text" class="charter-input text" id="cTeam" placeholder='e.g. "The Demand Planning Team"'>
+      </div>
+
+      <div class="charter-field">
+        <div class="charter-field-label">Our principles</div>
+        <div class="charter-field-help">3–5 short statements your team commits to. One per line. Plain language, not corporate-speak. Things like: "We disclose when AI helped." "We never let AI make a decision a person should make." "We share what didn't work, not just what did."</div>
+        <textarea class="charter-input area-tall" id="cPrinciples" placeholder='One principle per line — 3 to 5 of them'></textarea>
+      </div>
+
+      <div class="charter-field">
+        <div class="charter-field-label">Always OK on our team</div>
+        <div class="charter-field-help">A short list of things your team can use AI for without asking. Be specific about contexts and limits.</div>
+        <textarea class="charter-input area" id="cAlways" placeholder='e.g. "Drafting internal emails, summarizing meetings, brainstorming, low-stakes data analysis, learning new topics — green-lit. No approval needed."'></textarea>
+      </div>
+
+      <div class="charter-field">
+        <div class="charter-field-label">Never OK without human review</div>
+        <div class="charter-field-help">What always requires a person in the loop. Be specific. "Use judgment" is not a policy.</div>
+        <textarea class="charter-input area" id="cNever" placeholder='e.g. "Customer-facing communications must be reviewed before sending. Anything with PII must be redacted first. Financial calculations always verified by a person."'></textarea>
+      </div>
+
+      <div class="charter-field">
+        <div class="charter-field-label">When in doubt</div>
+        <div class="charter-field-help">Where someone goes to ask. Name a channel, person, or process — and make it fast and judgment-free.</div>
+        <input type="text" class="charter-input text" id="cDoubt" placeholder='e.g. "Slack #ai-questions — response within 4 working hours. No question is too small."'>
+      </div>
+
+      <button class="charter-generate" id="charterGenerate" disabled>Generate my charter →</button>
+
+      <div class="charter-output" id="charterOutput">
+        <div class="charter-document" id="charterDoc">
+          <div class="charter-doc-header">
+            <div class="charter-doc-eyebrow">AI Principles Charter</div>
+            <h2 class="charter-doc-title" id="docTitle">Our Team</h2>
+            <div class="charter-doc-team" id="docDate">As of <span id="docDateValue"></span></div>
+          </div>
+
+          <div class="charter-doc-section">
+            <div class="charter-doc-section-label">Our principles</div>
+            <ul class="charter-principles-list" id="docPrinciples"></ul>
+          </div>
+
+          <div class="charter-doc-section">
+            <div class="charter-doc-section-label">Always OK</div>
+            <p class="charter-doc-text" id="docAlways"></p>
+          </div>
+
+          <div class="charter-doc-section">
+            <div class="charter-doc-section-label">Never OK without human review</div>
+            <p class="charter-doc-text" id="docNever"></p>
+          </div>
+
+          <div class="charter-doc-section">
+            <div class="charter-doc-section-label">When in doubt</div>
+            <p class="charter-doc-when" id="docDoubt"></p>
+          </div>
+
+          <div class="charter-doc-footer">
+            <div>
+              <div class="charter-doc-footer-item-label">Reviewed</div>
+              <div class="charter-doc-footer-item-value" id="docReviewedValue"></div>
+            </div>
+            <div>
+              <div class="charter-doc-footer-item-label">Next review</div>
+              <div class="charter-doc-footer-item-value" id="docNextValue"></div>
+            </div>
+            <div>
+              <div class="charter-doc-footer-item-label">Drafted with</div>
+              <div class="charter-doc-footer-item-value">Axidio University</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charter-actions">
+          <button class="charter-action primary" id="printCharter">Print this charter</button>
+          <button class="charter-action" id="resetCharter">Start over</button>
+        </div>
+
+        <div style="margin-top: 2rem; font-size: 0.92rem; color: var(--muted); font-style: italic; line-height: 1.55; max-width: 56ch;">
+          Print this, screenshot it, or paste it into a doc your team can see. The point isn't the artifact — it's that your team can <em>point</em> to something specific when AI questions come up.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflection">
+  <div class="container">
+    <div class="section-num reveal">05 — Reflection</div>
+    <h2 class="section-title reveal">Before you close out the track.</h2>
+    <p class="reflection-prompt reveal">
+      Of everything in Track 1 — modeling, workflow redesign, psychological safety, change leadership, governance — what's the one move you'll commit to this week? Not "this quarter." This week.
+    </p>
+    <textarea class="reflection-input" id="reflectionInput" placeholder="Write your commitment here..."></textarea>
+    <p class="reflection-note">Your reflection stays in this browser. Nothing is sent anywhere — this is for you.<span class="reflection-saved" id="reflectionSaved">✓ saved locally</span></p>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="section-num reveal">06 — Takeaways</div>
+    <h2 class="section-title reveal">Three things to carry past Track 1.</h2>
+    <ol class="takeaway-list">
+      <li class="reveal">
+        <h3 class="takeaway-title">Two trust gaps, not one.</h3>
+        <p class="takeaway-body">Most leaders work on whether the team trusts the AI. Far fewer work on whether the team trusts <em>them</em> on AI. Both gaps need to close in parallel. The first is the harder one.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Governance is permission, not restriction.</h3>
+        <p class="takeaway-body">The best AI charters expand what teams can do confidently, not what they're allowed to do at all. "Always OK" lists move teams forward more than "never OK" lists protect them.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">The charter is a starting line.</h3>
+        <p class="takeaway-body">You haven't governed AI by writing a one-page charter. You've made it possible to govern AI — by giving your team something specific to point to, argue with, and evolve. The work is in the quarterly reviews.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="reading">
+  <div class="container">
+    <div class="section-num reveal">07 — Going deeper</div>
+    <h2 class="section-title reveal">Recommended reading.</h2>
+    <p class="reading-lead reveal">Three short pieces. Each is a primary source for ideas in this module.</p>
+    <div class="reading-grid">
+      <div class="reading-item reveal">
+        <div class="reading-source">LSE / Conference Board</div>
+        <h3 class="reading-title"><a href="https://www.lse.ac.uk/study-at-lse/executive-education/insights/articles/seven-leadership-practices-for-successful-ai-transformation" target="_blank" rel="noopener" class="reading-link">The Seven Practices of Trustworthy AI Governance</a></h3>
+        <p class="reading-meta">the source of the 2.5× and 52% findings; the most pragmatic governance reference available</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/tech-forward/state-of-ai-trust-in-2026-shifting-to-the-agentic-era" target="_blank" rel="noopener" class="reading-link">The State of AI in 2025 — Trust, Risk, and Oversight</a></h3>
+        <p class="reading-meta">the 3.6× leadership oversight finding, with case examples</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">Harvard Business Review</div>
+        <h3 class="reading-title"><a href="https://hbr.org/2024/05/ais-trust-problem" target="_blank" rel="noopener" class="reading-link">AI's Trust Problem</a></h3>
+        <p class="reading-meta">Chakravorti maps the twelve persistent AI risks driving skepticism — the executive-friendly diagnosis of where trust breaks</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="complete-section">
+  <div class="container">
+    <div class="section-num reveal">08 — Complete</div>
+    <h2 class="section-title reveal">Mark Track 1 complete.</h2>
+    <p class="complete-lead reveal">
+      Six modules. Six leadership behaviors. One track. When you're ready, click below to mark it done.
+    </p>
+    <button class="complete-btn" id="completeBtn">
+      <span class="complete-text">Complete Module 1.6</span>
+      <span class="complete-check">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="completion">
+  <div class="container">
+    <div class="completion-mark reveal">Track 01 — Complete</div>
+    <h2 class="completion-title reveal">You've finished <em>Leading in the AI Era</em>.</h2>
+    <p class="completion-deck reveal">
+      Six modules in. The behaviors are now yours to run — visibly, consistently, weekly. <strong>What you've completed is the foundation.</strong> Two more tracks coming through the rest of the year will go deeper into the practitioner work and the platform.
+    </p>
+
+    <div class="modules-completed reveal">
+      <div class="modules-completed-label">What you've finished</div>
+      <div class="module-completed-list">
+        <div class="module-completed"><span class="module-completed-check"><svg width="10" height="10" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="module-completed-name"><strong>1.1</strong> The Leadership Mandate</span></div>
+        <div class="module-completed"><span class="module-completed-check"><svg width="10" height="10" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="module-completed-name"><strong>1.2</strong> Leading by Example</span></div>
+        <div class="module-completed"><span class="module-completed-check"><svg width="10" height="10" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="module-completed-name"><strong>1.3</strong> Workflow First</span></div>
+        <div class="module-completed"><span class="module-completed-check"><svg width="10" height="10" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="module-completed-name"><strong>1.4</strong> Creating Space to Experiment</span></div>
+        <div class="module-completed"><span class="module-completed-check"><svg width="10" height="10" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="module-completed-name"><strong>1.5</strong> Leading Through the Change</span></div>
+        <div class="module-completed"><span class="module-completed-check"><svg width="10" height="10" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="module-completed-name"><strong>1.6</strong> Building Trust, Setting Guardrails</span></div>
+      </div>
+    </div>
+
+    <div class="tracks-ahead reveal">
+      <div class="tracks-ahead-label">What's next</div>
+      <div class="track-cards">
+        <div class="track-card">
+          <div class="track-card-status">Coming Q3 2026</div>
+          <div class="track-card-name">Track 2 — AI for Supply Chain Practitioners</div>
+          <p class="track-card-desc">Eight modules going deep on the practitioner work — demand planning, inventory, network design, and the AI moves that change them. Built for individual contributors and managers in supply chain roles.</p>
+        </div>
+        <div class="track-card">
+          <div class="track-card-status">Coming Q4 2026</div>
+          <div class="track-card-name">Track 3 — RETINA Power User Certification</div>
+          <p class="track-card-desc">Six modules for teams using the RETINA platform — from KPI navigation to running RIA agentic flows. Certification track for power users embedding RETINA into the rhythm of weekly business reviews.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="completion-cta-row reveal">
+      <a href="axidio-university.html" class="completion-cta primary">Back to Axidio University</a>
+      <a href="https://axidio.com" class="completion-cta">Visit axidio.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>Axidio University · A complimentary program for Axidio clients</div>
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+}, { passive: true });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1200;
+      const startTime = performance.now();
+      const animate = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased);
+        if (progress < 1) requestAnimationFrame(animate);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+// Charter builder
+const charterFields = ['cPrinciples', 'cAlways', 'cNever', 'cDoubt'];
+const charterBtn = document.getElementById('charterGenerate');
+
+function checkCharterInputs() {
+  const allFilled = charterFields.every(id => document.getElementById(id).value.trim().length > 3);
+  charterBtn.disabled = !allFilled;
+}
+charterFields.forEach(id => document.getElementById(id).addEventListener('input', checkCharterInputs));
+document.getElementById('cTeam').addEventListener('input', () => {}); // team name is optional but watch for changes
+
+charterBtn.addEventListener('click', () => {
+  const team = document.getElementById('cTeam').value.trim() || 'Our Team';
+  const principles = document.getElementById('cPrinciples').value.trim().split('\n').filter(l => l.trim().length > 0);
+  const always = document.getElementById('cAlways').value.trim();
+  const never = document.getElementById('cNever').value.trim();
+  const doubt = document.getElementById('cDoubt').value.trim();
+
+  document.getElementById('docTitle').textContent = team;
+
+  const now = new Date();
+  const dateOpts = { year: 'numeric', month: 'long', day: 'numeric' };
+  const reviewDate = now.toLocaleDateString('en-US', dateOpts);
+  const nextDate = new Date(now);
+  nextDate.setMonth(nextDate.getMonth() + 3);
+  const nextDateStr = nextDate.toLocaleDateString('en-US', dateOpts);
+
+  document.getElementById('docDateValue').textContent = reviewDate;
+  document.getElementById('docReviewedValue').textContent = reviewDate;
+  document.getElementById('docNextValue').textContent = nextDateStr;
+
+  const principlesUl = document.getElementById('docPrinciples');
+  principlesUl.innerHTML = '';
+  principles.forEach(p => {
+    const li = document.createElement('li');
+    li.textContent = p.trim().replace(/^[-•*]\s*/, '');
+    principlesUl.appendChild(li);
+  });
+
+  document.getElementById('docAlways').textContent = always;
+  document.getElementById('docNever').textContent = never;
+  document.getElementById('docDoubt').textContent = doubt;
+
+  document.getElementById('charterOutput').classList.add('active');
+  setTimeout(() => {
+    document.getElementById('charterOutput').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+});
+
+document.getElementById('resetCharter').addEventListener('click', () => {
+  document.getElementById('cTeam').value = '';
+  charterFields.forEach(id => document.getElementById(id).value = '');
+  document.getElementById('charterOutput').classList.remove('active');
+  charterBtn.disabled = true;
+  document.querySelector('.charter-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('printCharter').addEventListener('click', () => {
+  const doc = document.getElementById('charterDoc').cloneNode(true);
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>AI Principles Charter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+      body { font-family: 'Poppins', sans-serif; padding: 3rem; max-width: 800px; margin: 0 auto; color: #0f1419; line-height: 1.6; }
+      .charter-document { position: relative; padding-top: 1.5rem; }
+      .charter-document::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, #1abdc4 0%, #1abdc4 60%, #ffd43b 60%, #ffd43b 80%, #ff6b9d 80%, #ff6b9d 100%); }
+      .charter-doc-header { padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid #e5ebed; }
+      .charter-doc-eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: #1abdc4; font-weight: 600; margin-bottom: 0.75rem; }
+      .charter-doc-title { font-size: 2rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.5rem; letter-spacing: -0.025em; }
+      .charter-doc-team { font-style: italic; font-size: 1.05rem; color: #3a4651; }
+      .charter-doc-section { margin-bottom: 2rem; }
+      .charter-doc-section-label { font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #1abdc4; font-weight: 600; margin-bottom: 0.85rem; padding-bottom: 0.4rem; border-bottom: 1px dashed #e5ebed; }
+      .charter-principles-list { list-style: none; padding: 0; margin: 0; }
+      .charter-principles-list li { font-size: 1.05rem; padding: 0.5rem 0 0.5rem 1.5rem; position: relative; font-weight: 500; }
+      .charter-principles-list li::before { content: ''; position: absolute; left: 0; top: 1rem; width: 6px; height: 6px; background: #1abdc4; border-radius: 50%; }
+      .charter-doc-text { font-size: 1rem; line-height: 1.6; white-space: pre-line; }
+      .charter-doc-when { font-style: italic; font-size: 1.05rem; font-weight: 500; }
+      .charter-doc-footer { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e5ebed; display: flex; justify-content: space-between; gap: 1.5rem; font-size: 0.85rem; color: #6b7480; flex-wrap: wrap; }
+      .charter-doc-footer-item-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.25rem; }
+      .charter-doc-footer-item-value { font-size: 0.92rem; color: #0f1419; font-weight: 500; }
+      @media print { body { padding: 1.5rem; } }
+    </style></head><body>${doc.outerHTML}</body></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 350);
+});
+
+const reflectionInput = document.getElementById('reflectionInput');
+const reflectionSaved = document.getElementById('reflectionSaved');
+let savedTimer;
+reflectionInput.addEventListener('input', () => {
+  clearTimeout(savedTimer);
+  reflectionSaved.classList.remove('visible');
+  savedTimer = setTimeout(() => {
+    reflectionSaved.classList.add('visible');
+    setTimeout(() => reflectionSaved.classList.remove('visible'), 2000);
+  }, 600);
+});
+
+document.getElementById('completeBtn').addEventListener('click', function() {
+  this.classList.add('done');
+});
+</script>
+
+</body>
+</html>

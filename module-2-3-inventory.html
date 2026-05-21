@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 2.3 — Inventory &amp; Replenishment | Axidio University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #ffffff;
+  --cream-soft: #f5f9fa;
+  --paper: #ffffff;
+  --ink: #0f1419;
+  --ink-soft: #3a4651;
+  --accent: #1abdc4;
+  --accent-soft: #5dd3d8;
+  --accent-dark: #14959b;
+  --gold: #ffd43b;
+  --coral: #ff6b9d;
+  --muted: #6b7480;
+  --line: #e5ebed;
+  --line-soft: #f0f4f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body { font-family: 'Poppins', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; font-weight: 400; font-size: 17px; -webkit-font-smoothing: antialiased; }
+
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); width: 0%; z-index: 100; transition: width 0.15s linear; }
+
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.nav-inner { max-width: 1280px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; align-items: center; gap: 0.7rem; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.brand-mark { width: 34px; height: 24px; position: relative; flex-shrink: 0; display: inline-block; }
+.brand-mark::before { content: ''; position: absolute; bottom: 2px; left: 0; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); box-shadow: 10px -8px 0 0 var(--accent), 20px -16px 0 0 var(--accent); }
+.brand-mark::after { content: ''; position: absolute; top: 0; right: 2px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; box-shadow: -22px 16px 0 0 var(--coral); }
+.brand-uni { font-style: italic; font-weight: 400; color: var(--accent); }
+.crumb { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+.crumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.crumb a:hover { color: var(--accent); }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 2; }
+section { position: relative; z-index: 2; }
+
+.hero { padding: 7rem 0 5rem; position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -10%; top: 30%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.06) 0%, transparent 70%); pointer-events: none; }
+.module-tag { display: inline-flex; align-items: center; gap: 0.85rem; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2.5rem; }
+.module-tag::before { content: ''; width: 36px; height: 1px; background: var(--accent); }
+.hero h1 { font-family: 'Poppins', sans-serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; color: var(--ink); margin-bottom: 2.5rem; max-width: 18ch; }
+.hero h1 em { font-style: italic; font-weight: 600; color: var(--accent); }
+.hero-deck { font-size: 1.3rem; color: var(--ink-soft); max-width: 58ch; line-height: 1.5; font-weight: 300; }
+.hero-deck strong { font-weight: 600; color: var(--ink); }
+.hero-meta { margin-top: 4rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 2rem; padding-top: 2.5rem; border-top: 1px solid var(--line); max-width: 800px; }
+.meta-item { display: flex; flex-direction: column; gap: 0.4rem; }
+.meta-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.meta-value { font-family: 'Poppins', sans-serif; font-size: 1.1rem; color: var(--ink); font-weight: 600; }
+
+.section-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.95rem; color: var(--accent); margin-bottom: 1.2rem; letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.75rem; font-weight: 500; }
+.section-num::before { content: ''; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+.section-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; max-width: 26ch; margin-bottom: 2rem; }
+.section-title em { font-style: italic; color: var(--accent); font-weight: 600; }
+
+.stats-band { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.stats-band::before { content: ''; position: absolute; left: -10%; bottom: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 60%); pointer-events: none; }
+.stats-band .section-title { color: var(--cream); }
+.stats-band .section-num { color: var(--accent-soft); }
+.stats-band .section-num::before { background: var(--accent-soft); }
+.stats-lead { max-width: 60ch; color: rgba(255, 255, 255, 0.78); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; }
+.stat { border-top: 1px solid rgba(255,255,255,0.18); padding-top: 1.75rem; }
+.stat-number { font-family: 'Poppins', sans-serif; font-size: clamp(3.5rem, 7vw, 5rem); font-weight: 600; line-height: 1; color: var(--accent-soft); margin-bottom: 1.25rem; display: block; letter-spacing: -0.03em; }
+.stat-text { font-size: 1rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; }
+.stat-source { margin-top: 1.25rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.08em; text-transform: uppercase; }
+.source-link { color: var(--accent-soft); text-decoration: none; border-bottom: 1px solid var(--accent-soft); padding-bottom: 1px; transition: color 0.2s, border-color 0.2s; }
+.source-link:hover { color: var(--cream); border-bottom-color: var(--cream); }
+
+/* Modes layout (section 02) */
+.modes { padding: 7rem 0; }
+.modes-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.modes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.mode-card { background: var(--paper); border: 1px solid var(--line); padding: 2.5rem 2rem 2rem; position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.mode-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.mode-card::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; }
+.mode-card.legacy::before { background: var(--muted); }
+.mode-card.current::before { background: var(--accent); }
+.mode-card.emerging::before { background: var(--gold); }
+.mode-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; margin-bottom: 1rem; }
+.mode-card.legacy .mode-label { color: var(--muted); }
+.mode-card.current .mode-label { color: var(--accent); }
+.mode-card.emerging .mode-label { color: var(--gold); }
+.mode-name { font-family: 'Poppins', sans-serif; font-size: 1.3rem; line-height: 1.2; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; margin-bottom: 1.25rem; }
+.mode-desc { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; margin-bottom: 1.5rem; }
+.mode-desc strong { font-weight: 600; color: var(--ink); }
+.mode-marker { padding-top: 1.25rem; border-top: 1px dashed var(--line); font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+.mode-marker strong { font-style: normal; font-weight: 600; color: var(--ink); }
+
+.modes-summary { margin-top: 3rem; padding: 1.75rem 2rem; background: var(--cream-soft); border-left: 3px solid var(--accent); font-style: italic; font-size: 1.05rem; color: var(--ink); line-height: 1.5; }
+.modes-summary strong { font-style: normal; font-weight: 600; color: var(--accent); }
+
+/* Three changes (same as 2.2) */
+.changes { padding: 7rem 0; background: var(--cream-soft); }
+.changes-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.change-list { display: flex; flex-direction: column; gap: 1.5rem; }
+.change-block { display: grid; grid-template-columns: 100px 1fr; gap: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--paper); border: 1px solid var(--line); transition: transform 0.3s, box-shadow 0.3s; position: relative; }
+.change-block::before { content: ''; position: absolute; top: 0; left: 0; width: 60px; height: 3px; background: var(--accent); }
+.change-block:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.change-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 2.5rem; color: var(--accent); font-weight: 500; line-height: 1; padding-top: 0.25rem; }
+.change-body { flex: 1; }
+.change-name { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin-bottom: 1rem; letter-spacing: -0.015em; }
+.change-name em { font-style: italic; color: var(--accent); }
+.change-desc { font-size: 1rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.25rem; }
+.change-desc strong { font-weight: 600; color: var(--ink); }
+.change-pattern { display: inline-block; padding: 0.4rem 0.85rem; background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.78rem; color: var(--accent); letter-spacing: 0.04em; font-weight: 600; border-left: 2px solid var(--accent); }
+
+/* Where it breaks */
+.breaks { padding: 7rem 0; }
+.breaks-lead { max-width: 62ch; color: var(--ink-soft); font-size: 1.15rem; margin-bottom: 4rem; font-weight: 300; line-height: 1.6; }
+.breaks-list { background: var(--paper); border: 1px solid var(--line); }
+.breaks-row { display: grid; grid-template-columns: 60px 1fr 1.2fr; gap: 2.5rem; padding: 2.25rem 2.5rem; border-bottom: 1px solid var(--line-soft); align-items: start; }
+.breaks-row:last-child { border-bottom: none; }
+.breaks-num { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 1.4rem; color: var(--coral); font-weight: 500; line-height: 1; padding-top: 0.25rem; }
+.breaks-name { font-family: 'Poppins', sans-serif; font-size: 1.15rem; line-height: 1.3; color: var(--ink); font-weight: 600; letter-spacing: -0.015em; }
+.breaks-desc { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+.breaks-desc strong { font-weight: 600; color: var(--ink); }
+
+/* Exercise (same as 2.2) */
+.exercise { padding: 7rem 0; background: var(--cream-soft); }
+.exercise-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.1rem; margin-bottom: 3.5rem; font-weight: 300; }
+.exercise-card { background: var(--paper); border: 1px solid var(--line); padding: 4rem; max-width: 920px; margin: 0 auto; position: relative; box-shadow: 0 1px 0 rgba(15, 20, 25, 0.04), 0 30px 60px -30px rgba(15, 20, 25, 0.1); }
+.exercise-card::before { content: ''; position: absolute; top: -1px; left: 3rem; width: 80px; height: 3px; background: var(--accent); }
+.exercise-step { margin-bottom: 2.75rem; padding-bottom: 2.5rem; border-bottom: 1px dashed var(--line); }
+.exercise-step:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 2rem; }
+.exercise-step-header { display: flex; align-items: baseline; gap: 1.25rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
+.exercise-step-num { font-family: 'Poppins', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+.exercise-step-q { font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--ink); letter-spacing: -0.015em; }
+.exercise-step-help { font-family: 'Poppins', sans-serif; font-style: italic; font-size: 0.92rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.5; }
+.exercise-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; }
+.exercise-option { background: var(--cream-soft); border: 1px solid var(--line); padding: 1rem 1.25rem; font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: var(--ink); cursor: pointer; text-align: left; transition: all 0.2s; font-weight: 500; }
+.exercise-option:hover { border-color: var(--accent); background: var(--paper); color: var(--accent); }
+.exercise-option.selected { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.exercise-input { width: 100%; padding: 1rem 1.25rem; border: 1px solid var(--line); background: var(--cream-soft); font-family: 'Poppins', sans-serif; font-size: 0.98rem; color: var(--ink); transition: border-color 0.2s, background 0.2s; resize: vertical; min-height: 100px; line-height: 1.5; font-weight: 400; }
+.exercise-input:focus { outline: none; border-color: var(--accent); background: var(--paper); }
+.exercise-input::placeholder { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+
+.exercise-generate { margin-top: 1rem; padding: 1rem 2.25rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s; }
+.exercise-generate:hover:not(:disabled) { background: var(--accent); }
+.exercise-generate:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.exercise-output { display: none; margin-top: 3rem; padding: 2.5rem 2.5rem 2.25rem; background: var(--ink); color: var(--cream); position: relative; }
+.exercise-output.active { display: block; animation: fadeUp 0.5s ease; }
+.exercise-output::before { content: ''; position: absolute; top: 0; left: 0; width: 80px; height: 3px; background: var(--accent-soft); }
+.exercise-output-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.75rem; font-weight: 600; }
+.exercise-output-title { font-family: 'Poppins', sans-serif; font-size: 1.5rem; line-height: 1.2; color: var(--cream); margin-bottom: 1.75rem; font-weight: 600; letter-spacing: -0.015em; }
+.exercise-output-title em { font-style: italic; color: var(--accent-soft); }
+.exercise-output-block { padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.exercise-output-block:last-of-type { border-bottom: none; }
+.exercise-output-label { font-family: 'Poppins', sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); font-weight: 600; margin-bottom: 0.45rem; }
+.exercise-output-value { font-family: 'Poppins', sans-serif; font-size: 1rem; color: rgba(255, 255, 255, 0.95); line-height: 1.5; }
+.exercise-output-value.italic { font-style: italic; }
+.exercise-closing { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.18); }
+.exercise-closing-text { font-family: 'Poppins', sans-serif; font-size: 0.95rem; color: rgba(255, 255, 255, 0.78); line-height: 1.55; font-style: italic; }
+.exercise-closing-text strong { font-style: normal; color: var(--cream); font-weight: 600; }
+.exercise-retake { margin-top: 1.5rem; background: none; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8); padding: 0.65rem 1.5rem; font-family: 'Poppins', sans-serif; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+.exercise-retake:hover { border-color: var(--accent-soft); color: var(--accent-soft); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.reflection { background: var(--ink); color: var(--cream); padding: 7rem 0; position: relative; overflow: hidden; }
+.reflection::before { content: ''; position: absolute; right: -15%; top: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(26, 189, 196, 0.18) 0%, transparent 65%); pointer-events: none; }
+.reflection .section-title { color: var(--cream); }
+.reflection .section-num { color: var(--accent-soft); }
+.reflection .section-num::before { background: var(--accent-soft); }
+.reflection-prompt { font-family: 'Poppins', sans-serif; font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.35; font-style: italic; color: var(--cream); max-width: 52ch; margin-bottom: 2.5rem; font-weight: 500; letter-spacing: -0.015em; }
+.reflection-input { width: 100%; max-width: 720px; min-height: 160px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.18); color: var(--cream); padding: 1.5rem 1.75rem; font-family: 'Poppins', sans-serif; font-size: 1rem; resize: vertical; line-height: 1.6; transition: border-color 0.2s; }
+.reflection-input::placeholder { color: rgba(255, 255, 255, 0.4); font-style: italic; }
+.reflection-input:focus { outline: none; border-color: var(--accent-soft); }
+.reflection-note { margin-top: 1.25rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+.reflection-saved { display: inline-block; margin-left: 1rem; color: var(--accent-soft); font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+.reflection-saved.visible { opacity: 1; }
+
+.takeaways { padding: 7rem 0; }
+.takeaway-list { list-style: none; counter-reset: t; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3.5rem; }
+.takeaway-list li { counter-increment: t; padding: 2.5rem 2rem 2rem; background: var(--paper); border: 1px solid var(--line); position: relative; transition: transform 0.3s, box-shadow 0.3s; }
+.takeaway-list li:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.takeaway-list li::before { content: counter(t, decimal-leading-zero); position: absolute; top: -0.75rem; left: 2rem; background: var(--cream); padding: 0 0.6rem; font-family: 'Poppins', sans-serif; font-style: italic; color: var(--accent); font-size: 0.95rem; font-weight: 500; }
+.takeaway-title { font-family: 'Poppins', sans-serif; font-size: 1.3rem; margin-bottom: 0.85rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.takeaway-body { font-size: 0.98rem; color: var(--ink-soft); line-height: 1.55; }
+
+.reading { background: var(--cream-soft); padding: 7rem 0; }
+.reading-lead { max-width: 60ch; color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 3rem; }
+.reading-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+.reading-item { background: var(--paper); padding: 2.25rem 2rem 2rem; border-top: 3px solid var(--accent); transition: transform 0.3s, box-shadow 0.3s; }
+.reading-item:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -20px rgba(15, 20, 25, 0.12); }
+.reading-source { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.85rem; font-weight: 600; }
+.reading-title { font-family: 'Poppins', sans-serif; font-size: 1.1rem; line-height: 1.3; margin-bottom: 0.75rem; font-weight: 600; color: var(--ink); }
+.reading-link { color: inherit; text-decoration: none; transition: color 0.2s; }
+.reading-link::after { content: ' ↗'; font-size: 0.82em; color: var(--accent); display: inline-block; margin-left: 0.1em; transition: transform 0.2s; }
+.reading-link:hover { color: var(--accent); }
+.reading-link:hover::after { transform: translate(2px, -2px); }
+.reading-meta { font-size: 0.85rem; color: var(--muted); margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft); }
+
+.complete-section { padding: 7rem 0 8rem; text-align: center; }
+.complete-section .section-num { justify-content: center; }
+.complete-section .section-title { margin: 0 auto 1rem; }
+.complete-lead { max-width: 52ch; margin: 0 auto 2.5rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; }
+.complete-btn { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.3rem 2.75rem; background: var(--ink); color: var(--cream); border: none; font-family: 'Poppins', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.3s; }
+.complete-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 20px 40px -15px rgba(26, 189, 196, 0.4); }
+.complete-btn.done { background: var(--accent); pointer-events: none; }
+.complete-check { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+.complete-btn.done .complete-check { opacity: 1; }
+.complete-btn.done .complete-text::after { content: ' complete'; }
+
+.next-module { background: var(--ink); color: var(--cream); padding: 5rem 0; position: relative; overflow: hidden; }
+.next-module::before { content: ''; position: absolute; left: -10%; top: -30%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26, 189, 196, 0.12) 0%, transparent 65%); pointer-events: none; }
+.next-card { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2.5rem; position: relative; z-index: 2; }
+.next-label { font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.65rem; font-weight: 600; }
+.next-title { font-family: 'Poppins', sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; margin-bottom: 0.65rem; font-weight: 600; letter-spacing: -0.02em; }
+.next-title em { font-style: italic; color: var(--accent-soft); }
+.next-desc { color: rgba(255, 255, 255, 0.72); max-width: 50ch; font-size: 1rem; line-height: 1.55; }
+.next-cta { display: inline-flex; align-items: center; gap: 0.85rem; padding: 1.1rem 2.2rem; border: 1px solid var(--cream); color: var(--cream); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; font-weight: 500; transition: all 0.25s; white-space: nowrap; }
+.next-cta.active-next:hover { background: var(--cream); color: var(--ink); }
+.next-prev { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+.next-prev:hover { color: var(--accent-soft); }
+
+footer { background: var(--ink); color: var(--cream); padding: 3rem 0 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+.footer-content a { color: var(--accent-soft); text-decoration: none; }
+.footer-content a:hover { color: var(--cream); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 900px) {
+  .modes-grid { grid-template-columns: 1fr; }
+  .breaks-row { grid-template-columns: 50px 1fr; gap: 1rem; padding: 1.75rem 1.5rem; }
+  .breaks-desc { grid-column: 2; }
+  .change-block { grid-template-columns: 60px 1fr; gap: 1.5rem; padding: 2rem 2rem 1.75rem; }
+  .change-num { font-size: 1.8rem; }
+  .exercise-card { padding: 2.5rem 2rem; }
+  .exercise-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 4rem 0 3.5rem; }
+  section.stats-band, section.modes, section.changes, section.breaks, section.exercise, section.reflection, section.takeaways, section.reading, section.complete-section { padding: 4.5rem 0; }
+  .container { padding: 0 1.25rem; }
+  .nav-inner { padding: 1rem 1.25rem; }
+  .crumb { font-size: 0.7rem; }
+  .exercise-card { padding: 2rem 1.5rem; }
+  .change-block { padding: 1.75rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="axidio-university.html" class="brand">
+      <span class="brand-mark"></span>
+      <span>Axidio <span class="brand-uni">University</span></span>
+    </a>
+    <div class="crumb"><a href="axidio-university.html">Track 2</a> · Module 2.3</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="module-tag">Module 2.3 · AI for Supply Chain Practitioners</div>
+    <h1>From inventory <em>review</em> to inventory <em>decision</em>.</h1>
+    <p class="hero-deck">
+      Inventory is where AI's <strong>exception management</strong> pattern shines brightest. Multi-echelon optimization isn't new; what's new is making it cheap to run continuously, dynamically adjusting safety stock, and letting agentic systems handle replenishment for the stable categories. The supply chain practitioner's job moves from reviewing inventory to deciding which exceptions actually matter.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-label">Built for</span><span class="meta-value">Inventory planners</span></div>
+      <div class="meta-item"><span class="meta-label">Track</span><span class="meta-value">SCM Practitioner</span></div>
+      <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">3 of 8</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="stats-band">
+  <div class="container">
+    <div class="section-num reveal">01 — What the research says</div>
+    <h2 class="section-title reveal">The numbers on AI in inventory work are <em>not subtle</em>.</h2>
+    <p class="stats-lead reveal">
+      Inventory optimization is one of the older AI use cases in supply chain — multi-echelon optimization with statistical techniques has been around for decades. Modern AI accelerates it, makes it continuous, and adds exception management on top. The McKinsey numbers below describe the gap between early adopters and everyone else.
+    </p>
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="35">0</span>%</span>
+        <p class="stat-text">decrease in inventory levels among early adopters of AI-enabled supply chain management.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/industries/industrials/our-insights/distribution-blog/harnessing-the-power-of-ai-in-distribution-operations" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="65">0</span>%</span>
+        <p class="stat-text">increase in service levels for the same cohort. Lower inventory and higher availability moved together — the historical trade-off shifted.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/industries/industrials/our-insights/distribution-blog/harnessing-the-power-of-ai-in-distribution-operations" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number"><span class="counter-num" data-target="15">0</span>%</span>
+        <p class="stat-text">reduction in logistics costs — a downstream effect of leaner inventory and smarter replenishment timing.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/industries/industrials/our-insights/distribution-blog/harnessing-the-power-of-ai-in-distribution-operations" target="_blank" rel="noopener" class="source-link">McKinsey, 2024</a></p>
+      </div>
+      <div class="stat reveal">
+        <span class="stat-number">20–<span class="counter-num" data-target="30">0</span>%</span>
+        <p class="stat-text">share of total stock that's slow-moving or dead inventory in a typical company. The capital tied up here is exactly what AI-driven inventory work attacks first.</p>
+        <p class="stat-source"><a href="https://www.mckinsey.com/capabilities/transformation/our-insights/gain-transformation-momentum-early-by-optimizing-working-capital" target="_blank" rel="noopener" class="source-link">McKinsey, 2025</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="modes">
+  <div class="container">
+    <div class="section-num reveal">02 — How the work has changed</div>
+    <h2 class="section-title reveal">Three modes of inventory work — and where most teams sit today.</h2>
+    <p class="modes-lead reveal">
+      Inventory work runs in three modes simultaneously. Most practitioners have a foot in all three at once — the question is which mode dominates the week. The center column is where mature AI-enabled teams are operating today. The right column is where the curve is heading over the next few years.
+    </p>
+
+    <div class="modes-grid">
+      <div class="mode-card legacy reveal">
+        <div class="mode-label">Where many teams still sit</div>
+        <h3 class="mode-name">Manual review &amp; static rules.</h3>
+        <p class="mode-desc">Safety stock recalculated <strong>annually or quarterly</strong> using fixed service-level formulas. Weekly review reads every SKU. Replenishment decisions made one at a time. Exception lists generated by static thresholds.</p>
+        <div class="mode-marker"><strong>The cost:</strong> attention is spread evenly across SKUs that don't all deserve equal attention. Safety stock is wrong somewhere — usually too high on slow movers, too low on volatile ones.</div>
+      </div>
+
+      <div class="mode-card current reveal">
+        <div class="mode-label">Where mature teams operate today</div>
+        <h3 class="mode-name">Continuous optimization &amp; exception-driven review.</h3>
+        <p class="mode-desc">Multi-echelon optimization runs continuously. <strong>Safety stock recalibrates per-SKU based on observed demand variability.</strong> The system surfaces the exceptions that need human attention — the rest are handled inside policy.</p>
+        <div class="mode-marker"><strong>The shift:</strong> the practitioner reviews 20 SKUs deeply instead of 2,000 superficially. The decisions per week shrink in count, grow in stakes.</div>
+      </div>
+
+      <div class="mode-card emerging reveal">
+        <div class="mode-label">The emerging mode</div>
+        <h3 class="mode-name">Agentic replenishment within bounds.</h3>
+        <p class="mode-desc">For stable, high-velocity SKUs, agentic AI <strong>places replenishment orders autonomously</strong> within parameters the practitioner sets. The practitioner reviews the agent's track record weekly — and intervenes when the data drifts or the rules need adjusting.</p>
+        <div class="mode-marker"><strong>The reality:</strong> Gartner puts adoption at roughly 5% today, projected to 60% by 2030. Early; not science fiction.</div>
+      </div>
+    </div>
+
+    <div class="modes-summary reveal">
+      <strong>Where you spend the week tells you which mode you're in.</strong> The good news: moving from left to center is a sequence of practical changes, not a transformation program.
+    </div>
+  </div>
+</section>
+
+<section class="changes">
+  <div class="container">
+    <div class="section-num reveal">03 — Three specific changes</div>
+    <h2 class="section-title reveal">The three things AI <em>actually</em> changes in inventory work.</h2>
+    <p class="changes-lead reveal">
+      Each one maps to a pattern from Module 2.1. In inventory specifically, <strong>pattern 02 — exception management at scale — is dominant.</strong> That's the through-line for the rest of this module.
+    </p>
+
+    <div class="change-list">
+      <div class="change-block reveal">
+        <div class="change-num">01</div>
+        <div class="change-body">
+          <h3 class="change-name"><em>Dynamic</em> safety stock replaces the annual recalc.</h3>
+          <p class="change-desc">The biggest single waste in legacy inventory work is the annual safety stock review. Demand changes monthly; safety stock changes once a year; the gap compounds. <strong>AI-driven inventory tools recalibrate per-SKU continuously</strong> based on observed demand variability, supplier reliability, lead-time variation, and service level targets. The win is leaner inventory <em>and</em> higher service levels together — the trade-off softens.</p>
+          <span class="change-pattern">Pattern 01 · Better prediction</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">02</div>
+        <div class="change-body">
+          <h3 class="change-name">Review by <em>exception</em>, not by default.</h3>
+          <p class="change-desc">A planner doesn't have time to deeply review 5,000 SKUs every week. The honest legacy answer is that most weeks they review 5,000 SKUs superficially and miss the 30 that matter. <strong>Modern inventory AI inverts the default.</strong> The system holds policy on the 4,970 it's confident about and surfaces the 30 with the biggest expected impact — a stockout risk, an overstock building, a supplier slipping, a demand pattern shifting. Time spent shifts from hunting to deciding.</p>
+          <span class="change-pattern">Pattern 02 · Exception management at scale</span>
+        </div>
+      </div>
+
+      <div class="change-block reveal">
+        <div class="change-num">03</div>
+        <div class="change-body">
+          <h3 class="change-name">Agentic replenishment, within <em>bounded</em> trust.</h3>
+          <p class="change-desc">For high-velocity, stable categories — the kind where the decision rules are unambiguous — agentic AI handles replenishment autonomously. The practitioner sets the rules (max order size, supplier allow-list, cost ceiling) and audits the results. <strong>The relationship is more like managing a junior planner than running a tool.</strong> Today this is still rare in supply chain; by 2030 it'll be normal for a meaningful share of the SKU base. The practitioner's job becomes designing the rules, monitoring drift, and intervening at the edges.</p>
+          <span class="change-pattern">Pattern 02 + emerging agentic</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="breaks">
+  <div class="container">
+    <div class="section-num reveal">04 — Where it breaks</div>
+    <h2 class="section-title reveal">The corners where inventory AI is <em>worse</em> than your judgment.</h2>
+    <p class="breaks-lead reveal">
+      Knowing where AI struggles is half of using it well. These are the categories of inventory work where the AI's confidence runs ahead of its actual ability — and where the supply chain practitioner is still the better instrument. None of them is exotic. Most teams have them in plain sight.
+    </p>
+
+    <div class="breaks-list">
+      <div class="breaks-row reveal">
+        <div class="breaks-num">01</div>
+        <div class="breaks-name">Long-tail SKUs and slow movers.</div>
+        <div class="breaks-desc">Sparse demand history means the model has nothing to learn from. <strong>Statistical methods produce confident nonsense</strong> on intermittent demand. Many teams pull these out of the AI flow entirely and run them through a simpler manual process — accepting that the AI's accuracy advantage doesn't extend here.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">02</div>
+        <div class="breaks-name">New product introductions.</div>
+        <div class="breaks-desc">No history at all. The model is extrapolating from analog products that may or may not actually be analogs. The first six to twelve months of an NPI's life live in a manual or judgment-led workflow — <strong>even on a team that's otherwise heavily AI-enabled.</strong></div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">03</div>
+        <div class="breaks-name">Novel demand events.</div>
+        <div class="breaks-desc">A new tariff regime. A pandemic. A category-level disruption. The AI's training data assumes the past resembles the future; in a structural break, that assumption fails. <strong>Override aggressively.</strong> Don't ride out the model's response just because it's been reliable. It hasn't been tested on this.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">04</div>
+        <div class="breaks-name">High-stakes single-customer commitments.</div>
+        <div class="breaks-desc">When the inventory decision is "do we commit X units to this customer for this deal," the question isn't statistical — it's about trust, relationship, and strategic positioning. <strong>AI can give you the inventory math; only you have the relationship context.</strong> Don't outsource the call to a tool that doesn't know what's at stake.</div>
+      </div>
+      <div class="breaks-row reveal">
+        <div class="breaks-num">05</div>
+        <div class="breaks-name">Data the AI doesn't have.</div>
+        <div class="breaks-desc">A supplier had a fire. A competitor is going out of business. A new channel partner is about to launch. <strong>If the signal hasn't reached the data layer yet, the AI doesn't see it.</strong> The practitioner's job is to flag these manually until the data catches up — or commit to never letting them slip through unmentioned.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exercise">
+  <div class="container">
+    <div class="section-num reveal">05 — Bring your own replenishment workflow</div>
+    <h2 class="section-title reveal">Pick a workflow. Find the pattern. Run an experiment.</h2>
+    <p class="exercise-lead reveal">
+      Same shape as Module 2.2's exercise: bring the inventory or replenishment workflow you actually run, map a piece of it to one of the three patterns, and commit to one small experiment you can finish before next Friday.
+    </p>
+
+    <div class="exercise-card reveal">
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">01</span>
+          <span class="exercise-step-q">What kind of inventory do you manage?</span>
+        </div>
+        <p class="exercise-step-help">Pick the closest. If you manage several, pick the one that takes most of your week.</p>
+        <div class="exercise-options" id="invTypeOptions">
+          <button class="exercise-option" data-value="Finished goods at DCs or warehouses">Finished goods at DCs / warehouses</button>
+          <button class="exercise-option" data-value="Retail-facing or store-level inventory">Retail-facing / store-level</button>
+          <button class="exercise-option" data-value="Raw materials &amp; components">Raw materials &amp; components</button>
+          <button class="exercise-option" data-value="Work-in-process / production inventory">Work-in-process</button>
+          <button class="exercise-option" data-value="Spare parts &amp; MRO">Spare parts &amp; MRO</button>
+          <button class="exercise-option" data-value="A blend across categories">A blend across categories</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">02</span>
+          <span class="exercise-step-q">Describe a workflow that consumes serious time.</span>
+        </div>
+        <p class="exercise-step-help">Replenishment review, stockout exception report, slow-mover analysis, safety stock adjustment — anything you do regularly. Note roughly how long it takes.</p>
+        <textarea class="exercise-input" id="workflowInput" placeholder='e.g. "Every Wednesday I pull the stockout risk report from our planning system, review 80–100 SKUs across regions, identify the top 15 to act on, draft expedite requests or transfer orders, and email a summary to logistics. Takes ~4 hours."'></textarea>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">03</span>
+          <span class="exercise-step-q">Which pattern would change this workflow most?</span>
+        </div>
+        <p class="exercise-step-help">For inventory work, pattern 02 (exception management) is usually the biggest single change — but the others apply too.</p>
+        <div class="exercise-options" id="patternOptions" style="grid-template-columns: 1fr;">
+          <button class="exercise-option" data-value="Pattern 01 — Better prediction. A smarter forecast or risk score could change the inputs.">Pattern 01 — Better prediction. A smarter forecast or risk score could change the inputs.</button>
+          <button class="exercise-option" data-value="Pattern 02 — Exception management. AI could surface only the SKUs that actually need my attention.">Pattern 02 — Exception management. AI could surface only the SKUs that actually need my attention.</button>
+          <button class="exercise-option" data-value="Pattern 03 — Decision support &amp; narrative. An LLM could draft the summary or recommend the action.">Pattern 03 — Decision support &amp; narrative. An LLM could draft the summary or recommend the action.</button>
+          <button class="exercise-option" data-value="Mostly agentic — let the system act within bounds.">Mostly agentic — let the system act within bounds.</button>
+        </div>
+      </div>
+
+      <div class="exercise-step">
+        <div class="exercise-step-header">
+          <span class="exercise-step-num">04</span>
+          <span class="exercise-step-q">One experiment you'll run this week.</span>
+        </div>
+        <p class="exercise-step-help">Concrete. Reversible. Done by Friday. Comparing AI's surface to your judgment is the win — including (especially) where they disagree.</p>
+        <textarea class="exercise-input" id="experimentInput" placeholder='e.g. "This Wednesday I\u2019ll feed my full SKU list into Copilot/Claude with the stockout criteria I use, and ask it to surface the top 15. I\u2019ll compare its list to mine. Note where we overlap, where we diverge, and which list catches the SKUs I\u2019d most regret missing."'></textarea>
+      </div>
+
+      <button class="exercise-generate" id="exerciseGenerate" disabled>Generate my experiment card →</button>
+
+      <div class="exercise-output" id="exerciseOutput">
+        <div class="exercise-output-tag">Your inventory experiment</div>
+        <h3 class="exercise-output-title">Where AI fits in <em><span id="outInvType"></span></em>.</h3>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">The workflow</div>
+          <p class="exercise-output-value italic" id="outWorkflow"></p>
+        </div>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">Pattern fit</div>
+          <p class="exercise-output-value" id="outPattern"></p>
+        </div>
+
+        <div class="exercise-output-block">
+          <div class="exercise-output-label">This week's experiment</div>
+          <p class="exercise-output-value italic" id="outExperiment"></p>
+        </div>
+
+        <div class="exercise-closing">
+          <p class="exercise-closing-text">
+            <strong>The disagreements are the data.</strong> When AI's list of exceptions and yours overlap, that's reassurance. When they diverge, you learn something — either about a blind spot the model has, or one you've been carrying yourself.
+          </p>
+        </div>
+
+        <button class="exercise-retake" id="exerciseRetake">Start over</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reflection">
+  <div class="container">
+    <div class="section-num reveal">06 — Reflection</div>
+    <h2 class="section-title reveal">Before you move on.</h2>
+    <p class="reflection-prompt reveal">
+      Which mode does your week mostly live in — manual, exception-driven, or agentic? If you wanted to move one notch toward the right, what's the single first change that would matter most?
+    </p>
+    <textarea class="reflection-input" id="reflectionInput" placeholder="Write your reflection here..."></textarea>
+    <p class="reflection-note">Your reflection stays in this browser. Nothing is sent anywhere — this is for you.<span class="reflection-saved" id="reflectionSaved">✓ saved locally</span></p>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="section-num reveal">07 — Takeaways</div>
+    <h2 class="section-title reveal">Three things to carry into Module 2.4.</h2>
+    <ol class="takeaway-list">
+      <li class="reveal">
+        <h3 class="takeaway-title">Exception management is the dominant pattern in inventory.</h3>
+        <p class="takeaway-body">Pattern 02 from Module 2.1 isn't equally distributed across functions. In inventory, it's the through-line. The shift from "review everything" to "review the surfaced few" is most of the practitioner-facing change AI delivers here.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Routine shrinks; stakes per decision grow.</h3>
+        <p class="takeaway-body">The total number of inventory decisions you make in a week may go down. The importance of each remaining decision goes up. The skill that scales is making fewer, sharper calls — and being clear about which decisions you'll never delegate to a system.</p>
+      </li>
+      <li class="reveal">
+        <h3 class="takeaway-title">Long-tail and NPI stay manual.</h3>
+        <p class="takeaway-body">Sparse data is a hard limit on what statistical AI can do well. Most mature teams keep slow movers and new product introductions in a separate, simpler manual process. Don't let a vendor pitch you on uniform AI coverage across the SKU base.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="reading">
+  <div class="container">
+    <div class="section-num reveal">08 — Going deeper</div>
+    <h2 class="section-title reveal">Recommended reading.</h2>
+    <p class="reading-lead reveal">Three short pieces with the primary sources for the stats in this module and useful framing for inventory-specific AI work.</p>
+    <div class="reading-grid">
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Industrials</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/industries/industrials/our-insights/distribution-blog/harnessing-the-power-of-ai-in-distribution-operations" target="_blank" rel="noopener" class="reading-link">Harnessing the Power of AI in Distribution Operations</a></h3>
+        <p class="reading-meta">the source for the 35% / 65% / 15% numbers; how distributors are deploying AI in inventory and control-tower contexts</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">McKinsey Transformation</div>
+        <h3 class="reading-title"><a href="https://www.mckinsey.com/capabilities/transformation/our-insights/gain-transformation-momentum-early-by-optimizing-working-capital" target="_blank" rel="noopener" class="reading-link">Optimizing Working Capital — the AI Lens</a></h3>
+        <p class="reading-meta">where inventory sits in the broader working-capital conversation; the 20–30% slow-mover statistic comes from here</p>
+      </div>
+      <div class="reading-item reveal">
+        <div class="reading-source">Gartner</div>
+        <h3 class="reading-title"><a href="https://www.gartner.com/en/newsroom/press-releases/2026-04-07-gartner-forecasts-supply-chain-management-software-with-agentic-ai-will-grow-to-53-billion-in-spend-by-2030" target="_blank" rel="noopener" class="reading-link">Agentic AI in SCM Software — 5% to 60% by 2030</a></h3>
+        <p class="reading-meta">the agentic replenishment trajectory; what "within bounded trust" looks like at scale</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="complete-section">
+  <div class="container">
+    <div class="section-num reveal">09 — Complete</div>
+    <h2 class="section-title reveal">Ready to move on?</h2>
+    <p class="complete-lead reveal">
+      Mark this module complete and your progress will be saved. Module 2.4 covers network design and strategic sourcing — the strategic work that's becoming continuous.
+    </p>
+    <button class="complete-btn" id="completeBtn">
+      <span class="complete-text">Mark module</span>
+      <span class="complete-check">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="next-module">
+  <div class="container">
+    <div class="next-card">
+      <div>
+        <a href="module-2-2-demand-planning.html" class="next-prev">← Module 2.2 · Demand Planning</a>
+        <div class="next-label" style="margin-top: 1.5rem;">Next up</div>
+        <div class="next-title">Module 2.4 — Network Design &amp; <em>Strategic Sourcing</em></div>
+        <p class="next-desc">
+          Cadence is the change. Network scenarios that used to run annually now run monthly. Spend analysis that ran quarterly now runs continuously. The strategic work compounds.
+        </p>
+      </div>
+      <a href="module-2-4-network-sourcing.html" class="next-cta active-next">Continue →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>Axidio University · A complimentary program for Axidio clients</div>
+      <div>© 2026 Axidio · <a href="https://axidio.com">axidio.com</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progress').style.width = scrolled + '%';
+}, { passive: true });
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const duration = 1200;
+      const startTime = performance.now();
+      const animate = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased);
+        if (progress < 1) requestAnimationFrame(animate);
+        else el.textContent = target;
+      };
+      requestAnimationFrame(animate);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+const state = { invType: null, workflow: '', pattern: null, experiment: '' };
+
+document.querySelectorAll('#invTypeOptions .exercise-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#invTypeOptions .exercise-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.invType = btn.dataset.value;
+    checkExerciseReady();
+  });
+});
+document.querySelectorAll('#patternOptions .exercise-option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#patternOptions .exercise-option').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.pattern = btn.dataset.value;
+    checkExerciseReady();
+  });
+});
+document.getElementById('workflowInput').addEventListener('input', (e) => { state.workflow = e.target.value.trim(); checkExerciseReady(); });
+document.getElementById('experimentInput').addEventListener('input', (e) => { state.experiment = e.target.value.trim(); checkExerciseReady(); });
+
+function checkExerciseReady() {
+  const ready = state.invType && state.workflow.length > 3 && state.pattern && state.experiment.length > 3;
+  document.getElementById('exerciseGenerate').disabled = !ready;
+}
+
+document.getElementById('exerciseGenerate').addEventListener('click', () => {
+  document.getElementById('outInvType').textContent = state.invType;
+  document.getElementById('outWorkflow').textContent = state.workflow;
+  document.getElementById('outPattern').textContent = state.pattern;
+  document.getElementById('outExperiment').textContent = state.experiment;
+  document.getElementById('exerciseOutput').classList.add('active');
+  setTimeout(() => { document.getElementById('exerciseOutput').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+});
+
+document.getElementById('exerciseRetake').addEventListener('click', () => {
+  state.invType = null; state.workflow = ''; state.pattern = null; state.experiment = '';
+  document.querySelectorAll('.exercise-option').forEach(b => b.classList.remove('selected'));
+  document.getElementById('workflowInput').value = '';
+  document.getElementById('experimentInput').value = '';
+  document.getElementById('exerciseOutput').classList.remove('active');
+  document.getElementById('exerciseGenerate').disabled = true;
+  document.querySelector('.exercise-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+const reflectionInput = document.getElementById('reflectionInput');
+const reflectionSaved = document.getElementById('reflectionSaved');
+let savedTimer;
+reflectionInput.addEventListener('input', () => {
+  clearTimeout(savedTimer);
+  reflectionSaved.classList.remove('visible');
+  savedTimer = setTimeout(() => { reflectionSaved.classList.add('visible'); setTimeout(() => reflectionSaved.classList.remove('visible'), 2000); }, 600);
+});
+
+document.getElementById('completeBtn').addEventListener('click', function() { this.classList.add('done'); });
+</script>
+
+</body>
+</html>
